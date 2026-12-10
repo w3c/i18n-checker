@@ -3,13 +3,11 @@ require_once(realpath(dirname(__FILE__).'/../src/class.Conf.php'));
 require_once(PATH_SRC.'/class.Language.php');
 require_once(PATH_SRC.'/class.Message.php');
 header('Content-Type: text/html; charset=UTF-8');
-$title = "W3C I18n Checker";
+$title = lang('title');
 $css[] = "base_ucn.css";
 include(PATH_TEMPLATES.'/html/head.php');
-// Hide language selection for now - this page is not internationalized
-$hideLangSelection = true;
 ?>
-<div class="about">
+<div lang="en" xml:lang="en" class="about">
 
 <h2>Change log for the W3C Internationalization (i18n) Checker</h2>
 <p>This page documents changes to the checker. The page <a href="https://www.w3.org/International/quicktips/doc/checker">Internationalization Checker reports</a> lists all checks made, with the report messages and links to tests. New and updated checks listed below link to that page for details.</p>

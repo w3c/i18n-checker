@@ -289,7 +289,7 @@ class Checker {
 		if ($this->doc->dirControls != null) {
 			foreach ($this->doc->dirControls as $key => $val) {
 				$totalCtrls += $val;				
-				if ($val > 0) $results[] = '<span title="Number indicates how many. # precedes escapes, & entities, rest are characters.">'.$key.'<span class="valCount"> '.$val.'</span></span>'; 
+				if ($val > 0) $results[] = '<span title="'.lang('direction_count').'">'.$key.'<span class="valCount"> '.$val.'</span></span>';
 				}
 		}
 		$code = count($results) == 0 ? null : 'Total: '.$totalCtrls;
@@ -350,7 +350,7 @@ class Checker {
 		if ($this->doc->i18nAttributes != null) {
 			foreach ($this->doc->i18nAttributes as $key => $val) {
 				$totalCtrls += $val;				
-				if ($val > 0) $results[] = '<span title="Number indicates how many.">'.$key.'<span class="valCount"> '.$val.'</span></span>'; 
+				if ($val > 0) $results[] = '<span title="'.lang('value_count').'">'.$key.'<span class="valCount"> '.$val.'</span></span>';
 				}
 		}
 		//$code = count($results) == 0 ? null : 'Total: '.$totalCtrls;
@@ -372,7 +372,7 @@ class Checker {
 		if ($this->doc->i18nElements != null) {
 			foreach ($this->doc->i18nElements as $key => $val) {
 				$totalCtrls += $val;				
-				if ($val > 0) $results[] = '<span title="Number indicates how many.">'.$key.'<span class="valCount"> '.$val.'</span></span>'; 
+				if ($val > 0) $results[] = '<span title="'.lang('value_count').'">'.$key.'<span class="valCount"> '.$val.'</span></span>';
 				}
 		}
 		//$code = count($results) == 0 ? null : 'Total: '.$totalCtrls;

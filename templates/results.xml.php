@@ -30,7 +30,7 @@ $reps = array (
 
 ?>
 
-<observationresponse xmlns="http://www.w3.org/2009/10/unicorn/observationresponse" ref="<?php echo htmlspecialchars($uri); ?>" xml:lang="en">
+<observationresponse xmlns="http://www.w3.org/2009/10/unicorn/observationresponse" ref="<?php echo htmlspecialchars($uri); ?>" xml:lang="<?php echo $lang ?>">
 
 <?php if (Report::getErrorCount() > 0) { ?>
 	<status value="failed" />
