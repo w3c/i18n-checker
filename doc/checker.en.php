@@ -7,7 +7,12 @@ function pr ($text) {
 		$result .= '<p>'.$val.'</p>';
 		return $result;
 	}
-$testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%2Ftests%2Fgenerate?test=';
+$scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+$scriptName = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_NAME']) : '/doc/checker.en.php';
+$base = rtrim(dirname(dirname($scriptName)), '/');
+if ($base === '.') { $base = ''; }
+$testpath = 'href="../www/check?uri=' . urlencode($scheme.'://'.$host.$base.'/tests/generate.php?test=');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -123,25 +128,6 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
 	margin-top: -2em;
 	font-style:italic;
 }
-.new:before {
-	content: 'New!';
-}
-.update:before {
-	content: 'Updated!';
-}
-.new:before, .update:before {
-	position: absolute;
-	top: 0;
-	right:0;
-	font-size: 1.5em;
-	padding: 5px 10px;
-	line-height: 1;
-	background-color: yellow;
-	border-radius: 20px;
-	box-shadow: 5px 5px 3px #AFABAB;
-	margin: 10px 20px 0 0;
-	border: 1px solid #ccc;
-	}
 </style>
 </head>
 
@@ -207,7 +193,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="noindoc"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -216,7 +202,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
 <section id="bom">
   <h2>Character encoding: BOM</h2>
   
-  <section class="message update" id="rep_charset_bom_found">
+  <section class="message" id="rep_charset_bom_found">
     <?php $checkId='rep_charset_bom_found'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_charset_bom_found-conditions-and-severity">
@@ -261,22 +247,22 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="bomfound"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="bomfound2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_charset_bom_diff_encoding">
+  <section class="message" id="rep_charset_bom_diff_encoding">
     <?php $checkId='rep_charset_bom_diff_encoding'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_charset_bom_diff_encoding-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Comment:" /> The page has a UTF-8 BOM at the top and a non-UTF-8 encoding declaration elsewhere.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> The page has a UTF-8 BOM at the top and a non-UTF-8 encoding declaration elsewhere.</li>
       </ul>
     </section>
     <section id="rep_charset_bom_diff_encoding-explanation">
@@ -302,31 +288,20 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         </li>
       </ol>
     </section>
-    <section id="rep_charset_bom_diff_encoding-notes">
-      <h4>Notes</h4>
-      <ol>
-        <li>
-          <p>No need to test for UTF-8 BOM with non-UTF-8 encoding, since that's picked up by the multiple encoding test.</p>
-        </li>
-      </ol>
-    </section>
     <section id="rep_charset_bom_diff_encoding-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bomdiffencoding"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="bomdiffencoding2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="bomdiffencoding3"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="bomdiffencoding4"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-      <p>
-        <?php $testnum="bomdiffencoding5"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_charset_bom_in_content">
@@ -362,8 +337,8 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
     <section id="rep_charset_bom_in_content-tests">
       <h4>Tests</h4>
       <p>
-        <?php $testnum="bomdiffencoding5"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <?php $testnum="203"; ?>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_charset_no_visible_charset">
@@ -404,7 +379,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="204"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -414,7 +389,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   <h2>Character encoding: XML declaration</h2>
   
   
-  <section class="message update" id="rep_charset_xml_decl_used">
+  <section class="message" id="rep_charset_xml_decl_used">
     <?php $checkId='rep_charset_xml_decl_used'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_charset_xml_decl_used-conditions-and-severity">
@@ -449,7 +424,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/syntax.html#writing">HTML5, 8.1 Writing HTML documents</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/syntax.html#writing">HTML Standard: Writing HTML documents</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#PI-and-xml">Polyglot Markup: HTML-Compatible XHTML Documents, 2. Processing Instructions and the XML Declaration</a> <span class="type">specification</span></p>
@@ -469,19 +444,19 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="205"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message update" id="rep_charset_no_effective_charset">
+  <section class="message" id="rep_charset_no_effective_charset">
     <?php $checkId='rep_charset_no_effective_charset'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_charset_no_effective_charset-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Warning:" /> <span class="formats">html</span> The page has an XML declaration and no other character encoding declaration.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> The page has an XML declaration and no other character encoding declaration.</li>
       </ul>
     </section>
     <section id="rep_charset_no_effective_charset-explanation">
@@ -503,10 +478,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html-markup/syntax.html#character-encoding">HTML: The Markup Language, 4.2. Character encoding declaration</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#charset">HTML Standard: Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/syntax.html#writing">HTML5, 8.1 Writing HTML documents</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/syntax.html#writing">HTML Standard: Writing HTML documents</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#PI-and-xml">Polyglot Markup: HTML-Compatible XHTML Documents, 2. Processing Instructions and the XML Declaration</a> <span class="type">specification</span></p>
@@ -523,7 +498,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="206"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -561,7 +536,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#attr-meta-http-equiv-content-type">HTML5, 4.2.5.3 Pragma directives</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-content-type">HTML Standard: Pragma directives</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -569,12 +544,12 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="207"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message update" id="rep_charset_meta_ineffective">
+  <section class="message" id="rep_charset_meta_ineffective">
     <?php $checkId='rep_charset_meta_ineffective'; ?>
     <!-- meta encoding declarations don't work with XML -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -604,68 +579,25 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html-markup/syntax.html#character-encoding">HTML: The Markup Language, 4.2. Character encoding declaration</a> <span class="type">specification</span></p>
-        </li>
-        <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#charset">HTML5, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#charset">HTML Standard: Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/xhtml1/#C_9">XHTML 1.0, C.9. Character Encoding</a> <span class="type">specification</span></p>
         </li>
       </ol>
-      <section id="rep_charset_meta_ineffective-tests">
-        <h4>Tests</h4>
-        <p>
-          <?php $testnum="208"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-        <p>
-          <?php $testnum="209"; ?>
-          <a target="_blank" <?php echo $testpath; ?>209%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-      </section>
+    </section>
+    <section id="rep_charset_meta_ineffective-tests">
+      <h4>Tests</h4>
+      <p>
+        <?php $testnum="208"; ?>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
+      <p>
+        <?php $testnum="209"; ?>
+        <a target="_blank" <?php echo $testpath; ?>209%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath; ?>209%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
-  
-  <!--div class="section2">
-	    <div class="message">
-	      <?php $checkId='rep_charset_meta_charset_invalid'; ?> A meta tag with a charset attribute will cause validation to fail 
-            <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-	      <div class="h4">
-	        <h4>Conditions and severity</h4>
-	        <div class="insidenote">[<?php echo $checkId; ?>]</div>
-          </div>
-	      <ul class="conditions">
-	        <li><img src="media/images/warning.png" alt="Warning:" /> <span class="formats">html,xhtml,xhtml10x,xhtml11x</span> The page contains a meta element with a charset attribute.</li>
-          </ul>
-	      <div class="h4">
-	        <h4>Explanation</h4>
-          </div>
-	      <?php echo pr($language[$checkId.'_expl']); ?>
-	      <div class="h4">
-	        <h4>What to do</h4>
-          </div>
-	      <?php echo pr($language[$checkId.'_todo']); ?>
-	      <div class="h4">
-	        <h4>Further reading</h4>
-          </div>
-	      <?php echo pr($language[$checkId.'_link']); ?>
-	      <div class="h4">
-	        <h4>Sources</h4>
-          </div>
-	      <ol>
-	        <li class="w3">
-	          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
-	        </li>
-	        <li class="w3">
-	          <p class="link"><a href="https://www.w3.org/TR/xhtml1/#C_9">XHTML 1.0, C.9. Character Encoding</a> <span class="type">specification</span></p>
-            </li>
-	        <li class="w3">
-	          <p class="link"><a href="https://www.w3.org/TR/html401/charset.html#h-5.2.2">HTML 4.01, 5.2.2 Specifying the character encoding</a> <span class="type">specification</span></p>
-            </li>
-	      </ol>
-	    </div>
-      </div-->
-  
-  <section class="message update" id="rep_charset_incorrect_use_meta">
+
+  <section class="message" id="rep_charset_incorrect_use_meta">
     <?php $checkId='rep_charset_incorrect_use_meta'; ?>
     <!-- Incorrect use of meta encoding declarations -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -673,7 +605,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Warning:" /> <span class="formats">xml</span> The page contains <em>only</em> a <code class="kw" translate="no">meta</code> element with a <code class="kw" translate="no">charset</code> attribute or a <code class="kw" translate="no">meta</code> element with an <code class="kw" translate="no">http-equiv</code> attribute in the Encoding declaration state, and the encoding specified is not utf8/utf16.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">xml</span> The page contains <em>only</em> a <code class="kw" translate="no">meta</code> element with a <code class="kw" translate="no">charset</code> attribute or a <code class="kw" translate="no">meta</code> element with an <code class="kw" translate="no">http-equiv</code> attribute in the Encoding declaration state, and the encoding specified is not utf8/utf16.</li>
       </ul>
     </section>
     <section id="rep_charset_incorrect_use_meta-explanation">
@@ -692,9 +624,6 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link">This section still to be worked on</p>
-        </li>
-        <li class="w3">
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
@@ -709,10 +638,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="incorrectusemeta"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="incorrectusemeta2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_charset_multiple_meta">
@@ -745,10 +674,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#the-meta-element">HTML5, 4.2.5 The meta element</a> <span class="type">article</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#the-meta-element">HTML Standard: The meta element</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/parsing.html#the-input-stream">HTML5, 8.2.2 The input stream</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/parsing.html#the-input-stream">HTML Standard: The input stream</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -756,13 +685,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="211"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="212"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="214"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_charset_utf16_meta">
@@ -773,7 +702,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         <h4>Conditions and severity</h4>
         <div class="insidenote">[<?php echo $checkId; ?>]</div>
         <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> The page is encoded as UTF16 and a <code class="kw" translate="no">meta</code> encoding declaration is used.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> The page is encoded as UTF-16 and has a <code class="kw" translate="no">meta</code> encoding declaration specifying UTF-16.</li>
       </ul>
       </section>
       <section id="rep_charset_utf16_meta-explanation">
@@ -795,7 +724,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#charset">HTML5, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#charset">HTML Standard: Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
       </ol>
       </section>
@@ -808,7 +737,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         <h4>Conditions and severity</h4>
         <div class="insidenote">[<?php echo $checkId; ?>]</div>
         <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Error:" /> The page is not encoded as UTF16 and a <code class="kw" translate="no">meta</code> encoding declaration is used.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> The page is not encoded as UTF-16, but a <code class="kw" translate="no">meta</code> encoding declaration specifies UTF-16.</li>
       </ul>
       </section>
       <section id="rep_charset_bogus_utf16-explanation">
@@ -830,9 +759,18 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/parsing.html#the-input-stream">HTML5, 8.2.2 The input stream</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/parsing.html#the-input-stream">HTML Standard: The input stream</a> <span class="type">specification</span></p>
         </li>
       </ol>
+      </section>
+      <section class="tests" id="rep_charset_bogus_utf16-tests">
+        <h4>Tests</h4>
+        <p>
+          <?php $testnum="51"; ?>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
+        <p>
+          <?php $testnum="52"; ?>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       </section>
   </section>
   <section class="message" id="rep_charset_utf16lebe">
@@ -900,7 +838,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/parsing.html#determining-the-character-encoding">HTML5, 8.2.2.1 Determining the character encoding</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/parsing.html#determining-the-character-encoding">HTML Standard: Determining the character encoding</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -908,10 +846,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="215"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="216"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -921,7 +859,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   <h2>Character encoding: charset attribute</h2>
   
   
-  <section class="message update" id="rep_charset_charset_attr">
+  <section class="message" id="rep_charset_charset_attr">
     <?php $checkId='rep_charset_charset_attr'; ?>
     <!-- charset attribute used on a or link elements -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -951,7 +889,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations#httpheadwhat">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/obsolete.html#non-conforming-features">HTML5, 11.2 Non-conforming features</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/obsolete.html#non-conforming-features">HTML Standard: Non-conforming features</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -959,13 +897,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="217"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="218"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="219"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -975,7 +913,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   <h2>Character encoding: other</h2>
   
   
-  <section class="message update" id="rep_charset_none">
+  <section class="message" id="rep_charset_none">
     <?php $checkId='rep_charset_none'; ?>
     <!-- No character encoding information -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1005,13 +943,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html-markup/syntax.html#character-encoding">HTML: The Markup Language, 4.2. Character encoding declaration</a> <span class="type">specification</span></p>
-        </li>
-        <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html51/document-metadata.html#specifying-the-documents-character-encoding">HTML5.1, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
-        </li>
-        <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#charset">HTML5, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#charset">HTML Standard: Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html401/charset.html#h-5.2.2">HTML 4.01, 5.2.2 Specifying the character encoding</a> <span class="type">specification</span></p>
@@ -1025,7 +957,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="220"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_charset_no_encoding_xml">
@@ -1069,7 +1001,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="221"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_charset_no_utf8">
@@ -1102,7 +1034,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-choosing-encodings">Choosing &amp; applying a character encoding</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#charset">HTML5, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#charset">HTML Standard: Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#character-encoding">Polyglot Markup: 3. Specifying a Document's Character Encoding</a> <span class="type">specification</span></p>
@@ -1113,21 +1045,21 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum=222; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum=223; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum=224; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum=225; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_charset_legacy">
+  <section class="message" id="rep_charset_legacy">
     <?php $checkId='rep_charset_legacy'; ?>
     <!-- Non-preferred name used for legacy character encoding  -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1135,7 +1067,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Warning:" /> Any type of character encoding declaration found with a name that isn't the preferred name in the Encoding spec.</li>
+        <li><img src="media/images/warning.png" alt="Warning:" /> Any type of character encoding declaration found with a name that isn't the preferred name in the Encoding spec.</li>
       </ul>
     </section>
     <section id="rep_charset_legacy-explanation">
@@ -1157,7 +1089,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-choosing-encodings">Choosing &amp; applying a character encoding</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#charset">HTML5, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#charset">HTML Standard: Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href='https://encoding.spec.whatwg.org/#names-and-labels'>Encoding Spec: Names and labels</a> <span class="type">specification</span></p>
@@ -1168,21 +1100,21 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum=226; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum=227; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum=228; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum=229; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_charset_unknown">
+  <section class="message" id="rep_charset_unknown">
     <?php $checkId='rep_charset_unknown'; ?>
     <!-- Non-preferred name used for legacy character encoding  -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1190,7 +1122,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Warning:" /> Any type of character encoding declaration found with a name that isn't listed in the Encoding spec.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> Any type of character encoding declaration found with a name that isn't listed in the Encoding spec.</li>
       </ul>
     </section>
     <section id="rep_charset_unknown-explanation">
@@ -1212,7 +1144,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
           <p class="link"><a href="https://www.w3.org/International/questions/qa-choosing-encodings">Choosing &amp; applying a character encoding</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#charset">HTML5, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#charset">HTML Standard: Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href='https://encoding.spec.whatwg.org/#names-and-labels'>Encoding Spec: Names and labels</a> <span class="type">specification</span></p>
@@ -1223,10 +1155,54 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum=230; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum=231; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
+    </section>
+  </section>
+  <section class="message" id="rep_charset_conflict">
+    <?php $checkId='rep_charset_conflict'; ?>
+    <!-- Conflicting character encoding declarations -->
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_conflict-conditions-and-severity">
+      <h4>Conditions and severity</h4>
+      <div class="insidenote">[<?php echo $checkId; ?>]</div>
+      <ul class="conditions">
+        <li><img src="media/images/error.png" alt="Error:" /> Character encoding declarations in the page disagree with each other.</li>
+      </ul>
+    </section>
+    <section id="rep_charset_conflict-explanation">
+      <h4>Explanation</h4>
+      <?php echo pr($language[$checkId.'_expl']); ?>
+    </section>
+    <section id="rep_charset_conflict-what-to-do">
+      <h4>What to do</h4>
+      <?php echo pr($language[$checkId.'_todo']); ?>
+    </section>
+    <section id="rep_charset_conflict-further-reading">
+      <h4>Further reading</h4>
+      <?php echo pr($language[$checkId.'_link']); ?>
+    </section>
+    <section id="rep_charset_conflict-sources">
+      <h4>Sources</h4>
+      <ol>
+        <li class="w3">
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
+        </li>
+        <li class="w3">
+          <p class="link"><a href="https://www.w3.org/TR/charmod/#C034">Character Model for the World Wide Web, 4.4.1 Mandating a unique character encoding, C034</a> <span class="type">specification</span></p>
+        </li>
+        <li class="w3">
+          <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#character-encoding">Polyglot Markup: HTML-Compatible XHTML Documents, 3. Specifying a Document's Character Encoding</a> <span class="type">specification</span></p>
+        </li>
+      </ol>
+    </section>
+    <section class="tests" id="rep_charset_conflict-tests">
+      <h4>Tests</h4>
+      <p>
+        <?php $testnum="allfullup"; ?>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -1236,7 +1212,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   <h2>Language: attributes</h2>
   
   
-  <section class="message update" id="rep_lang_missing_html_attr">
+  <section class="message" id="rep_lang_missing_html_attr">
     <?php $checkId='rep_lang_missing_html_attr'; ?>
     <!-- A tag uses an xml:lang attribute without an associated lang attribute-->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1247,14 +1223,14 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> In any tag there is an <code class="kw" translate="no">xml:lang</code> attribute but no <code class="kw" translate="no">lang</code> attribute.</li>
       </ul>
     </section>
-    <section id="rep_lang_missing_html_attr-what-to-do">
-      <h4>What to do</h4>
+    <section id="rep_lang_missing_html_attr-explanation">
+      <h4>Explanation</h4>
       <p class="formats">html5</p>
       <?php echo pr($language[$checkId.'_expl_html']); ?>
       <p class="formats">xhtml</p>
       <?php echo pr($language[$checkId.'_expl_xhtml']); ?>
     </section>
-    <section id="rep_lang_missing_html_attr-what-to-do-2">
+    <section id="rep_lang_missing_html_attr-what-to-do">
       <h4>What to do</h4>
       <p class="formats">html5</p>
       <?php echo pr($language[$checkId.'_todo_html']); ?>
@@ -1269,10 +1245,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-lang-and-xml:lang-attributes">HTML5, 3.2.3.3 The lang and xml:lang attributes</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">HTML Standard: The lang and xml:lang attributes</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1287,15 +1263,14 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
     </section>
     <section class="tests" id="rep_lang_missing_html_attr-tests">
       <h4>Tests</h4>
-      </p>
       <p>
         <?php $testnum="missinghtmlattr"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message update" id="rep_lang_missing_xml_attr">
+  <section class="message" id="rep_lang_missing_xml_attr">
     <!-- A tag uses a lang attribute without an associated xml:lang attribute -->
     <?php $checkId='rep_lang_missing_xml_attr'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1303,7 +1278,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Warning:" /> <span class="formats">xml</span> In any tag there is a <code class="kw" translate="no">lang</code> attribute but no <code class="kw" translate="no">xml:lang</code> attribute.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">xml</span> In any tag there is a <code class="kw" translate="no">lang</code> attribute but no <code class="kw" translate="no">xml:lang</code> attribute.</li>
         <li><img src="media/images/warning.png" alt="Warning:" /> <span class="formats">xhtml</span> as above.</li>
       </ul>
     </section>
@@ -1329,7 +1304,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1349,7 +1324,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="missingxmlattr"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_lang_conflict">
@@ -1379,10 +1354,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-lang-and-xml:lang-attributes">HTML5, 3.2.3.3 The lang and xml:lang attributes</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">HTML Standard: The lang and xml:lang attributes</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1399,10 +1374,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="langconflict"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="langconflict2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_lang_no_lang_attr">
@@ -1437,10 +1412,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-lang-and-xml:lang-attributes">HTML5, 3.2.3.3 The lang and xml:lang attributes</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">HTML Standard: The lang and xml:lang attributes</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1463,7 +1438,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="nolangattr"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   <section class="message" id="rep_lang_html_no_effective_lang">
@@ -1499,10 +1474,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-lang-and-xml:lang-attributes">HTML5, 3.2.3.3 The lang and xml:lang attributes</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">HTML Standard: The lang and xml:lang attributes</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1525,63 +1500,15 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="htmlnoeffectivelang"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="htmlnoeffectivelang2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
-  <!--div class="section2"> removed because html4 is same as html5 now
-    <div class="message">
-      <?php $checkId='rep_lang_xml_attr_in_html'; ?> This HTML file contains xml:lang attributes
-            <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-      <div class="h4">
-        <h4>Conditions and severity</h4>
-        <div class="insidenote">[<?php echo $checkId; ?>]</div>
-      </div>
-      <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> In any tag there is an xml:lang attribute.</li>
-      </ul>
-      <div class="h4">
-        <h4>Explanation</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_expl']); ?>
-      <div class="h4">
-        <h4>What to do</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_todo']); ?>
-      <div class="h4">
-        <h4>Further reading</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_link']); ?>
-      <div class="h4">
-        <h4>Sources</h4>
-      </div>
-      <ol>
-        <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
-        </li>
-			      <li class="w3">
-			        <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-lang-and-xml:lang-attributes">HTML5, 3.2.3.3 The lang and xml:lang attributes</a> <span class="type">specification</span></p>
-			      </li>
-			      <li class="w3">
-			        <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
-			      </li>
-			      <li class="w3">
-			        <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.1">HTML 4.01, 8.1 Specifying the language of content: the lang attribute</a> <span class="type">specification</span></p>
-			      </li>
-			      <li class="w3">
-			        <p class="link"><a href="https://www.w3.org/TR/xhtml1/#C_7">XHTML 1.0, C.7. The lang and xml:lang Attributes</a> <span class="type">specification</span></p>
-			      </li>
-			      <li class="w3">
-			        <p class="link"><a href="https://www.w3.org/TR/xhtml11/doctype.html#s_doctype">XHTML 1.1, 3. The XHTML 1.1 Document Type</a> <span class="type">specification</span></p>
-			      </li>
-      </ol>
-    </div>
-  </div-->
   
-  <section class="message update" id="rep_lang_malformed_attr">
+  <section class="message" id="rep_lang_malformed_attr">
     <?php $checkId='rep_lang_malformed_attr'; ?>
     <!-- A language attribute value was incorrectly formed -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1589,8 +1516,8 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Error:" /> Any tag that has an <code class="kw" translate="no">xml:lang</code> or <code class="kw" translate="no">lang</code> attribute with a value that is not just a-zA-Z0-9 plus hyphen.</li>
-        <li>Also, any tag that has an initial subtag with more than three characters.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> Any tag that has an <code class="kw" translate="no">xml:lang</code>, <code class="kw" translate="no">lang</code>, or <code class="kw" translate="no">hreflang</code> attribute with a value that is not just a-zA-Z0-9 plus hyphen.</li>
+        <li>Also, any tag whose language tag has subtags with invalid lengths or order (for example, an initial subtag with more than three characters).</li>
       </ul>
     </section>
     <section id="rep_lang_malformed_attr-explanation">
@@ -1609,13 +1536,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">Internet-Draft: BCP 47</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47: Tags for Identifying Languages</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-lang-and-xml:lang-attributes">HTML5, 3.2.3.3 The lang and xml:lang attributes</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">HTML Standard: The lang and xml:lang attributes</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1632,17 +1559,17 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="malformedattr"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="malformedattr2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
         <p><?php $testnum="malformedattr3"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_lang_subtag_invalid">
+  <section class="message" id="rep_lang_subtag_invalid">
     <?php $checkId='rep_lang_subtag_invalid'; ?>
     <!-- A language subtag is invalid -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1650,7 +1577,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Error:" /> A language subtag is invalid.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> A language subtag in a <code class="kw" translate="no">lang</code>, <code class="kw" translate="no">xml:lang</code>, or <code class="kw" translate="no">hreflang</code> attribute is invalid.</li>
       </ul>
     </section>
     <section id="rep_lang_subtag_invalid-explanation">
@@ -1669,13 +1596,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.rfc-editor.org/rfc/bcp/bcp47.txt">Internet-Draft: BCP 47</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47: Tags for Identifying Languages</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-lang-and-xml:lang-attributes">HTML5, 3.2.3.3 The lang and xml:lang attributes</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">HTML Standard: The lang and xml:lang attributes</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1692,11 +1619,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="subtagInvalid"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-      <p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
-  <section class="message new" id="rep_lang_grandfathered">
+  <section class="message" id="rep_lang_grandfathered">
     <?php $checkId='rep_lang_grandfathered'; ?>
     <!-- A language attribute uses a grandfathered value -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1723,10 +1649,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">Internet-Draft: BCP 47</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47: Tags for Identifying Languages</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -1734,19 +1660,18 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="grandfathered"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-      <p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
-  <section class="message new" id="rep_lang_zhCNTW">
+  <section class="message" id="rep_lang_zhCNTW">
     <?php $checkId='rep_lang_zhCNTW'; ?>
-    <!-- A language attribute uses a grandfathered value -->
+    <!-- A language attribute uses zh-CN or zh-TW -->
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_lang_zhCNTW-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Error:" /> A language attribute uses a grandfathered value.</li>
+        <li><img src="media/images/comment.png" alt="Info:" /> A language attribute uses <code class="kw" translate="no">zh-CN</code> or <code class="kw" translate="no">zh-TW</code>.</li>
       </ul>
     </section>
     <section id="rep_lang_zhCNTW-explanation">
@@ -1765,10 +1690,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/articles/language-tags/#script"><cite>The script subtag</cite>, in Language tags in HTML and XML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/articles/language-tags/#script"><cite>The script subtag</cite>, in Language tags in HTML and XML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="http://www.rfc-editor.org/rfc/bcp/bcp47.txt">Internet-Draft: BCP 47</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.rfc-editor.org/rfc/bcp/bcp47.txt">BCP 47: Tags for Identifying Languages</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -1776,12 +1701,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="zhCNTW"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-      <p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="zhCNTW2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-      <p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
@@ -1791,7 +1714,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   <h2>Language: Content-Language meta</h2>
   
   
-  <section class="message update" id="rep_lang_content_lang_meta">
+  <section class="message" id="rep_lang_content_lang_meta">
     <?php $checkId='rep_lang_content_lang_meta'; ?>
     <!-- Content-Language meta element used to set the default document language -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -1818,10 +1741,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#pragma-directives">HTML5, 4.2.5.3 Pragma directives</a> <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/semantics.html#pragma-directives">HTML Standard: Pragma directives</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/TR/html-polyglot/#language-attributes">Polyglot markup, 7.2 Language Attributes</a> <span class="type">specification</span></p>
@@ -1832,10 +1755,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="contentlangmeta"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
-      <p>
-        <?php $testnum="contentlangmeta2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -1868,7 +1788,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-css-normalization">Unicode normalization forms</a > <span class="type">article</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-css-normalization">Unicode normalization forms</a> <span class="type">article</span></p>
         </li>
       </ol>
     </section>
@@ -1876,7 +1796,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="nonnfc"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 </section>
@@ -1909,13 +1829,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/questions/qa-b-and-i-tags.en.php">Using &lt;b&gt; and &lt;i&gt; tags</a > <span class="type">article</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-b-and-i-tags.en.php">Using &lt;b&gt; and &lt;i&gt; tags</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-b-element">HTML5, 4.6.17 The b element</a > <span class="type">article</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-b-element">HTML Standard: The b element</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-i-element">HTML5, 4.6.16 The i element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-i-element">HTML Standard: The i element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -1923,7 +1843,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="bitagsnoclass"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
@@ -1955,13 +1875,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/questions/qa-b-and-i-tags.en.php">Using &lt;b&gt; and &lt;i&gt; tags</a > <span class="type">article</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-b-and-i-tags.en.php">Using &lt;b&gt; and &lt;i&gt; tags</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-b-element">HTML5, 4.6.17 The b element</a > <span class="type">article</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-b-element">HTML Standard: The b element</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-i-element">HTML5, 4.6.16 The i element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-i-element">HTML Standard: The i element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -1969,12 +1889,12 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="bitagsnoclass2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_control_escapes">
+  <section class="message" id="rep_markup_control_escapes">
     <?php $checkId='rep_markup_control_escapes'; ?>
     <!-- Escaped characters addressing control code range -->
     <h3><?php echo $language[$checkId]; ?></h3>
@@ -2001,7 +1921,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html51/dom.html#kinds-of-content-phrasing-content">HTML5.1, 3.2.4.2.5. Phrasing content</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/parsing.html#numeric-character-reference-end-state">HTML Standard: Numeric character reference end state</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2009,19 +1929,19 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="controlEscapes"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_translate_incorrect">
+  <section class="message" id="rep_markup_translate_incorrect">
     <?php $checkId='rep_markup_translate_incorrect'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_translate_incorrect-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/error.png" alt="Error:" /> One or more <code class="kw" translate="no">translate</code> attributes have incorrect values<code class="kw" translate="no"></code>.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> One or more <code class="kw" translate="no">translate</code> attributes have incorrect values.</li>
       </ul>
     </section>
     <section id="rep_markup_translate_incorrect-explanation">
@@ -2040,7 +1960,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://w3c.github.io/html/dom.html#the-translate-attribute">HTML5, 3.2.5.4. The translate attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-translate-attribute">HTML Standard: The translate attribute</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2048,13 +1968,12 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="translateIncorrect"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
-      <p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_align">
+  <section class="message" id="rep_markup_align">
     <?php $checkId='rep_markup_align'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_align-conditions-and-severity">
@@ -2080,7 +1999,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html51/obsolete.html#obsolete-but-conforming-features">HTML5.1, 11.1. Obsolete but conforming features</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/obsolete.html#obsolete-but-conforming-features">HTML Standard: Obsolete but conforming features</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2088,13 +2007,12 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="align"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
-      <p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_surrogate_escapes">
+  <section class="message" id="rep_markup_surrogate_escapes">
     <?php $checkId='rep_markup_surrogate_escapes'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_surrogate_escapes-conditions-and-severity">
@@ -2120,7 +2038,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://w3c.github.io/html/dom.html#the-translate-attribute">HTML5, 3.2.5.4. The translate attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/parsing.html#numeric-character-reference-end-state">HTML Standard: Numeric character reference end state</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2128,8 +2046,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="surrogateEscapes"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
-      <p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
 
@@ -2166,13 +2083,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-dir-attribute">HTML5, 3.2.3.5 The dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute">HTML Standard: The dir attribute</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2180,19 +2097,19 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         <h4>Tests</h4>
         <p>
           <?php $testnum="dirIncorrect"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_dir_default">
+  <section class="message" id="rep_markup_dir_default">
     <?php $checkId='rep_markup_dir_default'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_dir_default-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/comment.png" alt="Info:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, but there are <code class="kw" translate="no">dir</code> attributes elsewhere on the page.</li>
+        <li><img src="media/images/comment.png" alt="Info:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, <code class="kw" translate="no">sd</code>, <code class="kw" translate="no">azb</code>, <code class="kw" translate="no">pnb</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, but there are <code class="kw" translate="no">dir</code> attributes elsewhere on the page.</li>
       </ul>
     </section>
     <section id="rep_markup_dir_default-explanation">
@@ -2211,13 +2128,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-dir-attribute">HTML5, 3.2.3.5 The dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute">HTML Standard: The dir attribute</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2225,28 +2142,28 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         <h4>Tests</h4>
         <p>
           <?php $testnum="dirDefault"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
         <p>
           <?php $testnum="dirDefault2"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
         <p>
           <?php $testnum="dirDefault3"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
         <p>
           <?php $testnum="dirDefault4"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_no_dir">
+  <section class="message" id="rep_markup_no_dir">
     <?php $checkId='rep_markup_no_dir'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_no_dir-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/warning.png" alt="warning:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, nor elsewhere on the page.</li>
+        <li><img src="media/images/warning.png" alt="Warning:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, <code class="kw" translate="no">sd</code>, <code class="kw" translate="no">azb</code>, <code class="kw" translate="no">pnb</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, nor elsewhere on the page.</li>
       </ul>
     </section>
     <section id="rep_markup_no_dir-explanation">
@@ -2265,13 +2182,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-dir-attribute">HTML5, 3.2.3.5 The dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute">HTML Standard: The dir attribute</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2279,12 +2196,12 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         <h4>Tests</h4>
         <p>
           <?php $testnum="noDir"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_css_direction">
+  <section class="message" id="rep_markup_css_direction">
     <?php $checkId='rep_markup_css_direction'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_css_direction-conditions-and-severity">
@@ -2310,13 +2227,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/elements.html#the-dir-attribute">HTML5, 3.2.3.5 The dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute">HTML Standard: The dir attribute</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2">HTML 4.01, 8.2 Specifying the direction of text and tables: the dir attribute</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2324,7 +2241,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
         <h4>Tests</h4>
         <p>
           <?php $testnum="cssDirection"; ?>
-          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+          <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       </section>
   </section>
   
@@ -2355,13 +2272,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-bdo-element">HTML5, 4.6.24 The bdo element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdo-element">HTML Standard: The bdo element</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2369,12 +2286,12 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="bdoNoDir"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
     
     
   </section>
-  <section class="message new" id="rep_markup_bdo_auto">
+  <section class="message" id="rep_markup_bdo_auto">
     <?php $checkId='rep_markup_bdo_auto'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_bdo_auto-conditions-and-severity">
@@ -2400,13 +2317,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-bdo-element">HTML5, 4.6.24 The bdo element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdo-element">HTML Standard: The bdo element</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2414,19 +2331,19 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="bdoAuto"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_bogus_dir_entities">
+  <section class="message" id="rep_markup_bogus_dir_entities">
     <?php $checkId='rep_markup_bogus_dir_entities'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_bogus_dir_entities-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/warning.png" alt="Error:" /> The page contains one of the following named character references, or the uppercase equivalent: <code class="kw" translate="no">&amp;rle;, &amp;lre;, &amp;pdf;, &amp;rli;, &amp;lri;, &amp;fsi;, &amp;pdi;, &amp;rlo;, &amp;lro;</code><code class="kw" translate="no"></code>.</li>
+        <li><img src="media/images/error.png" alt="Error:" /> The page contains one of the following named character references, or the uppercase equivalent: <code class="kw" translate="no">&amp;rle;, &amp;lre;, &amp;pdf;, &amp;rli;, &amp;lri;, &amp;fsi;, &amp;pdi;</code>.</li>
       </ul>
     </section>
     <section id="rep_markup_bogus_dir_entities-explanation">
@@ -2445,13 +2362,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-bdo-element">HTML5, 4.6.24 The bdo element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdo-element">HTML Standard: The bdo element</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2459,19 +2376,19 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="bogusDirEntities"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_dir_control_codes">
+  <section class="message" id="rep_markup_dir_control_codes">
     <?php $checkId='rep_markup_dir_control_codes'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_dir_control_codes-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/warning.png" alt="Warning:" /> The page contains one or more Unicode code points that are used as directional controls<code class="kw" translate="no"></code>.</li>
+        <li><img src="media/images/warning.png" alt="Warning:" /> The page contains one or more Unicode code points that are used as directional controls.</li>
       </ul>
     </section>
     <section id="rep_markup_dir_control_codes-explanation">
@@ -2490,13 +2407,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-bdo-element">HTML5, 4.6.24 The bdo element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdo-element">HTML Standard: The bdo element</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2504,28 +2421,28 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="dirControls"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="dirControls2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="dirControls3"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="dirControls4"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_dir_escapes">
+  <section class="message" id="rep_markup_dir_escapes">
     <?php $checkId='rep_markup_dir_escapes'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_dir_escapes-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/comment.png" alt="Info:" /> The page contains one or more character references for directional controls<code class="kw" translate="no"></code>.</li>
+        <li><img src="media/images/comment.png" alt="Info:" /> The page contains one or more character references for directional controls.</li>
       </ul>
     </section>
     <section id="rep_markup_dir_escapes-explanation">
@@ -2544,13 +2461,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-bdo-element">HTML5, 4.6.24 The bdo element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdo-element">HTML Standard: The bdo element</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2558,28 +2475,28 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="dirControls"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="dirControls2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="dirControls3"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="dirControls4"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
   
-  <section class="message new" id="rep_markup_dir_unbalanced">
+  <section class="message" id="rep_markup_dir_unbalanced">
     <?php $checkId='rep_markup_dir_unbalanced'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>
     <section id="rep_markup_dir_unbalanced-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/warning.png" alt="Warning:" /> The page contains an odd number of paired directional controls<code class="kw" translate="no"></code>.</li>
+        <li><img src="media/images/warning.png" alt="Warning:" /> The page contains an odd number of paired directional controls.</li>
       </ul>
     </section>
     <section id="rep_markup_dir_unbalanced-explanation">
@@ -2598,13 +2515,13 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Sources</h4>
       <ol>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a ><span class="type">tutorial</span></p>
+          <p class="link"><a href="https://www.w3.org/International/questions/qa-html-dir">Structural markup and right-to-left text in HTML</a> <span class="type">article</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html5/text-level-semantics.html#the-bdo-element">HTML5, 4.6.24 The bdo element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-bdo-element">HTML Standard: The bdo element</a> <span class="type">specification</span></p>
         </li>
         <li class="w3">
-          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a > <span class="type">specification</span></p>
+          <p class="link"><a href="https://www.w3.org/TR/html401/struct/dirlang.html#h-8.2.4">HTML 4.01, 8.2.4 Overriding the bidirectional algorithm: the BDO element</a> <span class="type">specification</span></p>
         </li>
       </ol>
     </section>
@@ -2612,10 +2529,10 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="dirUnbalanced"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
       <p>
         <?php $testnum="dirUnbalanced2"; ?>
-        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>" </p>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
   
