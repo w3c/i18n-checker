@@ -1,22 +1,71 @@
+<?php
+$language = parse_ini_file(__DIR__.'/../langs/en.properties');
+function pr ($text) {
+	$result = '';
+	$array = (array)$text;
+		foreach ($array as $val)
+		$result .= '<p>'.$val.'</p>';
+		return $result;
+	}
+$testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%2Ftests%2Fgenerate?test=';
+?>
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-<meta charset="utf-8" />
+<meta charset="utf-8">
 <title>Internationalization Checker reports</title>
-<meta name="description"
- content="Lists information about checks run by the i18n-checker." />
-<link rel="copyright" href="#copyright"/>
-<script src="https://www.w3.org/International/javascript/articletoc.js" type="text/javascript">
+<meta name="description" content="Lists information about checks run by the i18n-checker.">
+<script>
+var f = { }
+
+// AUTHORS should fill in these assignments:
+f.directory = 'quicktips/doc/' // the path to this file, not including /International or the file name
+f.filename = 'checker' // the file name WITHOUT extensions
+f.authors = 'Richard Ishida, W3C' // author(s) and affiliations
+f.previousauthors = '' // as above
+f.modifiers = 'Fuqiao Xue, W3C' // people making substantive changes, and their affiliation
+f.searchString = 'article-checker' // blog search string - usually the filename without extensions
+f.firstPubDate = '2011-07-08' // date of the first publication of the document (after review)
+f.lastSubstUpdate = { date:'2026-12-18', time:'14:19'}  // date and time of latest substantive changes to this document
+f.status = 'published'  // should be one of draft, review, published, notreviewed or obsolete
+f.path = 'https://www.w3.org/International/' // what you need to prepend to a URL to get to the /International directory
+
+// AUTHORS AND TRANSLATORS should fill in these assignments:
+f.thisVersion = { date:'2026-12-18', time:'08:00'} // date and time of latest edits to this document/translation
+f.contributors = '' // people providing useful contributions or feedback during review or at other times
+// make sure to translate the information in the meta description element
+// also make sure that the lang attribute on the html tag is correct!
+f.sources = '' // describes sources of information
+
+// TRANSLATORS should fill in these assignments:
+f.translators = 'xxxNAME, ORG' // translator(s) and their affiliation - a elements allowed, but use double quotes for attributes
+
+f.breadcrumb = 'characters'
+
+f.additionalLinks = ''
 </script>
+<script src="checker-data/translations.js"> </script>
+<script src="https://www.w3.org/International/javascript/doc-structure/article-dt.js"></script>
+<script src="https://www.w3.org/International/javascript/boilerplate-text/boilerplate-en.js"></script>
+<!--TRANSLATORS must change -en in the line just above to the subtag for their language! -->
+<script>
+// The document history lives in the i18n-checker repository, not i18n-drafts.
+s.historyOfDocumentChanges = 'For the history of document changes, see the <a href="https://www.w3.org/blog/International/tag/article-checker/">news feed</a> for substantive changes, and the <a href="https://github.com/w3c/i18n-checker/commits/main/doc/checker.en.php">Github commit list</a> for all changes since Jan 2016.';
+</script>
+<script src="https://www.w3.org/International/javascript/doc-structure/article-2022.js"></script>
+<script src="https://www.w3.org/International/javascript/articletoc-2022.js"></script>
+<script>
+// Feedback links for this page should go to the i18n-checker repository.
+g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'https://github.com/w3c/i18n-checker/issues/new');
+</script>
+<link rel="stylesheet" href="https://www.w3.org/International/style/article-2022.css">
+<link rel="copyright" href="#copyright">
 <style>
 .unlinked {
 	font-size: 150%;
 	color: red;
 	line-height: 1.5;
 }
-</style>
-<link rel="stylesheet" href="https://www.w3.org/International/style/article-2016.css" type="text/css" />
-<style type="text/css" media="all">
 .message h4 {
 	margin-left: 0;
 	margin-bottom: 0;
@@ -63,6 +112,7 @@
 .message h3 {
 	margin-left: 0;
 	margin-right: 0;
+	margin-top: 0;
 }
 .message ol, .message ul  {
 	padding-left: 0;
@@ -94,90 +144,52 @@
 	}
 </style>
 </head>
-<?php 	
-$language = parse_ini_file('../langs/en.properties');
-function pr ($text) {
-	$result = '';
-	$array = (array)$text;
-		foreach ($array as $val)
-		$result .= '<p>'.$val.'</p>';
-		return $result;
-	}
-$testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%2Ftests%2Fgenerate?test=';
-?>
-</head>
 
 <body>
 <header>
-  <nav id="mainNavigation">
-    <aside id="mainNavigation">
-      <nav id="site-navigation"> <a href="https://www.w3.org/International/"><img id="picture" alt="World map" title="World map" src="https://www.w3.org/International/icons/world.gif" height="61" width="150"></a>
-      </nav>
-      <nav class="noprint" id="search">
-        <form method="get" action="https://www.w3.org/International/site-search.php" enctype="application/x-www-form-urlencoded" style="margin: 0;">
-          <div id="searchSite">
-            <input name="q" value="I18n site search:" onfocus="this.value=''" id="searchField" accesskey="E" maxlength="255" type="text">
-          </div>
-        </form>
-      </nav>
-      <nav id="breadcrumbs">
-        <p><a href="https://www.w3.org/International/">Home</a> &gt; <a href="https://www.w3.org/International/resources">Resources</a> &gt; <a href="https://www.w3.org/International/articlelist#characters">Articles</a></p>
-      </nav>
-      <nav class="noprint" id="toc">
-        <h2 id="internal-links" class="notoc"><a href="#internal-links">On this page</a></h2>
-    	<div id="toclocation"> </div>
-      </nav>
-    </aside>
-    <nav id="boilerplate">
-      <div id="siteicons"><a href="https://www.w3.org/" title="Go to W3C Home Page"><img src="https://www.w3.org/International/icons/w3c_home.gif" alt="Go to W3C Home Page"></a><a href="https://www.w3.org/International/" title="Go to Internationalization Activity Home Page" id="i18n-name">Internationalization</a></div>
-      <div id="sitelinks" class="noprint"><a href="https://www.w3.org/International/" title="Internationalization Activity home page.">Home</a>&nbsp; <a href="https://www.w3.org/International/resources" title="Information resources on the Internationalization site.">Resources</a>&nbsp; <a href="https://www.w3.org/International/technique-index" title="Task-based index of i18n techniques.">Techniques</a>&nbsp; <a href="https://www.w3.org/International/resource-index" title="Topic index for information on this site.">Topics</a>&nbsp; <a href="https://www.w3.org/International/log/description" title="Information about news filters and RSS feeds for W3C Internationalization.">News</a>&nbsp; <a href="https://www.w3.org/International/about#scope" title="Groups that make up the Internationalization Activity.">Groups</a>&nbsp; <a href="https://www.w3.org/International/about" title="About the Internationalization Activity.">About</a>&nbsp;	&nbsp; </div>
-      <div id="line">&nbsp;</div>
-    </nav>
-  </nav>
-  
-<h1>Internationalization Checker reports</h1>
-<section>
-  <div id="audience">
-    <p><span class="leadin">Intended audience:</span> this article is mainly intended for people developing the internationalization checker, but can also be used by those interested in tracking source references quickly for a particular report. </p>
-  </div>
-  <p>This page lists all the report messages used by the <a href="https://validator.w3.org/i18n-checker/">W3C Internationalization Checker</a>. As well as the text of the report and the severity of the report (with variants), it lists the conditions which trigger that report. It also lists references to articles or specifications that provide authoritative sources for the report.</p>
+  <nav id="mainNavigation"></nav><script>document.getElementById('mainNavigation').innerHTML = mainNavigation</script>
+
+  <h1>Internationalization Checker reports</h1>
+</header>
+
+<div id="audience">
+  <p><span class="leadin">Intended audience:</span> this article is mainly intended for people developing the internationalization checker, but can also be used by those interested in tracking source references quickly for a particular report. </p>
+  <div id="updateInfo"></div><script>document.getElementById('updateInfo').innerHTML = g.updated</script>
+</div>
+
+<p>This page lists all the report messages used by the <a href="https://validator.w3.org/i18n-checker/">W3C Internationalization Checker</a>. As well as the text of the report and the severity of the report (with variants), it lists the conditions which trigger that report. It also lists references to articles or specifications that provide authoritative sources for the report.</p>
   <p>Text such as <samp>%1</samp> indicates the location of a list or item of information that will be generated at run time when a page is checked.</p>
   <p>The checker assumes that pages served as <code class="kw" translate="no">text/html</code> are parsed by the browser as HTML5. There are sometimes alternative tests or wording for pages served as <code class="kw" translate="no">application/xhtml+xml</code>, or for XHTML 1.0 pages that might be processed outside the browser as XML.</p>
   <p>This page will be updated from time to time, as new features are added to the checker or existing features are refined.</p>
-</section>
 
 
-
-
-
-
-<section>
-  <h2><a id="httpheader" href="#httpheader">Character encoding: HTTP header</a></h2>
+<section id="httpheader">
+  <h2>Character encoding: HTTP header</h2>
   
   
-  <section class="message">
+  <section class="message" id="rep_charset_no_in_doc">
     <?php $checkId='rep_charset_no_in_doc'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_no_in_doc-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> The only encoding information is in the HTTP header.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_no_in_doc-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_in_doc-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_in_doc-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_in_doc-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -191,7 +203,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_no_in_doc-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="noindoc"; ?>
@@ -201,32 +213,32 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 </section>
 
 
-<section>
-  <h2><a id="bom" href="#bom">Character encoding: BOM</a></h2>
+<section id="bom">
+  <h2>Character encoding: BOM</h2>
   
-  <section class="message update">
+  <section class="message update" id="rep_charset_bom_found">
     <?php $checkId='rep_charset_bom_found'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_bom_found-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/comment.png" alt="Comment:" /> The page has a UTF-8 BOM at the top.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_bom_found-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_found-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_found-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_found-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -237,7 +249,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_bom_found-notes">
       <h4>Notes</h4>
       <ol>
         <li>
@@ -245,7 +257,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_bom_found-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bomfound"; ?>
@@ -257,29 +269,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_charset_bom_diff_encoding">
     <?php $checkId='rep_charset_bom_diff_encoding'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_bom_diff_encoding-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Comment:" /> The page has a UTF-8 BOM at the top and a non-UTF-8 encoding declaration elsewhere.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_bom_diff_encoding-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_diff_encoding-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_diff_encoding-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_diff_encoding-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -290,7 +302,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_bom_diff_encoding-notes">
       <h4>Notes</h4>
       <ol>
         <li>
@@ -298,7 +310,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_bom_diff_encoding-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bomdiffencoding"; ?>
@@ -317,29 +329,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_charset_bom_in_content">
     <?php $checkId='rep_charset_bom_in_content'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_bom_in_content-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> The page has a UTF-8 BOM below the top of the page.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_bom_in_content-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_in_content-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_in_content-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_bom_in_content-sources">
       <h4>Sources</h4>
       <ol>
         <li>
@@ -347,17 +359,17 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_bom_in_content-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bomdiffencoding5"; ?>
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_charset_no_visible_charset">
     <?php $checkId='rep_charset_no_visible_charset'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_no_visible_charset-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
@@ -365,19 +377,19 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <li>NOTE: For non-HTML5 pages, utf-16 bom could also be part of the condition, but this was dropped to align advice for legacy formats with HTML5.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_no_visible_charset-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_visible_charset-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_visible_charset-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_visible_charset-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -388,7 +400,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_no_visible_charset-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="204"; ?>
@@ -398,39 +410,39 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 </section>
 
 
-<section>
-  <h2><a id="xmldecl" href="#xmldecl">Character encoding: XML declaration</a></h2>
+<section id="xmldecl">
+  <h2>Character encoding: XML declaration</h2>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_charset_xml_decl_used">
     <?php $checkId='rep_charset_xml_decl_used'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_xml_decl_used-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html, xhtml</span> The page has an XML declaration.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_xml_decl_used-explanation">
       <h4>Explanation</h4>
       <p class="formats">html</p>
       <?php echo pr($language[$checkId.'_expl_html5']); ?>
       <p class="formats">xhtml</p>
       <?php echo pr($language[$checkId.'_expl_xhtml']); ?>
     </section>
-    <section>
+    <section id="rep_charset_xml_decl_used-what-to-do">
       <h4>What to do</h4>
       <p class="formats">html</p>
       <?php echo pr($language[$checkId.'_todo_html']); ?>
       <p class="formats">xhtml</p>
       <?php echo pr($language[$checkId.'_todo_xhtml']); ?>
     </section>
-    <section>
+    <section id="rep_charset_xml_decl_used-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_xml_decl_used-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -453,7 +465,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_xml_decl_used-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="205"; ?>
@@ -462,29 +474,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_charset_no_effective_charset">
     <?php $checkId='rep_charset_no_effective_charset'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_no_effective_charset-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Warning:" /> <span class="formats">html</span> The page has an XML declaration and no other character encoding declaration.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_no_effective_charset-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_effective_charset-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_effective_charset-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_effective_charset-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -507,7 +519,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_no_effective_charset-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="206"; ?>
@@ -517,32 +529,32 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 </section>
 
 
-<section>
-  <h2><a id="meta" name="meta">Character encoding: meta declaration</a></h2>
-  <section class="message">
+<section id="meta">
+  <h2>Character encoding: meta declaration</h2>
+  <section class="message" id="rep_charset_pragma">
     <?php $checkId='rep_charset_pragma'; ?>
     <!--meta character encoding declaration uses http-equiv -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_pragma-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/comment.png" alt="Comment:" /> <span class="formats">html</span> The page contains a <code class="kw" translate="no">meta</code> element with  an <code class="kw" translate="no">http-equiv</code> attribute in the Encoding declaration state.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_pragma-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_pragma-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_pragma-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_pragma-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -553,7 +565,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_pragma-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="207"; ?>
@@ -562,30 +574,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_charset_meta_ineffective">
     <?php $checkId='rep_charset_meta_ineffective'; ?>
     <!-- meta encoding declarations don't work with XML -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_meta_ineffective-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/comment.png" alt="Comment:" /> <span class="formats">xml</span> The page contains a <code class="kw" translate="no">meta</code> element with a <code class="kw" translate="no">charset</code> attribute or a <code class="kw" translate="no">meta</code> element with an <code class="kw" translate="no">http-equiv</code> attribute in the Encoding declaration state.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_meta_ineffective-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_meta_ineffective-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_meta_ineffective-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_meta_ineffective-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -601,7 +613,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
           <p class="link"><a href="https://www.w3.org/TR/xhtml1/#C_9">XHTML 1.0, C.9. Character Encoding</a> <span class="type">specification</span></p>
         </li>
       </ol>
-      <section>
+      <section id="rep_charset_meta_ineffective-tests">
         <h4>Tests</h4>
         <p>
           <?php $testnum="208"; ?>
@@ -653,30 +665,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 	    </div>
       </div-->
   
-  <section class="message update">
+  <section class="message update" id="rep_charset_incorrect_use_meta">
     <?php $checkId='rep_charset_incorrect_use_meta'; ?>
     <!-- Incorrect use of meta encoding declarations -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_incorrect_use_meta-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Warning:" /> <span class="formats">xml</span> The page contains <em>only</em> a <code class="kw" translate="no">meta</code> element with a <code class="kw" translate="no">charset</code> attribute or a <code class="kw" translate="no">meta</code> element with an <code class="kw" translate="no">http-equiv</code> attribute in the Encoding declaration state, and the encoding specified is not utf8/utf16.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_incorrect_use_meta-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_incorrect_use_meta-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_incorrect_use_meta-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_incorrect_use_meta-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -693,7 +705,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_incorrect_use_meta-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="incorrectusemeta"; ?>
@@ -703,30 +715,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_charset_multiple_meta">
     <?php $checkId='rep_charset_multiple_meta'; ?>
     <!-- Multiple encoding declarations using the meta tag -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_multiple_meta-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> The page contains more than one <code class="kw" translate="no">meta</code> element used to declare character encoding.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_multiple_meta-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_multiple_meta-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_multiple_meta-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_multiple_meta-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -740,7 +752,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section>
+    <section id="rep_charset_multiple_meta-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="211"; ?>
@@ -753,34 +765,32 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <div class="section2">
-    <div class="message">
+  <section class="message" id="rep_charset_utf16_meta">
       <?php $checkId='rep_charset_utf16_meta'; ?>
       <!-- Meta character encoding declaration used in UTF-16 page -->
-      <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-      <div class="h4">
+      <h3><?php echo $language[$checkId]; ?></h3>
+      <section id="rep_charset_utf16_meta-conditions">
         <h4>Conditions and severity</h4>
         <div class="insidenote">[<?php echo $checkId; ?>]</div>
-      </div>
-      <ul class="conditions">
+        <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> The page is encoded as UTF16 and a <code class="kw" translate="no">meta</code> encoding declaration is used.</li>
       </ul>
-      <div class="h4">
+      </section>
+      <section id="rep_charset_utf16_meta-explanation">
         <h4>Explanation</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_expl']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_expl']); ?>
+      </section>
+      <section id="rep_charset_utf16_meta-what-to-do">
         <h4>What to do</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_todo']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_todo']); ?>
+      </section>
+      <section id="rep_charset_utf16_meta-further-reading">
         <h4>Further reading</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_link']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_link']); ?>
+      </section>
+      <section id="rep_charset_utf16_meta-sources">
         <h4>Sources</h4>
-      </div>
-      <ol>
+        <ol>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
@@ -788,36 +798,34 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
           <p class="link"><a href="https://www.w3.org/TR/html5/semantics.html#charset">HTML5, 4.2.5.5 Specifying the document's character encoding</a> <span class="type">specification</span></p>
         </li>
       </ol>
-    </div>
-  </div>
-  <div class="section2">
-    <div class="message">
+      </section>
+  </section>
+  <section class="message" id="rep_charset_bogus_utf16">
       <?php $checkId='rep_charset_bogus_utf16'; ?>
       <!-- UTF-16 encoding declaration in a non-UTF-16 document -->
-      <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-      <div class="h4">
+      <h3><?php echo $language[$checkId]; ?></h3>
+      <section id="rep_charset_bogus_utf16-conditions">
         <h4>Conditions and severity</h4>
         <div class="insidenote">[<?php echo $checkId; ?>]</div>
-      </div>
-      <ul class="conditions">
+        <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> The page is not encoded as UTF16 and a <code class="kw" translate="no">meta</code> encoding declaration is used.</li>
       </ul>
-      <div class="h4">
+      </section>
+      <section id="rep_charset_bogus_utf16-explanation">
         <h4>Explanation</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_expl']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_expl']); ?>
+      </section>
+      <section id="rep_charset_bogus_utf16-what-to-do">
         <h4>What to do</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_todo']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_todo']); ?>
+      </section>
+      <section id="rep_charset_bogus_utf16-further-reading">
         <h4>Further reading</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_link']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_link']); ?>
+      </section>
+      <section id="rep_charset_bogus_utf16-sources">
         <h4>Sources</h4>
-      </div>
-      <ol>
+        <ol>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
@@ -825,36 +833,34 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
           <p class="link"><a href="https://www.w3.org/TR/html5/parsing.html#the-input-stream">HTML5, 8.2.2 The input stream</a> <span class="type">specification</span></p>
         </li>
       </ol>
-    </div>
-  </div>
-  <div class="section2">
-    <div class="message">
+      </section>
+  </section>
+  <section class="message" id="rep_charset_utf16lebe">
       <?php $checkId='rep_charset_utf16lebe'; ?>
       <!-- UTF-16LE or UTF-16BE found in a character encoding declaration -->
-      <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-      <div class="h4">
+      <h3><?php echo $language[$checkId]; ?></h3>
+      <section id="rep_charset_utf16lebe-conditions">
         <h4>Conditions and severity</h4>
         <div class="insidenote">[<?php echo $checkId; ?>]</div>
-      </div>
-      <ul class="conditions">
+        <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A <code class="kw" translate="no">utf-16be</code> or <code class="kw" translate="no">utf-16le</code> encoding declaration is used in a <code class="kw" translate="no">meta</code> tag, an xml declaration, or a http header.</li>
       </ul>
-      <div class="h4">
+      </section>
+      <section id="rep_charset_utf16lebe-explanation">
         <h4>Explanation</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_expl']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_expl']); ?>
+      </section>
+      <section id="rep_charset_utf16lebe-what-to-do">
         <h4>What to do</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_todo']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_todo']); ?>
+      </section>
+      <section id="rep_charset_utf16lebe-further-reading">
         <h4>Further reading</h4>
-      </div>
-      <?php echo pr($language[$checkId.'_link']); ?>
-      <div class="h4">
+        <?php echo pr($language[$checkId.'_link']); ?>
+      </section>
+      <section id="rep_charset_utf16lebe-sources">
         <h4>Sources</h4>
-      </div>
-      <ol>
+        <ol>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-encoding-declarations">Declaring character encodings in HTML</a> <span class="type">article</span></p>
         </li>
@@ -862,32 +868,32 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
           <p class="link"><a href="https://www.w3.org/TR/xml/#charencoding">XML 1.0, 4.3.3 Character Encoding in Entities</a> <span class="type">specification</span></p>
         </li>
       </ol>
-    </div>
-  </div>
-  <section class="message">
+      </section>
+  </section>
+  <section class="message" id="rep_charset_1024_limit">
     <?php $checkId='rep_charset_1024_limit'; ?>
     <!-- Character encoding declaration in a meta tag not within 1024 bytes of the file start -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_1024_limit-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> The first <code class="kw" translate="no">meta</code> element with encoding declaration doesn't fit entirely within the first 1024 bytes of the file.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_1024_limit-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_1024_limit-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_1024_limit-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_1024_limit-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -898,7 +904,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_charset_1024_limit-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="215"; ?>
@@ -911,34 +917,34 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 </section>
 
 
-<section>
-  <h2><a id="charset" href="#charset">Character encoding: charset attribute</a></h2>
+<section id="charset">
+  <h2>Character encoding: charset attribute</h2>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_charset_charset_attr">
     <?php $checkId='rep_charset_charset_attr'; ?>
     <!-- charset attribute used on a or link elements -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_charset_attr-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> A <code class="kw" translate="no">charset</code> attribute is used on a <code class="kw" translate="no">link</code> or an <code class="kw" translate="no">a</code> element.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_charset_attr-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_charset_attr-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_charset_attr-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_charset_attr-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -949,7 +955,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_charset_charset_attr-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="217"; ?>
@@ -965,34 +971,34 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 </section>
 
 
-<section>
-  <h2><a id="charother" href="#charother">Character encoding: other</a></h2>
+<section id="charother">
+  <h2>Character encoding: other</h2>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_charset_none">
     <?php $checkId='rep_charset_none'; ?>
     <!-- No character encoding information -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_none-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> No encoding information found at all.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_none-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_none-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_none-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_none-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1015,37 +1021,37 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_charset_none-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="220"; ?>
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_charset_no_encoding_xml">
     <?php $checkId='rep_charset_no_encoding_xml'; ?>
     <!-- No in-document encoding declaration found -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_no_encoding_xml-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> <span class="formats">xml</span> No encoding information found at all.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_no_encoding_xml-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_encoding_xml-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_encoding_xml-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_encoding_xml-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1059,37 +1065,37 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_charset_no_encoding_xml-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="221"; ?>
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_charset_no_utf8">
     <?php $checkId='rep_charset_no_utf8'; ?>
     <!-- Non-UTF-8 character encoding declared -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_no_utf8-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> Any type of character encoding declaration found that doesn't declare the encoding to be UTF-8.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_no_utf8-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_utf8-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_utf8-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_no_utf8-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1103,7 +1109,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_charset_no_utf8-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum=222; ?>
@@ -1121,30 +1127,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_charset_legacy">
     <?php $checkId='rep_charset_legacy'; ?>
     <!-- Non-preferred name used for legacy character encoding  -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_legacy-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Warning:" /> Any type of character encoding declaration found with a name that isn't the preferred name in the Encoding spec.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_legacy-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_legacy-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_legacy-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_legacy-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1158,7 +1164,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_charset_legacy-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum=226; ?>
@@ -1176,30 +1182,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_charset_unknown">
     <?php $checkId='rep_charset_unknown'; ?>
     <!-- Non-preferred name used for legacy character encoding  -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_charset_unknown-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Warning:" /> Any type of character encoding declaration found with a name that isn't listed in the Encoding spec.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_charset_unknown-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_charset_unknown-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_charset_unknown-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_charset_unknown-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1213,7 +1219,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_charset_unknown-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum=230; ?>
@@ -1226,40 +1232,40 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 </section>
 
 
-<section>
-  <h2><a id="langattr" href="#langattr">Language: attributes</a></h2>
+<section id="langattr">
+  <h2>Language: attributes</h2>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_lang_missing_html_attr">
     <?php $checkId='rep_lang_missing_html_attr'; ?>
     <!-- A tag uses an xml:lang attribute without an associated lang attribute-->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_missing_html_attr-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> <span class="formats">html</span> In any tag there is an <code class="kw" translate="no">xml:lang</code> attribute but no <code class="kw" translate="no">lang</code> attribute.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_missing_html_attr-what-to-do">
       <h4>What to do</h4>
       <p class="formats">html5</p>
       <?php echo pr($language[$checkId.'_expl_html']); ?>
       <p class="formats">xhtml</p>
       <?php echo pr($language[$checkId.'_expl_xhtml']); ?>
     </section>
-    <section>
+    <section id="rep_lang_missing_html_attr-what-to-do-2">
       <h4>What to do</h4>
       <p class="formats">html5</p>
       <?php echo pr($language[$checkId.'_todo_html']); ?>
       <p class="formats">xhtml</p>
       <?php echo pr($language[$checkId.'_todo_xhtml']); ?>
     </section>
-    <section>
+    <section id="rep_lang_missing_html_attr-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language['rep_lang_missing_attr_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_missing_html_attr-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1279,7 +1285,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_missing_html_attr-tests">
       <h4>Tests</h4>
       </p>
       <p>
@@ -1289,11 +1295,11 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_lang_missing_xml_attr">
     <!-- A tag uses a lang attribute without an associated xml:lang attribute -->
     <?php $checkId='rep_lang_missing_xml_attr'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_missing_xml_attr-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
@@ -1301,25 +1307,25 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <li><img src="media/images/warning.png" alt="Warning:" /> <span class="formats">xhtml</span> as above.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_missing_xml_attr-explanation">
       <h4>Explanation</h4>
       <p class="formats">xml</p>
       <?php echo pr($language[$checkId.'_expl_xml']); ?>
       <p class="formats">xhtml</p>
       <?php echo pr($language[$checkId.'_expl_xhtml']); ?>
     </section>
-    <section>
+    <section id="rep_lang_missing_xml_attr-what-to-do">
       <h4>What to do</h4>
       <p class="formats">xml</p>
       <?php echo pr($language[$checkId.'_todo_xml']); ?>
       <p class="formats">xhtml</p>
       <?php echo pr($language[$checkId.'_todo_xhtml']); ?>
     </section>
-    <section>
+    <section id="rep_lang_missing_xml_attr-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language['rep_lang_missing_attr_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_missing_xml_attr-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1339,37 +1345,37 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_missing_xml_attr-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="missingxmlattr"; ?>
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_lang_conflict">
     <?php $checkId='rep_lang_conflict'; ?>
     <!-- A lang attribute value did not match an xml:lang value when they appeared together on the same tag. -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_conflict-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> In any tag the <code class="kw" translate="no">lang</code> and <code class="kw" translate="no">xml:lang</code> attributes don't match.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_conflict-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_conflict-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_lang_conflict-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_conflict-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1389,7 +1395,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_conflict-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="langconflict"; ?>
@@ -1399,22 +1405,22 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_lang_no_lang_attr">
     <?php $checkId='rep_lang_no_lang_attr'; ?>
     <!-- The html tag has no language attribute -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_no_lang_attr-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> The <code class="kw" translate="no">html</code> tag has no <code class="kw" translate="no">xml:lang</code> attribute and no <code class="kw" translate="no">lang</code> attribute.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_no_lang_attr-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_no_lang_attr-what-to-do">
       <h4>What to do</h4>
       <p class="formats">html</p>
       <?php echo pr($language[$checkId.'_todo_html']); ?>
@@ -1423,11 +1429,11 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
       <p class="formats">xml</p>
       <?php echo pr($language[$checkId.'_todo_xml']); ?>
     </section>
-    <section>
+    <section id="rep_lang_no_lang_attr-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_no_lang_attr-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1453,18 +1459,18 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_no_lang_attr-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="nolangattr"; ?>
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a>"</p>
     </section>
   </section>
-  <section class="message">
+  <section class="message" id="rep_lang_html_no_effective_lang">
     <?php $checkId='rep_lang_html_no_effective_lang'; ?>
     <!-- The language declaration in the html tag will have no effect -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_html_no_effective_lang-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
@@ -1472,11 +1478,11 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <li><img src="media/images/warning.png" alt="Warning:" /> <span class="formats">xml</span> The <code class="kw" translate="no">html</code> tag has no <code class="kw" translate="no">xml:lang</code> attribute, but has a <code class="kw" translate="no">lang</code> attribute.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_html_no_effective_lang-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_html_no_effective_lang-what-to-do">
       <h4>What to do</h4>
       <p class="formats">html</p>
       <?php echo pr($language[$checkId.'_todo_html']); ?>
@@ -1485,11 +1491,11 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
       <p class="formats">xml</p>
       <?php echo pr($language[$checkId.'_todo_xml']); ?>
     </section>
-    <section>
+    <section id="rep_lang_html_no_effective_lang-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_html_no_effective_lang-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1515,7 +1521,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_html_no_effective_lang-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="htmlnoeffectivelang"; ?>
@@ -1575,11 +1581,11 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
     </div>
   </div-->
   
-  <section class="message update">
+  <section class="message update" id="rep_lang_malformed_attr">
     <?php $checkId='rep_lang_malformed_attr'; ?>
     <!-- A language attribute value was incorrectly formed -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_malformed_attr-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
@@ -1587,19 +1593,19 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         <li>Also, any tag that has an initial subtag with more than three characters.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_malformed_attr-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_malformed_attr-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_lang_malformed_attr-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_malformed_attr-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1622,7 +1628,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_malformed_attr-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="malformedattr"; ?>
@@ -1636,30 +1642,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_lang_subtag_invalid">
     <?php $checkId='rep_lang_subtag_invalid'; ?>
     <!-- A language subtag is invalid -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_subtag_invalid-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A language subtag is invalid.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_subtag_invalid-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_subtag_invalid-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_lang_subtag_invalid-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_subtag_invalid-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1682,7 +1688,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_subtag_invalid-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="subtagInvalid"; ?>
@@ -1690,33 +1696,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
       <p>
     </section>
   </section>
-  
-  
-</section>
-  <section class="message new">
+  <section class="message new" id="rep_lang_grandfathered">
     <?php $checkId='rep_lang_grandfathered'; ?>
     <!-- A language attribute uses a grandfathered value -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_grandfathered-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A language attribute uses a grandfathered value.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_grandfathered-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_grandfathered-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_lang_grandfathered-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_grandfathered-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1727,7 +1730,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_grandfathered-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="grandfathered"; ?>
@@ -1735,33 +1738,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
       <p>
     </section>
   </section>
-  
-  
-</section>
-  <section class="message new">
+  <section class="message new" id="rep_lang_zhCNTW">
     <?php $checkId='rep_lang_zhCNTW'; ?>
     <!-- A language attribute uses a grandfathered value -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_zhCNTW-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A language attribute uses a grandfathered value.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_zhCNTW-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_zhCNTW-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_lang_zhCNTW-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_zhCNTW-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1772,7 +1772,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_zhCNTW-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="zhCNTW"; ?>
@@ -1787,34 +1787,34 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   
   
 </section>
-<section>
-  <h2><a id="contentlang" name="contentlang">Language: Content-Language meta</a></h2>
+<section id="contentlang">
+  <h2>Language: Content-Language meta</h2>
   
   
-  <section class="message update">
+  <section class="message update" id="rep_lang_content_lang_meta">
     <?php $checkId='rep_lang_content_lang_meta'; ?>
     <!-- Content-Language meta element used to set the default document language -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_content_lang_meta-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> The page contains a <code class="kw" translate="no">meta</code> element with the <code class="kw" translate="no">http-equiv</code> attribute set to <code class="kw" translate="no">Content-Language</code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_lang_content_lang_meta-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_lang_content_lang_meta-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_lang_content_lang_meta-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_lang_content_lang_meta-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1828,7 +1828,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_lang_content_lang_meta-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="contentlangmeta"; ?>
@@ -1839,41 +1839,40 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
     </section>
   </section>
 </section>
-<section>
-  <h2><a id="nonlatin" href="#nonlatin">Non-Latin attribute values</a></h2>
-  <section class="message">
+<section id="nonlatin">
+  <h2>Non-Latin attribute values</h2>
+  <section class="message" id="rep_latin_non_nfc">
     <?php $checkId='rep_latin_non_nfc'; ?>
     <!-- Class or id names found that are not in Unicode Normalization Form C -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_latin_non_nfc-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> Non-NFC text found in a <code class="kw" translate="no">class</code> or <code class="kw" translate="no">id</code> attribute.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_latin_non_nfc-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_latin_non_nfc-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_latin_non_nfc-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_latin_non_nfc-sources">
       <h4>Sources</h4>
-      </div>
       <ol>
         <li class="w3">
           <p class="link"><a href="https://www.w3.org/International/questions/qa-html-css-normalization">Unicode normalization forms</a > <span class="type">article</span></p>
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_latin_non_nfc-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="nonnfc"; ?>
@@ -1881,32 +1880,32 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
     </section>
   </section>
 </section>
-<section>
-  <h2><a id="markup" href="#markup">Markup: general</a></h2>
-  <section class="message">
+<section id="markup">
+  <h2>Markup: general</h2>
+  <section class="message" id="rep_markup_tags_no_class_b">
     <?php $checkId='rep_markup_tags_no_class_b'; ?>
     <!-- b tags found with no class attribute -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_tags_no_class_b-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/comment.png" alt="Comment:" /> A <code class="kw" translate="no">b</code> tag is found without a <code class="kw" translate="no">class</code> attribute.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_b-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_b-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_b-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_b-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1920,7 +1919,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_tags_no_class_b-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bitagsnoclass"; ?>
@@ -1929,30 +1928,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message">
+  <section class="message" id="rep_markup_tags_no_class_i">
     <?php $checkId='rep_markup_tags_no_class_i'; ?>
     <!-- i tags found with no class attribute -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_tags_no_class_i-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/comment.png" alt="Comment:" /> An <code class="kw" translate="no">i</code> tag is found without a <code class="kw" translate="no">class</code> attribute.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_i-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_i-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_i-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_tags_no_class_i-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -1966,7 +1965,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_tags_no_class_i-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bitagsnoclass2"; ?>
@@ -1975,30 +1974,30 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_control_escapes">
     <?php $checkId='rep_markup_control_escapes'; ?>
     <!-- Escaped characters addressing control code range -->
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_control_escapes-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A numeric character reference points to the C0 or C1 range.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_control_escapes-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_control_escapes-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_control_escapes-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_control_escapes-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2006,7 +2005,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_control_escapes-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="controlEscapes"; ?>
@@ -2015,29 +2014,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_translate_incorrect">
     <?php $checkId='rep_markup_translate_incorrect'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_translate_incorrect-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> One or more <code class="kw" translate="no">translate</code> attributes have incorrect values<code class="kw" translate="no"></code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_translate_incorrect-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_translate_incorrect-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_translate_incorrect-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_translate_incorrect-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2045,7 +2044,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_translate_incorrect-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="translateIncorrect"; ?>
@@ -2055,29 +2054,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_align">
     <?php $checkId='rep_markup_align'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_align-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> One or more <code class="kw" translate="no">align</code> attributes have been used on elements in the markup.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_align-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_align-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_align-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_align-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2085,7 +2084,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_align-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="align"; ?>
@@ -2095,29 +2094,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_surrogate_escapes">
     <?php $checkId='rep_markup_surrogate_escapes'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_surrogate_escapes-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> The markup contains character references for surrogate characters.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_surrogate_escapes-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_surrogate_escapes-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_surrogate_escapes-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_surrogate_escapes-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2125,7 +2124,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_surrogate_escapes-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="surrogateEscapes"; ?>
@@ -2137,33 +2136,33 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
 </section>
 
 
-<section>
-  <h2><a id="direction" href="#direction">Markup: direction</a></h2>
+<section id="direction">
+  <h2>Markup: direction</h2>
   
   
-  <section class="message">
+  <section class="message" id="rep_markup_dir_incorrect">
     <?php $checkId='rep_markup_dir_incorrect'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_dir_incorrect-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A <code class="kw" translate="no">dir</code> attribute contains values that are not <code class="kw" translate="no">rtl</code>, <code class="kw" translate="no">ltr</code> or <code class="kw" translate="no">auto</code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_dir_incorrect-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl_html']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_incorrect-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_incorrect-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_incorrect-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2177,7 +2176,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-      <section class="tests">
+      <section class="tests" id="rep_markup_dir_incorrect-tests">
         <h4>Tests</h4>
         <p>
           <?php $testnum="dirIncorrect"; ?>
@@ -2186,29 +2185,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_dir_default">
     <?php $checkId='rep_markup_dir_default'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_dir_default-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/comment.png" alt="Info:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, but there are <code class="kw" translate="no">dir</code> attributes elsewhere on the page.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_dir_default-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_default-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_default-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_default-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2222,7 +2221,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-      <section class="tests">
+      <section class="tests" id="rep_markup_dir_default-tests">
         <h4>Tests</h4>
         <p>
           <?php $testnum="dirDefault"; ?>
@@ -2240,29 +2239,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_no_dir">
     <?php $checkId='rep_markup_no_dir'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_no_dir-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="warning:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, nor elsewhere on the page.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_no_dir-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_no_dir-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_no_dir-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_no_dir-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2276,7 +2275,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-      <section class="tests">
+      <section class="tests" id="rep_markup_no_dir-tests">
         <h4>Tests</h4>
         <p>
           <?php $testnum="noDir"; ?>
@@ -2285,29 +2284,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_css_direction">
     <?php $checkId='rep_markup_css_direction'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_css_direction-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> The page has a <code class="kw" translate="no">style</code> attribute that specifies a <code class="kw" translate="no">direction</code> property.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_css_direction-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_css_direction-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_css_direction-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_css_direction-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2321,7 +2320,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-      <section class="tests">
+      <section class="tests" id="rep_markup_css_direction-tests">
         <h4>Tests</h4>
         <p>
           <?php $testnum="cssDirection"; ?>
@@ -2330,29 +2329,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message">
+  <section class="message" id="rep_markup_bdo_no_dir">
     <?php $checkId='rep_markup_bdo_no_dir'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_bdo_no_dir-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A <code class="kw" translate="no">bdo</code> tag exists with no <code class="kw" translate="no">dir</code> attribute.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_bdo_no_dir-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bdo_no_dir-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bdo_no_dir-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bdo_no_dir-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2366,7 +2365,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_bdo_no_dir-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bdoNoDir"; ?>
@@ -2375,29 +2374,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
     
     
   </section>
-  <section class="message new">
+  <section class="message new" id="rep_markup_bdo_auto">
     <?php $checkId='rep_markup_bdo_auto'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_bdo_auto-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/error.png" alt="Error:" /> A <code class="kw" translate="no">bdo</code> tag has a <code class="kw" translate="no">dir</code> with the value <code class="kw" translate="no">auto</code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_bdo_auto-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bdo_auto-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bdo_auto-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bdo_auto-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2411,7 +2410,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_bdo_auto-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bdoAuto"; ?>
@@ -2420,29 +2419,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_bogus_dir_entities">
     <?php $checkId='rep_markup_bogus_dir_entities'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_bogus_dir_entities-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Error:" /> The page contains one of the following named character references, or the uppercase equivalent: <code class="kw" translate="no">&amp;rle;, &amp;lre;, &amp;pdf;, &amp;rli;, &amp;lri;, &amp;fsi;, &amp;pdi;, &amp;rlo;, &amp;lro;</code><code class="kw" translate="no"></code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_bogus_dir_entities-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bogus_dir_entities-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bogus_dir_entities-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_bogus_dir_entities-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2456,7 +2455,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_bogus_dir_entities-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="bogusDirEntities"; ?>
@@ -2465,29 +2464,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_dir_control_codes">
     <?php $checkId='rep_markup_dir_control_codes'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_dir_control_codes-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> The page contains one or more Unicode code points that are used as directional controls<code class="kw" translate="no"></code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_dir_control_codes-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_control_codes-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_control_codes-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_control_codes-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2501,7 +2500,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_dir_control_codes-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="dirControls"; ?>
@@ -2519,29 +2518,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_dir_escapes">
     <?php $checkId='rep_markup_dir_escapes'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_dir_escapes-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/comment.png" alt="Info:" /> The page contains one or more character references for directional controls<code class="kw" translate="no"></code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_dir_escapes-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_escapes-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_escapes-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_escapes-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2555,7 +2554,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_dir_escapes-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="dirControls"; ?>
@@ -2573,29 +2572,29 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   </section>
   
   
-  <section class="message new">
+  <section class="message new" id="rep_markup_dir_unbalanced">
     <?php $checkId='rep_markup_dir_unbalanced'; ?>
-    <h3><?php echo '<a id="'.$checkId.'" href="#'.$checkId.'">'.$language[$checkId].'</a>'; ?></h3>
-    <section>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_dir_unbalanced-conditions-and-severity">
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
         <li><img src="media/images/warning.png" alt="Warning:" /> The page contains an odd number of paired directional controls<code class="kw" translate="no"></code>.</li>
       </ul>
     </section>
-    <section>
+    <section id="rep_markup_dir_unbalanced-explanation">
       <h4>Explanation</h4>
       <?php echo pr($language[$checkId.'_expl']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_unbalanced-what-to-do">
       <h4>What to do</h4>
       <?php echo pr($language[$checkId.'_todo']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_unbalanced-further-reading">
       <h4>Further reading</h4>
       <?php echo pr($language[$checkId.'_link']); ?>
     </section>
-    <section>
+    <section id="rep_markup_dir_unbalanced-sources">
       <h4>Sources</h4>
       <ol>
         <li class="w3">
@@ -2609,7 +2608,7 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
         </li>
       </ol>
     </section>
-    <section class="tests">
+    <section class="tests" id="rep_markup_dir_unbalanced-tests">
       <h4>Tests</h4>
       <p>
         <?php $testnum="dirUnbalanced"; ?>
@@ -2623,25 +2622,16 @@ $testpath = 'href="../www/check?uri=http%3A%2F%2Flocalhost%2Fgit%2Fi18n-checker%
   
   
 </section>
-<aside class="section" id="survey">
-  <p>Tell us what you think.</p>
-  <p><a class="interaction" target="_blank" href="https://github.com/w3c/i18n-checker/issues">Leave a comment</a></p>
-  <p style="margin-top:1em">Follow our news feed.</p>
-  <p><a class="interaction" href="http://twitter.com/webi18n" title="Twitter: @webi18n"><img src="https://www.w3.org/International/icons/twitter-bird.png" style="vertical-align: middle;" alt=" ">@webi18n</a></p>
-  <p><a class="interaction" href="https://www.w3.org/blog/International/feed/rdf/" title="RSS"><img src="https://www.w3.org/International/icons/rssLink.png" alt=" ">RSS</a></p>
-</aside>
-<section>
-  <h2><a id="materials" href="#materials">Other introductory materials</a></h2>
+
+<section id="materials">
+  <h2>Other introductory materials</h2>
+<aside class="section" id="survey"> </aside><script>document.getElementById('survey').innerHTML = g.survey</script>
   <p>We have recently published a <a href="https://www.w3.org/International/getting-started/">Getting Started</a> page to help you find information on the site.
     The Getting Started page points to a series of articles that are underway, and that provide newcomers with a gentle introduction to key
     internationalization topics and point to basic information on the site to get you going. </p>
 </section>
 
-
-<footer><address><p>By: Richard Ishida, W3C. </p></address><small id="version">Content first published <time datetime="2011-07-08">2011-07-08  18:08</time>
-. Last substantive update <time datetime="2016-08-22T14:19Z">2016-08-22  14:19 GMT</time>. This version <time datetime="2016-08-22T14:19Z">2016-08-22  14:19 GMT</time></small>	<small>For the history of document changes, see the <a href="https://www.w3.org/blog/International/tag/article-checker/">news feed</a> for substantive changes, and the <a href="https://github.com/w3c/i18n-checker/commits/main">Github commit list</a> for all changes since Jan 2016.</small><small class="copyright" lang="en"><a rel="Copyright" href="/Consortium/Legal/ipr-notice#Copyright" id="copyright">Copyright</a> © 2008-2016 <a href="/"><abbr title="World Wide Web Consortium">W3C</abbr></a><sup>®</sup> (<a href="http://www.csail.mit.edu/"><abbr title="Massachusetts Institute of Technology">MIT</abbr></a>, <a href="http://www.ercim.eu/"><abbr title="European Research Consortium for Informatics and Mathematics">ERCIM</abbr></a>, <a href="http://www.keio.ac.jp/">Keio</a>, <a href="http://ev.buaa.edu.cn/">Beihang</a>), All Rights Reserved. W3C <a href="/Consortium/Legal/ipr-notice#Legal_Disclaimer">liability</a>, <a href="/Consortium/Legal/ipr-notice#W3C_Trademarks">trademark</a>, <a rel="Copyright" href="/Consortium/Legal/copyright-documents">document use</a> and <a rel="Copyright" href="/Consortium/Legal/copyright-software">software licensing</a> rules apply. Your interactions with this site are in accordance with our <a href="/Consortium/Legal/privacy-statement#Public">public</a> and <a href="/Consortium/Legal/privacy-statement#Members">Member</a> privacy statements.</small>	</footer>
-
-
-<script type="text/javascript">if (document.getElementById('toclocation')) { createtoc(); }</script>
+<footer id="thefooter"></footer><script>document.getElementById('thefooter').innerHTML = g.bottomOfPage</script>
+<script>completePage()</script>
 </body>
 </html>
