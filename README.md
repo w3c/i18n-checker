@@ -52,7 +52,10 @@ port overrides and regression test details.
 
 Choose a language in the page footer or open `www/index.php?lang=zh-Hans` for Simplified Chinese. Without an explicit choice, the checker uses the browser's language preferences, then the configured default.
 
-Use `langs/en.properties` as the source for translations. Keep report array entries in order and preserve numbered placeholders in each entry. Run `php tests/localization.php zh-Hans` to check a catalogue against English. Add completed locales to `Language::PUBLISHED` to offer them in the footer and through language negotiation.
+Use `langs/en.properties` as the source for translations. Keep report array entries in order and preserve numbered placeholders in each entry.
+
+- Run `php tests/localization.php` after local setup.
+- Run `php tests/localization.php zh-Hans` to check a single catalogue for completeness before adding it to `Language::PUBLISHED`.
 
 ## Repository layout
 
