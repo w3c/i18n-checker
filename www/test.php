@@ -155,7 +155,7 @@ foreach ($tests as $category => $catTests) {
 
 </div>
 
-<script type="text/javascript">
+<script>
 	var td = $$('#infos td[title]');
 	td.each(function(element) {
 		element.store('tip:text', element.title);

@@ -8,17 +8,17 @@
 	</ul>
 	
 	<?php if (!isset($hideLangSelection) || $hideLangSelection != true) { ?>
-	<form action="<?php echo isset($lang_action) ? $lang_action : '' ?>" method="get" id="lang_choice">
+	<form<?php if (isset($lang_action)) { ?> action="<?php echo $lang_action ?>"<?php } ?> method="get" id="lang_choice">
 		<fieldset>
 			<label for="lang"><?php _lang('lang_category') ?></label>
 			<select name="lang" id="lang">
 				<?php foreach (Language::$languages as $langCode => $langName) {
 					if (!in_array($langCode, Language::PUBLISHED, true) && $lang != $langCode) continue; ?>
-					<option value="<?php echo $langCode?>" <?php if ($lang == $langCode) { ?>selected="selected"<?php } ?>><?php echo $langName; if ($lang != $langCode) echo ' ('.Locale::getDisplayName($langCode, $lang).')'; ?></option>
+					<option value="<?php echo $langCode?>" <?php if ($lang == $langCode) { ?>selected<?php } ?>><?php echo $langName; if ($lang != $langCode) echo ' ('.Locale::getDisplayName($langCode, $lang).')'; ?></option>
 				<?php } ?>
 			</select>
-			<input id="lang_change" type="submit" value="<?php _lang('footer_change_language') ?>" />
-			<?php if (isset($uri)) { ?><input name="uri" id="uri" type="hidden" value="<?php echo htmlentities($uri,ENT_COMPAT,'UTF-8') ?>" /><?php } ?>
+			<input id="lang_change" type="submit" value="<?php _lang('footer_change_language') ?>">
+			<?php if (isset($uri)) { ?><input name="uri" id="uri" type="hidden" value="<?php echo htmlentities($uri,ENT_COMPAT,'UTF-8') ?>"><?php } ?>
 		</fieldset>
 	</form>
 	<?php } ?>
@@ -32,7 +32,7 @@
 		
 		<p id="support_logo">
 			<a href="https://www.w3.org/QA/Tools/Donate" title="<?php _lang('footer_donation') ?>">
-				<img src="<?php echo Conf::get('base_uri') ?>images/I_heart_validator.png" alt="<?php _lang('footer_donation_logo') ?>"/>
+				<img src="<?php echo Conf::get('base_uri') ?>images/I_heart_validator.png" alt="<?php _lang('footer_donation_logo') ?>">
 			</a>
 		</p>
 		<?php if ($lang == 'zh-Hans') { ?>
@@ -47,12 +47,12 @@
 			你在本网站上的活动适用面向<a href="https://www.w3.org/Consortium/Legal/privacy-statement#Public">公众</a>和<a href="https://www.w3.org/Consortium/Legal/privacy-statement#Members">会员</a>的隐私声明。
 		</p>
 		<?php } else { ?>
-		<p class="copyright" xml:lang="en" lang="en" dir="ltr">
+		<p class="copyright" lang="en" dir="ltr">
 			<a rel="Copyright" href="https://www.w3.org/Consortium/Legal/ipr-notice#Copyright">Copyright</a> &copy; 2013-2016
-			<a href="https://www.w3.org/"><acronym title="World Wide Web Consortium">W3C</acronym></a>&reg;
+			<a href="https://www.w3.org/"><abbr title="World Wide Web Consortium">W3C</abbr></a>&reg;
 
-			(<a href="http://www.csail.mit.edu/"><acronym title="Massachusetts Institute of Technology">MIT</acronym></a>,
-			<a href="http://www.ercim.eu/"><acronym title="European Research Consortium for Informatics and Mathematics">ERCIM</acronym></a>,
+			(<a href="http://www.csail.mit.edu/"><abbr title="Massachusetts Institute of Technology">MIT</abbr></a>,
+			<a href="http://www.ercim.eu/"><abbr title="European Research Consortium for Informatics and Mathematics">ERCIM</abbr></a>,
 			<a href="http://www.keio.ac.jp/">Keio</a>,
 			<a href="http://ev.buaa.edu.cn/">Beihang</a>),
 			All Rights Reserved.
@@ -69,7 +69,7 @@
 		<?php } ?>
 	</div>
 	
-	<script type="text/javascript">
+	<script>
 		if(typeof W3C != 'undefined')
 			W3C.start();
 	</script>

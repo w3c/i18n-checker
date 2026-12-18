@@ -10,7 +10,7 @@ if ($lang == 'zh-Hans') {
 	include(PATH_TEMPLATES.'/zh-Hans/glossary.php');
 } else {
 ?>
-<div lang="en" xml:lang="en" class="about" id="glossary">
+<div lang="en" class="about" id="glossary">
 
 <h2>Glossary</h2>
 <p>This page provides explanations for some of the terms used by the checker.</p>
@@ -66,7 +66,6 @@ if ($lang == 'zh-Hans') {
       </tbody>
   </table>
   <p>For more information about how these characters work see <a href="https://www.w3.org/International/questions/qa-escapes">Using character escapes in markup and CSS</a>.</p>
-</dd>
 </dd>
 <dt id="controlRanges">C0 and C1 ranges</dt>
 <dd>

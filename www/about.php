@@ -10,7 +10,7 @@ if ($lang == 'zh-Hans') {
 	include(PATH_TEMPLATES.'/zh-Hans/about.php');
 } else {
 ?>
-<div lang="en" xml:lang="en" class="about">
+<div lang="en" class="about">
 
 <h2>About the W3C Internationalization (i18n) Checker</h2>
 <p>Getting internationalization features right at the beginning saves a
@@ -31,7 +31,7 @@ if ($lang == 'zh-Hans') {
 
 <div class="bd compact">
 	<p>The <a href="<?php echo Conf::get('base_uri') ?>">W3C Internationalization Checker</a> is a
-	free service by the <acronym title="World Wide Web Consortium">W3C</acronym>
+	free service by the <abbr title="World Wide Web Consortium">W3C</abbr>
 	that provides:</p>
 	<ul style="margin-left:3em;">
 	  <li>a table listing   key
@@ -93,7 +93,7 @@ if ($lang == 'zh-Hans') {
 		tools to help you check various types of documents (HTML, XHTML, CSS,
 		RDF, P3P, ...), find broken links in your Web pages, and so on. All
 		these tools are listed on the W3C's <a
-			href="http://www.w3.org/QA/Tools/"><acronym title="Quality Assurance">QA</acronym>
+			href="http://www.w3.org/QA/Tools/"><abbr title="Quality Assurance">QA</abbr>
 		Toolbox</a>.</p>
 
 		<p>The W3C also hosts a number of other <a

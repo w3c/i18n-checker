@@ -10,7 +10,7 @@ if ($lang == 'zh-Hans') {
 	include(PATH_TEMPLATES.'/zh-Hans/versions.php');
 } else {
 ?>
-<div lang="en" xml:lang="en" class="about">
+<div lang="en" class="about">
 
 <h2>Change log for the W3C Internationalization (i18n) Checker</h2>
 <p>This page documents changes to the checker. The page <a href="https://www.w3.org/International/quicktips/doc/checker">Internationalization Checker reports</a> lists all checks made, with the report messages and links to tests. New and updated checks listed below link to that page for details.</p>

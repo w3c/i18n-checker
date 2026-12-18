@@ -12,7 +12,7 @@
 						<p class="instructions"><?php _lang('instruction-by-uri') ?></p>
 						<p>
 							<label title="<?php _lang('uri_title') ?>" for="ucn_uri"><span><?php _lang('uri_label') ?></span>
-								<input type="text" name="uri" id="ucn_uri" size="45" value="<?php if (isset($uri)) echo htmlentities($uri,ENT_COMPAT,'UTF-8'); ?>"/>
+								<input type="text" name="uri" id="ucn_uri" size="45" value="<?php if (isset($uri)) echo htmlentities($uri,ENT_COMPAT,'UTF-8'); ?>">
 							</label>
 						</p>
 					</div>
@@ -21,15 +21,15 @@
 						<div class="options">
 							<label title="Show source" for="source">
 								<span>Show source</span>
-								<input type="checkbox" name="show_source" id="show_source" value="true" />
+								<input type="checkbox" name="show_source" id="show_source" value="true">
 							</label>
 						</div>
 					</fieldset> */ ?>
 					<div class="submit">
 						<?php if(isset($_REQUEST['lang']) && $_REQUEST['lang'] == $lang) { ?>
-						<input type="hidden" name="lang" value="<?php echo $lang ?>" class="lang" />
+						<input type="hidden" name="lang" value="<?php echo $lang ?>" class="lang">
 						<?php } ?>
-						<input type="submit" value="<?php _lang('submit') ?>" />
+						<input type="submit" value="<?php _lang('submit') ?>">
 					</div>
 				</fieldset>
 			</form>
@@ -40,10 +40,10 @@
 						<p class="instructions"><?php _lang('instruction-by-upload') ?></p>
 						<p>
 							<label title="<?php _lang('instruction-by-upload') ?>" for="ucn_file"><span><?php _lang('local_file_label') ?></span>
-								<input type="file" id="ucn_file" name="file" size="30" />
+								<input type="file" id="ucn_file" name="file" size="30">
 							</label>
 							<label><span style="padding-left:5px"><?php _lang('label_mimetype')?></span><select name="mimetype" class="option_input">
-									<option value="auto" selected="selected"><?php _lang('auto_detect') ?></option>
+									<option value="auto" selected><?php _lang('auto_detect') ?></option>
 									<option value="html">text/html</option>
 									<option value="xml">application/xhtml+xml</option>
 								</select>
@@ -52,9 +52,9 @@
 					</div>
 					<div class="submit">
 						<?php if(isset($_REQUEST['lang']) && $_REQUEST['lang'] == $lang) { ?>
-						<input type="hidden" name="lang" value="<?php echo $lang ?>" class="lang" />
+						<input type="hidden" name="lang" value="<?php echo $lang ?>" class="lang">
 						<?php } ?>
-						<input type="submit" value="<?php _lang('submit') ?>" />
+						<input type="submit" value="<?php _lang('submit') ?>">
 					</div>
 				</fieldset>
 			</form>
@@ -69,9 +69,9 @@
 					</div>
 					<div class="submit">
 						<?php if(isset($_REQUEST['lang']) && $_REQUEST['lang'] == $lang) { ?>
-						<input type="hidden" name="lang" value="<?php echo $lang ?>" class="lang" />
+						<input type="hidden" name="lang" value="<?php echo $lang ?>" class="lang">
 						<?php } ?>
-						<input type="submit" value="<?php _lang('submit') ?>" />
+						<input type="submit" value="<?php _lang('submit') ?>">
 					</div>
 				</fieldset>
 			</form> */ ?>
