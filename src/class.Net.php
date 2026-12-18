@@ -41,7 +41,7 @@ class Net {
 		if ($scheme == null)
 			$uri = 'http://'.$uri;
 		elseif ($scheme != "http" && $scheme != "https") {
-			Message::addMessage(MSG_LEVEL_ERROR, "scheme not allowed: ".$scheme); //TODO
+			Message::addMessage(MSG_LEVEL_ERROR, lang('message_scheme_not_allowed', $scheme));
 			self::$logger->info("- Aborted: ".$scheme." scheme is not allowed");
 			return false;
 		}

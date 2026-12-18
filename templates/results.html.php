@@ -1,11 +1,11 @@
 <?php
 header('Content-Type: text/html; charset=UTF-8');
-$title = "W3C I18n Checker";
+$title = lang('title');
 $css[] = "base_ucn.css";
 $js[] = "mootools-1.6.0.js";
 $js[] = "w3c_unicorn_index.js";
 $js[] = "w3c_unicorn_results.js";
-$lang_action = "check";
+$lang_action = empty($uri) ? "index" : "check";
 $lang_action .= Conf::get('show_extension') ? '.php' : '';
 
 if (isset($_GET['debug_lang']) && $_GET['debug_lang'] == 'true')
@@ -35,13 +35,13 @@ include(PATH_TEMPLATES.'/html/messages.php');
 	<div class="block<?php echo Report::getCount() == 0 ? ' noissues' : '' ?>">
 		<?php if (Report::getCount() > 0) {
 			 if (($errorCount = Report::getErrorCount()) > 0) {
-				echo '<img src="images/error.png" alt="Error" title="', $errorCount, ' error(s)" /> ';
+				echo '<img src="images/error.png" alt="', lang('severity_error'), '" title="', lang('severity_error'), ' (', $errorCount, ')" /> ';
 				echo "<strong>$errorCount</strong>";
 			 } if (($warningCount = Report::getWarningCount()) > 0) {
-				echo '<img src="images/warning.png" alt="Warning" title="', $warningCount, ' warning(s)" /> ';
+				echo '<img src="images/warning.png" alt="', lang('severity_warning'), '" title="', lang('severity_warning'), ' (', $warningCount, ')" /> ';
 				echo "<strong>$warningCount</strong>";
 			 } if (($infoCount = Report::getInfoCount()) > 0) {
-				echo '<img src="images/comment.png" alt="Suggestion" title="', $infoCount,' suggestion(s)" /> ';
+				echo '<img src="images/comment.png" alt="', lang('severity_suggestion'), '" title="', lang('severity_suggestion'), ' (', $infoCount, ')" /> ';
 				echo "<strong>$infoCount</strong>";
 			}
 		} else {
@@ -118,11 +118,11 @@ include(PATH_TEMPLATES.'/html/messages.php');
 				<h2 class="title" <?php echo 'title="'.$report->id.'"'; ?>>
 					<?php 
 					if ($report->severity == REPORT_LEVEL_ERROR)
-						echo '<img src="images/error.png" alt="Error" title="Error" />';
+						echo '<img src="images/error.png" alt="', lang('severity_error'), '" title="', lang('severity_error'), '" />';
 					elseif ($report->severity == REPORT_LEVEL_WARNING)
-						echo '<img src="images/warning.png" alt="Warning" title="Warning" />';
+						echo '<img src="images/warning.png" alt="', lang('severity_warning'), '" title="', lang('severity_warning'), '" />';
 					elseif ($report->severity == REPORT_LEVEL_INFO)
-						echo '<img src="images/comment.png" alt="Suggestion" title="Suggestion" />';
+						echo '<img src="images/comment.png" alt="', lang('severity_suggestion'), '" title="', lang('severity_suggestion'), '" />';
 					echo $report->title ?>
 				</h2>
 				<div class="block">

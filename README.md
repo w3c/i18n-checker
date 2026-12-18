@@ -48,6 +48,12 @@ port overrides and regression test details.
 
 4. Open the application at `http://localhost:8000/www/index.php`.
 
+## Localization
+
+Choose a language in the page footer or open `www/index.php?lang=zh-Hans` for Simplified Chinese. Without an explicit choice, the checker uses the browser's language preferences, then the configured default.
+
+Use `langs/en.properties` as the source for translations. Keep report array entries in order and preserve numbered placeholders in each entry. Run `php tests/localization.php zh-Hans` to check a catalogue against English. Add completed locales to `Language::PUBLISHED` to offer them in the footer and through language negotiation.
+
 ## Repository layout
 
 - `src/` contains the checker logic.

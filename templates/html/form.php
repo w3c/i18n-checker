@@ -43,7 +43,7 @@
 								<input type="file" id="ucn_file" name="file" size="30" />
 							</label>
 							<label><span style="padding-left:5px"><?php _lang('label_mimetype')?></span><select name="mimetype" class="option_input">
-							 		<option value="auto" selected="selected">auto</option>
+									<option value="auto" selected="selected"><?php _lang('auto_detect') ?></option>
 									<option value="html">text/html</option>
 									<option value="xml">application/xhtml+xml</option>
 								</select>

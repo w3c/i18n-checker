@@ -19,13 +19,15 @@ define("LANG_FORMAT_OL_CODE", 1);
  * - deciding which available language serve to a client based on request headers or parameters
  * - generating language strings based on parameters
  * 
- * @todo lang negociation
  * @package i18nChecker
  * @author Thomas Gambet <tgambet@w3.org>
  * @copyright 2011 W3C ® (MIT, ERCIM, Keio)
  * @license http://www.w3.org/Consortium/Legal/copyright-software
  */
 class Language {
+	// Offer completed catalogues in the selector and HTTP language negotiation.
+	const PUBLISHED = array('en', 'zh-Hans');
+
 	/**
 	 * Logger for this class
 	 * @var Logger
@@ -74,33 +76,48 @@ class Language {
 				continue;
 			}
 			$langCode = preg_split('/\./', $fileName);
-			$languages[$langCode[0]] = Locale::getDisplayLanguage($langCode[0], $langCode[0]);
+			$languages[$langCode[0]] = Locale::getDisplayName($langCode[0], $langCode[0]);
 		}
 		return $languages;
 	}
-	/**
-	 * Determines the language to use with the current request based on the parameter 'lang' if present
-	 * and set to an available language or returns the default language defined in the configuration file
-	 * @todo language negociation
-	 * @return string the resolved language code
-	 */
+	/** Prefer an explicit choice, then negotiate among published translations. */
 	private static function resolveLanguage() {
+		$default = Conf::get('default_language');
 		if (isset($_REQUEST['lang'])) {
-			self::$logger->debug("Found lang parameter: ".$_REQUEST['lang']);
-			if (array_key_exists($_REQUEST['lang'], self::$languages)) {
-				return $_REQUEST['lang'];
-			} else {
-				// TODO Add that message to en.properties or remove altogether
-				// Message::addMessage(MSG_LEVEL_WARNING, lang(message_requested_language_not_available));
-				self::$logger->debug("Language ".$_REQUEST['lang']." is not available");
-				return Conf::get('default_language');
-			}
-		} else {
-			return Conf::get('default_language');
+			$requested = $_REQUEST['lang'];
+			return is_string($requested) && isset(self::$languages[$requested]) ? $requested : $default;
 		}
+
+		header('Vary: Accept-Language', false);
+		$weights = array();
+		foreach (explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '') as $item) {
+			if (preg_match('/^([a-z]+(?:-[a-z0-9]+)*|\*)(?:\s*;\s*q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i', trim($item), $match)) {
+				$range = strtolower($match[1]);
+				if (in_array($range, array('zh', 'zh-cn', 'zh-sg'), true))
+					$range = 'zh-hans';
+				$matched = $range === '*' ? '*' : Locale::lookup(self::PUBLISHED, $range, false);
+				if ($matched) {
+					$weight = isset($match[2]) ? (float) $match[2] : 1;
+					$weights[$matched] = max($weights[$matched] ?? 0, $weight);
+				}
+			}
+		}
+		if (isset($weights['*'])) {
+			foreach (array_unique(array_merge(array($default), self::PUBLISHED)) as $candidate) {
+				if (!isset($weights[$candidate]))
+					$weights[$candidate] = $weights['*'];
+			}
+			unset($weights['*']);
+		}
+		arsort($weights, SORT_NUMERIC);
+		foreach ($weights as $candidate => $weight) {
+			if ($weight > 0 && isset(self::$languages[$candidate]))
+				return $candidate;
+		}
+		return $default;
 	}
 	/**
-	 * Loads a specific language files and completes it with the default language file values if
+	 * Loads a language catalogue and fills gaps from the canonical English file if
 	 * keys are missing.
 	 * @param string $lang the language to load
 	 * @param string $dir the directory where the language file is located
@@ -109,8 +126,8 @@ class Language {
 	private static function loadLanguage($lang, $dir) {
 		self::$logger->debug("Loading language file: ".$dir.'/'.$lang.'.properties');
 		$language = parse_ini_file($dir.'/'.$lang.'.properties');
-		if ($lang != Conf::get('default_language')) {
-			$defaultLanguage = parse_ini_file($dir.'/'.Conf::get('default_language').'.properties');
+		if ($lang != 'en') {
+			$defaultLanguage = parse_ini_file($dir.'/en.properties');
 			$n = 0;
 			foreach ($defaultLanguage as $i => $str) {
 				if (!isset($language[$i]) || $language[$i] == "") {
