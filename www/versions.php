@@ -6,6 +6,9 @@ header('Content-Type: text/html; charset=UTF-8');
 $title = lang('title');
 $css[] = "base_ucn.css";
 include(PATH_TEMPLATES.'/html/head.php');
+if ($lang == 'zh-Hans') {
+	include(PATH_TEMPLATES.'/zh-Hans/versions.php');
+} else {
 ?>
 <div lang="en" xml:lang="en" class="about">
 
@@ -63,4 +66,6 @@ include(PATH_TEMPLATES.'/html/head.php');
     The source code is available <a href="https://github.com/w3c/i18n-checker">on GitHub</a>.</p>
 </div>
 
-<?php include(PATH_TEMPLATES.'/html/footer.php');
+<?php
+}
+include(PATH_TEMPLATES.'/html/footer.php');

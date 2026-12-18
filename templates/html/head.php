@@ -4,7 +4,7 @@
 	<title><?php echo $title ?></title>
 	<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png" />
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	<link rev="start" href="<?php echo Conf::get('base_uri') ?>" title="Home Page" />
+	<link rev="start" href="<?php echo Conf::get('base_uri') ?>?lang=<?php echo $lang ?>" title="<?php _lang('footer_home') ?>" />
 <?php if (isset($css)) foreach($css as $sheet) { ?>
 	<link href="<?php echo Conf::get('base_uri') ?>style/<?php echo $sheet ?>" type="text/css" media="screen" rel="stylesheet" />
 <?php } if (isset($js)) foreach($js as $script) { ?>

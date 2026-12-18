@@ -6,6 +6,9 @@ header('Content-Type: text/html; charset=UTF-8');
 $title = lang('title');
 $css[] = "base_ucn.css";
 include(PATH_TEMPLATES.'/html/head.php');
+if ($lang == 'zh-Hans') {
+	include(PATH_TEMPLATES.'/zh-Hans/glossary.php');
+} else {
 ?>
 <div lang="en" xml:lang="en" class="about" id="glossary">
 
@@ -196,4 +199,6 @@ include(PATH_TEMPLATES.'/html/head.php');
 </dl>
 </div>
 
-<?php include(PATH_TEMPLATES.'/html/footer.php');
+<?php
+}
+include(PATH_TEMPLATES.'/html/footer.php');
