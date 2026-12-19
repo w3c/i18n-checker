@@ -2109,7 +2109,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/comment.png" alt="Info:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, <code class="kw" translate="no">sd</code>, <code class="kw" translate="no">azb</code>, <code class="kw" translate="no">pnb</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, but there are <code class="kw" translate="no">dir</code> attributes elsewhere on the page.</li>
+        <li><img src="media/images/comment.png" alt="Info:" /> The <code class="kw" translate="no">html</code> tag has a language tag that suggests a right-to-left script. An explicit script subtag takes precedence over the usual script of the language. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, but there are <code class="kw" translate="no">dir</code> attributes elsewhere on the page.</li>
       </ul>
     </section>
     <section id="rep_markup_dir_default-explanation">
@@ -2163,7 +2163,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Conditions and severity</h4>
       <div class="insidenote">[<?php echo $checkId; ?>]</div>
       <ul class="conditions">
-        <li><img src="media/images/warning.png" alt="Warning:" /> The <code class="kw" translate="no">html</code> tag has a language attribute with one of the following values, <code class="kw" translate="no">ar</code>, <code class="kw" translate="no">fa</code>, <code class="kw" translate="no">ur</code>, <code class="kw" translate="no">ckb</code>, <code class="kw" translate="no">he</code>, <code class="kw" translate="no">ug</code>, <code class="kw" translate="no">dv</code>, <code class="kw" translate="no">ps</code>, <code class="kw" translate="no">nqo</code>, <code class="kw" translate="no">syr</code>, <code class="kw" translate="no">sd</code>, <code class="kw" translate="no">azb</code>, <code class="kw" translate="no">pnb</code>, or any language tag that includes the <code class="kw" translate="no">Arab</code> script tag. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, nor elsewhere on the page.</li>
+        <li><img src="media/images/warning.png" alt="Warning:" /> The <code class="kw" translate="no">html</code> tag has a language tag that suggests a right-to-left script. An explicit script subtag takes precedence over the usual script of the language. There is no <code class="kw" translate="no">dir</code> attribute on the <code class="kw" translate="no">html</code> tag, nor elsewhere on the page.</li>
       </ul>
     </section>
     <section id="rep_markup_no_dir-explanation">
@@ -2201,6 +2201,32 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   </section>
   
   
+  <section class="message" id="rep_markup_rtl_layout">
+    <?php $checkId='rep_markup_rtl_layout'; ?>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_rtl_layout-conditions-and-severity">
+      <h4>Conditions and severity</h4>
+      <div class="insidenote">[<?php echo $checkId; ?>]</div>
+      <ul class="conditions">
+        <li><img src="media/images/comment.png" alt="Info:" /> An RTL layout uses <code>left</code> or <code>right</code> for positioning, margins, padding, floats, text alignment or background positioning.</li>
+      </ul>
+      <p>For inline styles, the nearest explicit direction applies. For embedded style sheets, the checker uses the document direction without resolving selectors or the cascade. It does not fetch external style sheets.</p>
+      <p>If the document has no explicit direction, the checker looks for an RTL script subtag such as <code>Adlm</code> or <code>Hebr</code>. Without a script subtag, it uses a short list of languages usually written right to left. See <a href="https://www.w3.org/International/questions/qa-scripts">W3C guidance on scripts and languages</a>.</p>
+    </section>
+    <section id="rep_markup_rtl_layout-explanation">
+      <h4>Explanation</h4>
+      <?php echo pr($language[$checkId.'_expl']); ?>
+    </section>
+    <section id="rep_markup_rtl_layout-what-to-do">
+      <h4>What to do</h4>
+      <?php echo pr($language[$checkId.'_todo']); ?>
+    </section>
+    <section id="rep_markup_rtl_layout-further-reading">
+      <h4>Further reading</h4>
+      <?php echo pr($language[$checkId.'_link']); ?>
+    </section>
+  </section>
+
   <section class="message" id="rep_markup_css_direction">
     <?php $checkId='rep_markup_css_direction'; ?>
     <h3><?php echo $language[$checkId]; ?></h3>

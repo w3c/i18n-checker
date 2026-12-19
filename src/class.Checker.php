@@ -1134,6 +1134,62 @@ class Checker {
 
 	}
 	
+	// A script subtag takes precedence over the usual script of the language.
+	// See https://www.w3.org/International/questions/qa-scripts
+	private function usesRtlScript($lang) {
+		$lang = strtolower(trim($lang));
+		if (preg_match('/^[a-z]{2,3}(?:-[a-z]{3}){0,3}-([a-z]{4})(?:-|$)/', $lang, $match))
+			return in_array($match[1], array('adlm', 'arab', 'hebr', 'mand', 'nkoo', 'rohg', 'samr', 'syrc', 'syre', 'syrj', 'syrn', 'thaa'));
+
+		return in_array(explode('-', $lang)[0], array('ar', 'azb', 'ckb', 'dv', 'fa', 'he', 'ks', 'nqo', 'pnb', 'ps', 'sd', 'syr', 'ug', 'ur', 'yi'));
+	}
+
+	private function physicalLayoutDeclarations($css) {
+		// Ignore comments and quoted text, including declaration-like strings in content.
+		$css = preg_replace('~/\*.*?\*/|"(?:\\\\.|[^"\\\\])*+"|\'(?:\\\\.|[^\'\\\\])*+\'~s', ' ', $css);
+		preg_match_all('/(?:^|[;{}])\s*\K(?:
+			(?:(?:margin|padding)-)?(?:left|right)\s*:\s*[^;\s}] |
+			(?:float|text-align)\s*:\s*(?:left|right)(?=[\s!;}]|$) |
+			background-position\s*:\s*(?:[^;{}]*?[\s,])?(?:left|right)(?=[\s,!;}]|$)
+		)[^;{}]*/ix', $css, $matches);
+		return $matches[0];
+	}
+
+	private function addReportRtlLayout($rtl) {
+		$examples = array();
+		foreach ($this->doc->getElementsByTagName('*') as $node) {
+			if ($node->localName == 'style') {
+				if ($rtl) {
+					foreach ($this->physicalLayoutDeclarations($node->textContent) as $declaration)
+						$examples[] = $declaration;
+				}
+				continue;
+			}
+			if (!$node->hasAttribute('style') || !$this->physicalLayoutDeclarations($node->getAttribute('style')))
+				continue;
+
+			$inRtl = $rtl;
+			for ($parent = $node; $parent instanceof DOMElement; $parent = $parent->parentNode) {
+				$dir = strtolower($parent->getAttribute('dir'));
+				if (in_array($dir, array('ltr', 'rtl', 'auto'))) {
+					$inRtl = $dir == 'rtl';
+					break;
+				}
+			}
+			if ($inRtl)
+				$examples[] = $this->doc->dumpTag($node);
+		}
+		if ($examples)
+			Report::addReport(
+				'rep_markup_rtl_layout',
+				'dir_category', REPORT_LEVEL_INFO,
+				lang('rep_markup_rtl_layout'),
+				lang('rep_markup_rtl_layout_expl', Language::format(array_unique($examples), LANG_FORMAT_OL_CODE)),
+				lang('rep_markup_rtl_layout_todo'),
+				lang('rep_markup_rtl_layout_link')
+			);
+	}
+
 	private function addReportDirValues() {
 		
 		// ERROR: Incorrect values used for dir attribute
@@ -1162,13 +1218,10 @@ class Checker {
 		if ($langAttr == null) $langAttr = $this->doc->getHTMLTagAttr('lang',true); // get the xml:lang value if no lang value
 		$htmlDirAttr = $this->doc->getHTMLTagAttr('dir');
 		$dirAttrList = $this->doc->getNodesWithAttr('dir');
-		if ($langAttr != null) {
-			$parts = explode('-',$langAttr);
-			$rtl = false;
-			if ($parts[0] == 'ar' || $parts[0] == 'fa' || $parts[0] == 'ur' || $parts[0] == 'ckb' || $parts[0] == 'he' || $parts[0] == 'ug' || 
-				$parts[0] == 'dv' || $parts[0] == 'ps' || $parts[0] == 'nqo' || $parts[0] == 'syr' || $parts[0] == 'sd' || $parts[0] == 'azb' || $parts[0] == 'pnb') $rtl = true;
-			if (preg_match('/-Arab$|-Arab-/i',$langAttr)) $rtl = true;
-			if ($rtl == true && $dirAttrList == null)
+		$rtl = $langAttr && $this->usesRtlScript($langAttr);
+		$this->addReportRtlLayout($htmlDirAttr ? strtolower($htmlDirAttr) == 'rtl' : $rtl);
+		if ($rtl) {
+			if ($dirAttrList == null)
 				Report::addReport(
 					'rep_markup_no_dir',
 					'dir_category', REPORT_LEVEL_WARNING, 
@@ -1177,7 +1230,7 @@ class Checker {
 					lang('rep_markup_no_dir_todo'),
 					lang('rep_markup_no_dir_link')
 				);
-			else if ($rtl == true && $htmlDirAttr == null)
+			else if ($htmlDirAttr == null)
 				Report::addReport(
 					'rep_markup_dir_default',
 					'dir_category', REPORT_LEVEL_INFO, 

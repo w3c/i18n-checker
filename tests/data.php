@@ -636,6 +636,71 @@ $test["bdoAuto"]=array(
 'test'=>'<div class="test"><p>A <bdo dir="rtl">bdo tag</bdo> exists <bdo dir="auto">with no dir set to auto</bdo>.</p><p><bdo dir="rtl">نشاط التدويل، W3C</bdo>.</p><p><bdo dir="auto">نشاط التدويل، W3C</bdo></p></div>'
 );
 
+$test["rtlFloat"]=array(
+'title'=>'rtlFloat',
+'defaultlang'=>'en',
+'htmldir'=>"dir='rtl'",
+'test'=>'<div><p style="float: left">Test</p></div>',
+);
+
+$test["rtlAlign"]=array(
+'title'=>'rtlAlign',
+'defaultlang'=>'yi',
+'test'=>'<div><p style="TEXT-ALIGN : RIGHT !important">Test</p></div>',
+);
+
+$test["rtlSpace"]=array(
+'title'=>'rtlSpace',
+'defaultlang'=>'ff-Adlm',
+'test'=>'<div><p style="padding-right: 0">Test</p></div>',
+);
+
+$test["rtlOffset"]=array(
+'title'=>'rtlOffset',
+'defaultlang'=>'en',
+'test'=>'<div dir="rtl"><p style="margin-left:2em">Test</p></div>',
+);
+
+$test["rtlBackground"]=array(
+'title'=>'rtlBackground',
+'defaultlang'=>'en',
+'htmldir'=>"dir='rtl'",
+'test'=>'<style>p { background-position: top right }</style>',
+);
+
+$test["rtlPosition"]=array(
+'title'=>'rtlPosition',
+'defaultlang'=>'en',
+'htmldir'=>"dir='rtl'",
+'test'=>'<div><p style="left: 0">Test</p></div>',
+);
+
+$test["rtlLogical"]=array(
+'title'=>'rtlLogical',
+'defaultlang'=>'ar',
+'htmldir'=>"dir='rtl'",
+'test'=>'<div><p style="text-align:start; margin-inline-start:1em; /* float:left */ background-position:center">Test</p></div>',
+);
+
+$test["ltrScript"]=array(
+'title'=>'ltrScript',
+'defaultlang'=>'ar-Latn',
+'test'=>'<div><p style="float:right">Test</p></div>',
+);
+
+$test["ltrOverride"]=array(
+'title'=>'ltrOverride',
+'defaultlang'=>'ar',
+'htmldir'=>"dir='rtl'",
+'test'=>'<div dir="ltr"><p style="right:0">Test</p></div>',
+);
+
+$test["ltrLayout"]=array(
+'title'=>'ltrLayout',
+'defaultlang'=>'en',
+'test'=>'<div><p style="float:left">Test</p></div>',
+);
+
 $test["dirDefaultRTL"]=array(
 'title'=>'dir rtl in html tag',
 'htmldir'=>"dir='rtl'",
