@@ -88,6 +88,8 @@ class Language {
 			return is_string($requested) && isset(self::$languages[$requested]) ? $requested : $default;
 		}
 
+		// Some CDNs ignore Vary when building their cache key.
+		header('Cache-Control: private, no-store');
 		header('Vary: Accept-Language', false);
 		$weights = array();
 		foreach (explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '') as $item) {
