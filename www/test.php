@@ -64,6 +64,8 @@ $logger->info("Parsed $count tests successfully");
 $startingTime = time();
 $passedCount = 0;
 $failedCount = 0;
+$skippedCount = 0;
+$errorCount = 0;
 ?>
 <div id="infos" class="tests block">
 <div class="top">Successfully parsed <b><?php echo $count ?></b> tests from <?php echo isset($_GET['test_file']) && $_GET['test_file'] != "" ? 'remote file ('.$_GET['test_file'].')' : 'local test files'?>.</div>
@@ -119,6 +121,7 @@ foreach ($tests as $category => $catTests) {
 				$b = Test::startCheck($uri, $testFakeUpload);
 			if (!$b) {
 				$logger->error("An error occured while executing test: ".$testUri);
+				$errorCount++;
 				echo '<td class="undef" title="An error occured while running this test"><a target="_blank" href="', $testUri,'>✘</a></td>';
 				continue;
 			}
@@ -126,7 +129,7 @@ foreach ($tests as $category => $catTests) {
 			$result = Test::checkResult($test);
 			if ($result['success'] === 'undef') {
 				$logger->warn("-> Nothing has been checked for test: ".$test['name']);
-				$passedCount++;
+				$skippedCount++;
 				echo '<td class="undef" title="Nothing has been checked"><a target="_blank" href="', $testUri,'">✘</a></td>';
 			} else if ($result['success']) {
 				$logger->info("-> Test is successful");
@@ -150,8 +153,8 @@ foreach ($tests as $category => $catTests) {
 	</tbody>
 </table>
 
-<?php echo '<div class="result">Ran a total of <b>', $passedCount + $failedCount, '</b> checks in <b>', time() - $startingTime, '</b> seconds. <b>',
-	$failedCount, '</b> check(s) failed.</div>' ?>
+<?php echo '<div class="result">Ran a total of <b>', $passedCount + $failedCount + $skippedCount + $errorCount, '</b> checks in <b>', time() - $startingTime, '</b> seconds. <b>',
+	$passedCount, '</b> check(s) passed, <b>', $failedCount, '</b> check(s) failed, <b>', $skippedCount, '</b> check(s) skipped, <b>', $errorCount, '</b> execution error(s).</div>' ?>
 
 </div>
 
