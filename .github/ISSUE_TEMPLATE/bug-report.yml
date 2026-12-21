@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in the checker, its report output, or the local setup is wrong.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Checker web UI (www/index.php)
+        - Report output
+        - Language selection / localization
+        - Local setup or Docker
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page or HTML being checked
+      description: The URL, or a minimal HTML snippet that reproduces the problem.
+      placeholder: https://example.com/
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Enter ...
+        3. Click Check
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the exact report message, screenshot, or error.
+    validations:
+      required: true
+  - type: input
+    id: php
+    attributes:
+      label: PHP version
+      description: Output of `php -v`, if you are running the checker locally.
+      placeholder: PHP 8.3.x

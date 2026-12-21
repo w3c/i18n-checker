@@ -1,0 +1,91 @@
+name: Report a translation error
+description: A string in langs/*.properties is wrong, missing, or awkward.
+title: "[Translation] "
+labels: ["translations"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, check `LOCALIZATIONS.md` for the contribution steps. Keep key names, numbered placeholders such as `%1`, and the order of array entries intact when suggesting a change.
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Locale
+      description: The file in langs/ where you saw the problem.
+      options:
+        - ar
+        - bg
+        - ca
+        - cs
+        - da
+        - de
+        - en
+        - eo
+        - es
+        - et
+        - fa
+        - fi
+        - fr
+        - gl
+        - he
+        - hi
+        - hr
+        - hu
+        - id
+        - it
+        - ja
+        - ko
+        - lt
+        - lv
+        - nb
+        - nl
+        - pl
+        - pt
+        - ro
+        - ru
+        - sk
+        - sl
+        - sv
+        - te
+        - th
+        - tr
+        - uk
+        - zh-Hans
+        - zh-Hant
+    validations:
+      required: true
+  - type: input
+    id: key
+    attributes:
+      label: Message key
+      description: The key in langs/en.properties, for example rep_lang_missing_html_attr.
+      placeholder: rep_lang_missing_html_attr
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Copy the line from the translated properties file.
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested text
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Where the string appears (page, checker report, screenshot, URL with ?lang=...).
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked that the same key exists in langs/en.properties.
+          required: true
+        - label: Placeholders such as %1 are preserved exactly as in the English value.
+          required: true

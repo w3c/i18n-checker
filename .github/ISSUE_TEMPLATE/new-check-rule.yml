@@ -1,0 +1,47 @@
+name: Propose a new check rule
+description: Suggest an additional internationalization check for the checker.
+title: "[Rule] "
+labels: ["new check"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Internationalization problem
+      description: What authoring mistake should the checker detect, and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Proposed rule
+      description: What the checker should look for and what report or info message it should produce.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links to relevant W3C specs, i18n best practices, or discussions.
+  - type: textarea
+    id: failing
+    attributes:
+      label: Example document that should fail
+      description: Minimal HTML snippet or URL.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: passing
+    attributes:
+      label: Example document that should pass
+      description: Minimal HTML snippet or URL.
+      render: html
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and doc/checker.en.php for an overlapping check.
+          required: true
