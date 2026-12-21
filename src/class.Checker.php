@@ -1534,6 +1534,22 @@ class Checker {
 			);
 		}
 
+		// WARNING: Private-use characters found
+		if (!empty($this->doc->privateUseChars)) {
+			$str = '';
+			foreach ($this->doc->privateUseChars as $cp => $count) {
+				$str .= 'U+'.strtoupper(dechex($cp)).' <sup>('.$count.')</sup><br/>';
+			}
+			Report::addReport(
+				'rep_markup_pua',
+				'markup_category', REPORT_LEVEL_WARNING,
+				lang('rep_markup_pua'),
+				lang('rep_markup_pua_expl', count($this->doc->privateUseChars), $str),
+				lang('rep_markup_pua_todo'),
+				lang('rep_markup_pua_link')
+			);
+		}
+
 
 
 

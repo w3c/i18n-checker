@@ -868,6 +868,13 @@ $test["align"]=array(
 'test'=>"<div class='test' align='right'>This div uses the align attribute.</div>",
 );
 
+$test["puaChars"]=array(
+'title'=>'rep_markup_pua',
+'test'=>"<p>Literal private-use characters: \u{E000}, \u{F8FF}, \u{F0000}, \u{10FFFD}.</p>".
+"<p>Escaped private-use characters: &#xE001; and &#57345; and &#x100000;.</p>".
+"</div>",
+);
+
 
 
 ?>

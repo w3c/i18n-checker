@@ -2050,6 +2050,45 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
     </section>
   </section>
 
+
+  <section class="message" id="rep_markup_pua">
+    <?php $checkId='rep_markup_pua'; ?>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_pua-conditions-and-severity">
+      <h4>Conditions and severity</h4>
+      <div class="insidenote">[<?php echo $checkId; ?>]</div>
+      <ul class="conditions">
+        <li><img src="media/images/warning.png" alt="Warning:" /> The markup contains one or more characters in the Unicode Private Use Areas, either literally or as numeric character references.</li>
+      </ul>
+    </section>
+    <section id="rep_markup_pua-explanation">
+      <h4>Explanation</h4>
+      <?php echo pr($language[$checkId.'_expl']); ?>
+    </section>
+    <section id="rep_markup_pua-what-to-do">
+      <h4>What to do</h4>
+      <?php echo pr($language[$checkId.'_todo']); ?>
+    </section>
+    <section id="rep_markup_pua-further-reading">
+      <h4>Further reading</h4>
+      <?php echo pr($language[$checkId.'_link']); ?>
+    </section>
+    <section id="rep_markup_pua-sources">
+      <h4>Sources</h4>
+      <ol>
+        <li class="w3">
+          <p class="link"><a href="https://www.unicode.org/faq/private_use.html">Unicode FAQ: Private Use Areas</a> <span class="type">specification</span></p>
+        </li>
+      </ol>
+    </section>
+    <section class="tests" id="rep_markup_pua-tests">
+      <h4>Tests</h4>
+      <p>
+        <?php $testnum="puaChars"; ?>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
+    </section>
+  </section>
+
 </section>
 
 

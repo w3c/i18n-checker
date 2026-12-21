@@ -46,6 +46,7 @@ abstract class Parser {
 	public $i18nElements;
 	public $langTags;
 	public $numEscapes;
+	public $privateUseChars;
 	public $encLabels = array(
 		"UTF-8"=>"UTF-8", "UNICODE-1-1-UTF-8"=>"UTF-8", "UTF8"=>"UTF-8", 
 		"IBM866"=>"IBM866", "866"=>"IBM866", "CP866"=>"IBM866", "CSIBM866"=>"IBM866", 
@@ -135,6 +136,7 @@ abstract class Parser {
 		$this->getI18nElements();
 		$this->getLangTags();
 		$this->getNumericEscapes();
+		$this->getPrivateUseChars();
 	}
 	
 	protected function findDoctype() {
@@ -419,6 +421,40 @@ abstract class Parser {
 		$this->numEscapes = $result;
 		}
 	
+	private function getPrivateUseChars() {
+		// returns an array of private-use code points found, with frequency as value
+		$ranges = array(
+			array(0xE000, 0xF8FF),
+			array(0xF0000, 0xFFFFD),
+			array(0x100000, 0x10FFFD),
+			);
+		$found = array();
+		// Literal UTF-8 characters in the Private Use Areas. Byte patterns avoid
+		// a UTF-8 regex failing on pages in other encodings.
+		preg_match_all('/\xEE[\x80-\xBF]{2}|\xEF[\x80-\xA3][\x80-\xBF]|\xF3[\xB0-\xB3][\x80-\xBF]{2}|\xF4[\x80-\x8F][\x80-\xBF]{2}/', $this->markup, $matches);
+		foreach ($matches[0] as $char) {
+			$cp = mb_ord($char, 'UTF-8');
+			foreach ($ranges as $range) {
+				if ($cp >= $range[0] && $cp <= $range[1]) {
+					$found[$cp] = ($found[$cp] ?? 0) + 1;
+					break;
+					}
+				}
+			}
+		// Numeric character references, eg. &#xE000; or &#57344;
+		foreach ($this->numEscapes as $cp => $count) {
+			$cp = (int) $cp;
+			foreach ($ranges as $range) {
+				if ($cp >= $range[0] && $cp <= $range[1]) {
+					$found[$cp] = ($found[$cp] ?? 0) + $count;
+					break;
+					}
+				}
+			}
+		ksort($found);
+		$this->privateUseChars = $found;
+		}
+
 }
 
 Parser::_init();
