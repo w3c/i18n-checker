@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement to the checker, its report output, or the local setup.
+description: Suggest an improvement to the checker.
 title: "[Feature] "
 labels: ["enhancement"]
 body:
@@ -7,18 +7,6 @@ body:
     attributes:
       value: |
         To propose a new internationalization check, use the "Propose a new check rule" template instead.
-  - type: dropdown
-    id: area
-    attributes:
-      label: Area
-      options:
-        - Checker web UI
-        - Report output
-        - Localization
-        - Local setup
-        - Other
-    validations:
-      required: true
   - type: textarea
     id: problem
     attributes:
