@@ -68,7 +68,9 @@ class Net {
 			if ($curl_error == CURLE_URL_MALFORMAT) {
 				Message::addMessage(MSG_LEVEL_ERROR, lang("message_invalid_url_syntax", $uri));
 			} elseif ($curl_error == CURLE_COULDNT_RESOLVE_HOST) {
-				Message::addMessage(MSG_LEVEL_ERROR, lang("message_unknown_host", parse_url($uri, PHP_URL_HOST)));
+				$parsedURI = Utils::parse_url($uri);
+				$host = isset($parsedURI['host']) ? $parsedURI['host'] : $uri;
+				Message::addMessage(MSG_LEVEL_ERROR, lang("message_unknown_host", $host));
 			} elseif ($curl_error == CURLE_COULDNT_CONNECT) {
 				Message::addMessage(MSG_LEVEL_ERROR, lang("message_connect_exception"));
 				} elseif (defined('CURLE_REMOTE_ACCESS_DENIED') && $curl_error == CURLE_REMOTE_ACCESS_DENIED) {
@@ -132,14 +134,10 @@ class Net {
 		// Support of IRIs.
 		$isIRI = false;
 		if (!Utils::isASCII($url)) {
-			$parsedURL = Utils::parse_url($url);
-			if ($parsedURL != null) {
+			$uri = Utils::iriToUri($url);
+			if ($uri !== false) {
 				//self::$logger->debug("Parsed url: ".print_r($parsedURL,true));
-				$parsedURL['host'] = idn_to_ascii($parsedURL['host']);
-				//self::$logger->debug("To ascii domain: ".$parsedURL['host']);
-				$parsedURL['path'] = preg_replace('/%2F/', '/', urlencode($parsedURL['path']));
-				//self::$logger->debug("Encoded path: ".$parsedURL['path']);
-				$url = http_build_url($parsedURL);
+				$url = $uri;
 				//self::$logger->debug("Final URL: ".$url);
 				$isIRI = true;
 			} else {
@@ -200,13 +198,20 @@ class Net {
 		// If the submitted uri is an iri then punnycode to utf8 the domain name and decode the path.
 		if ($isIRI) {
 			$parsedURL = Utils::parse_url($response['url']);
-			//self::$logger->debug("Parsed effective url: ".print_r($parsedURL,true));
-			$parsedURL['host'] = idn_to_utf8($parsedURL['host']);
-			//self::$logger->debug("To utf-8 domain: ".$parsedURL['host']);
-			$parsedURL['path'] = urldecode($parsedURL['path']);
-			//self::$logger->debug("Decoded path: ".$parsedURL['path']);
-			$response['url'] = http_build_url($parsedURL);
-			//self::$logger->debug("Final effective URL: ".$response['url']);
+			if ($parsedURL !== null && isset($parsedURL['host'])) {
+				//self::$logger->debug("Parsed effective url: ".print_r($parsedURL,true));
+				$host = idn_to_utf8($parsedURL['host'], IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+				if ($host !== false)
+					$parsedURL['host'] = $host;
+				//self::$logger->debug("To utf-8 domain: ".$parsedURL['host']);
+				foreach (array('path', 'query', 'fragment') as $part) {
+					if (isset($parsedURL[$part]))
+						$parsedURL[$part] = rawurldecode($parsedURL[$part]);
+				}
+				//self::$logger->debug("Decoded path: ".$parsedURL['path']);
+				$response['url'] = http_build_url($parsedURL);
+				//self::$logger->debug("Final effective URL: ".$response['url']);
+			}
 		}
 
 		return array($response['url'], $content, $response, $code, $error);

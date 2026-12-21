@@ -166,7 +166,7 @@ class Utils {
 	
 	// XXX Prototype of a parse_url function that supports iris. /!\ only support http/https uris
 	public static function parse_url($url) {
-		if (!preg_match('@(https?)://([^:/]+)(:(\d+))?(/[^\?]*)?(\?([^#]*))?(#(.*))?@i', $url, $matches))
+		if (!preg_match('@^(https?)://([^:/?#]+)(:(\d+))?(/[^?#]*)?(\?([^#]*))?(#(.*))?\z@i', $url, $matches))
 			return null;
 		$result = array(
 			'scheme'	=> isset($matches[1]) ? $matches[1] : null,
@@ -184,6 +184,42 @@ class Utils {
 		/*'1 '.print_r($matches);
 		preg_match('@https?://[^:/]+(:\d+)?/[^\?]*#.*@i', $url, $matches);
 		'2 '.print_r($matches);*/
+	}
+	
+	// Percent-encodes characters that are not allowed as ASCII characters in a URI component.
+	private static function encodeIriPart($string) {
+		return preg_replace_callback('/[^\x21-\x7E]/', function ($matches) {
+			return rawurlencode($matches[0]);
+		}, $string);
+	}
+	
+	// Converts an IRI to an ASCII URI by converting the host name to punycode
+	// and percent-encoding non-ASCII characters in the path, query and fragment.
+	public static function iriToUri($url) {
+		$parsedURL = self::parse_url($url);
+		if ($parsedURL === null || !isset($parsedURL['host']))
+			return false;
+		$host = idn_to_ascii($parsedURL['host'], IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+		if ($host === false)
+			return false;
+		$parsedURL['host'] = $host;
+		foreach (array('path', 'query', 'fragment') as $part) {
+			if (isset($parsedURL[$part]))
+				$parsedURL[$part] = self::encodeIriPart($parsedURL[$part]);
+		}
+		return http_build_url($parsedURL);
+	}
+	
+	// Returns true if the string is a syntactically valid URI or IRI.
+	public static function isValidUri($url) {
+		if (!is_string($url) || $url === '')
+			return false;
+		if (filter_var($url, FILTER_VALIDATE_URL) !== false)
+			return true;
+		if (self::isASCII($url))
+			return false;
+		$uri = self::iriToUri($url);
+		return $uri !== false && filter_var($uri, FILTER_VALIDATE_URL) !== false;
 	}
 	
 	
