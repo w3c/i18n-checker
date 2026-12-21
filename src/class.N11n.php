@@ -48,10 +48,12 @@ class N11n {
 					$composed .= self::compose($temp);
 					$i--;
 				}
-			} else if ($current>='ᄀ' && $current<='ᇹ') { // jamo characters
+			} else if (($current >= 'ᄀ' && $current <= 'ᇹ') ||
+				($current >= '가' && $current <= '힣' && $next >= 'ᆨ' && $next <= 'ᇂ')) {
+				// A trailing jamo can also combine with a precomposed syllable.
 				$temp = $current;
 				while ($str[++$i]>='ᄀ' && $str[$i]<='ᇹ') { $temp.=$str[$i]; } // gather jamos
-				$composed .= composeHangul($temp);
+				$composed .= self::composeHangul($temp);
 				$i--;
 			} else { // not a composite character... 
 				if (isset(self::$nonzerocc[$next])) { // but followed by combining char(s)

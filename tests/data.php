@@ -584,6 +584,19 @@ $test["charsetInfo"]=array(
 # test nonnfc is in non-nfc.php
 # open that with a non-normalizing editor!
 
+$test["hangulDecomposed"]=array(
+'title'=>'Decomposed Hangul in an id and a class',
+'defaultlang'=>'ko',
+'test'=>"<p id=\"\u{1100}\u{1161}\" class=\"\u{1100}\u{1161}\u{11A8}\">가 각</p>".
+	"<p id=\"가\u{11A8}\">각</p>",
+);
+
+$test["hangulComposed"]=array(
+'title'=>'NFC Hangul in an id and a class',
+'defaultlang'=>'ko',
+'test'=>'<p id="가" class="각">가 각</p>'.
+	"<p class=\"\u{1100} \u{1161}\">Separate jamo classes</p>",
+);
 
 $test["nonlatin"]=array(
 'title'=>'rep_non_latin_chars',

@@ -326,9 +326,9 @@ class Checker {
 		// Remove nodes for which all class names are NFC
 		if ($nodes && count($nodes) > 0)
 			// FIXME? case class="nonASCII nonNFC" may report two nonNFC names if $valArray[values] is not edited. the check should be value by value.
-			$nodes = array_filter($nodes, function (&$valArray) {
+			$nodes = array_filter($nodes, function ($valArray) {
 				if (is_array($valArray['values'])) 
-					$classStr = implode('', $valArray['values']);
+					$classStr = implode(' ', $valArray['values']);
 				else
 					$classStr = $valArray['values']; 
 				if (N11n::nfc($classStr) == $classStr)
