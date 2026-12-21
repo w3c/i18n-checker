@@ -155,7 +155,8 @@ class Net {
 		curl_setopt($ch, CURLOPT_ENCODING, "");
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 		curl_setopt($ch, CURLOPT_AUTOREFERER, true);
-		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);    # required for https urls
+		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+		curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
 		curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, Conf::get('curl_connect_timeout'));
 		curl_setopt($ch, CURLOPT_TIMEOUT, Conf::get('curl_timeout'));
 		curl_setopt($ch, CURLOPT_MAXREDIRS, Conf::get('curl_maxredirs'));
