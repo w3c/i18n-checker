@@ -21,7 +21,7 @@ Unchanged English text can pass these checks. Last updated is the latest Git com
 | [ca](langs/ca.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
 | [cs](langs/cs.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
 | [da](langs/da.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [de](langs/de.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [de](langs/de.properties) | @j9t | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
 | [en](langs/en.properties) | - | 319/319 (100.0%) | 0 | 2026-12-18 |
 | [eo](langs/eo.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
 | [es](langs/es.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
