@@ -8,10 +8,10 @@ body:
     attributes:
       label: Area
       options:
-        - Checker web UI (www/index.php)
+        - Checker web UI
         - Report output
-        - Language selection / localization
-        - Local setup or Docker
+        - Localization
+        - Local setup
         - Other
     validations:
       required: true

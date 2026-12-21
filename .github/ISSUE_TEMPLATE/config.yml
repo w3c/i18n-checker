@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Internationalization Checker documentation
     url: https://www.w3.org/International/quicktips/doc/checker
-    about: Learn what each check does and why it matters before opening an issue.
+    about: Learn what each check does and why it matters.

@@ -6,7 +6,7 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: Internationalization problem
+      label: Problem
       description: What authoring mistake should the checker detect, and why does it matter?
     validations:
       required: true
@@ -21,7 +21,7 @@ body:
     id: references
     attributes:
       label: References
-      description: Links to relevant W3C specs, i18n best practices, or discussions.
+      description: Links to relevant specs, i18n best practices, or discussions.
   - type: textarea
     id: failing
     attributes:
@@ -38,10 +38,3 @@ body:
       render: html
     validations:
       required: true
-  - type: checkboxes
-    id: checks
-    attributes:
-      label: Checklist
-      options:
-        - label: I searched existing issues and doc/checker.en.php for an overlapping check.
-          required: true

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before filing, check `LOCALIZATIONS.md` for the contribution steps. Keep key names, numbered placeholders such as `%1`, and the order of array entries intact when suggesting a change.
+        Before filing, check `LOCALIZATIONS.md` for the contribution steps.
   - type: dropdown
     id: locale
     attributes:
@@ -80,12 +80,3 @@ body:
     attributes:
       label: Context
       description: Where the string appears (page, checker report, screenshot, URL with ?lang=...).
-  - type: checkboxes
-    id: checks
-    attributes:
-      label: Checklist
-      options:
-        - label: I checked that the same key exists in langs/en.properties.
-          required: true
-        - label: Placeholders such as %1 are preserved exactly as in the English value.
-          required: true
