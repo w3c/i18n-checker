@@ -34,19 +34,25 @@ port overrides and regression test details.
    cp conf/i18n.conf.dist conf/i18n.conf
    ```
 
-2. If you use PHP's built-in server, update `test_url` in `conf/i18n.conf` to:
+2. If you use PHP's built-in server, run a separate server for the generated test fixtures on another port (the default server is single-process, so serving `/www/test.php` and the fixtures from the same server can deadlock) and update `test_url` in `conf/i18n.conf` to:
 
    ```ini
-   test_url="http://localhost:8000/tests/generate.php"
+   test_url="http://localhost:8001/tests/generate.php"
    ```
 
-3. Start a local server from the repository root:
+3. Start a local server for the test fixtures from the repository root:
+
+   ```sh
+   php -S localhost:8001 -t .
+   ```
+
+4. Start a local server for the checker from the repository root:
 
    ```sh
    php -S localhost:8000 -t .
    ```
 
-4. Open the application at `http://localhost:8000/www/index.php`.
+5. Open the application at `http://localhost:8000/www/index.php` and the regression tests at `http://localhost:8000/www/test.php`.
 
 ## Localization
 
