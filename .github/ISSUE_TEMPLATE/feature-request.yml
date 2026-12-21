@@ -1,0 +1,45 @@
+name: Feature request
+description: Suggest an improvement to the checker, its report output, or the local setup.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To propose a new internationalization check, use the "Propose a new check rule" template instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Checker web UI
+        - Report output
+        - Localization
+        - Local setup
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should the checker do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or workarounds you have tried.
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Examples, screenshots, links, or related issues.
