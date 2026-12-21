@@ -48,8 +48,10 @@ legend {
 
 /* General layout */
 body {
-	min-width: 40em;
 	padding-bottom: 2em;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	overflow-wrap: break-word;
 }
 
 #frontforms,#don_program,#menu,#footer,#translations,#summary,#source,#results
@@ -1581,3 +1583,370 @@ fieldset div.input input[type=submit] {
 .dir_controls_0 { white-space: nowrap; }
 .valCount { font-size: 60%; }
 .termref { font-decoration: none; border-bottom: 1px dotted #ccc; }
+.mimetype_label { padding-left: 5px; }
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+a, code {
+	overflow-wrap: anywhere;
+}
+
+.table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+#source .block {
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+@media screen and (max-width: 40em) {
+	#banner,
+	#frontforms, #don_program, #menu, #footer, #translations, #summary,
+	#source, #results, body > .section, div.intro, div.disclaimer,
+	#messages, #observations {
+		margin-left: 0.75em;
+		margin-right: 0.75em;
+	}
+
+	#banner {
+		margin-top: 0.75em;
+	}
+
+	#banner h1 {
+		display: flex;
+		align-items: center;
+		font-size: 1.25em;
+		line-height: 1.25;
+		margin-bottom: 0;
+		padding-bottom: 0;
+	}
+
+	#banner h1 > a:first-child {
+		flex: 0 0 auto;
+	}
+
+	#banner h1 > a:last-child {
+		flex: 1 1 8em;
+		min-width: 0;
+	}
+
+	#logo {
+		width: 56px;
+		height: 56px;
+		margin: 0.5em 0.5em 0.5em 0.75em;
+	}
+
+	#banner h1 span {
+		border-bottom: 0;
+		vertical-align: middle;
+	}
+
+	#banner p {
+		margin: 0;
+		padding: 0 0.9em 0.9em 1.1em;
+		font-size: 0.75em;
+		line-height: 1.4;
+		letter-spacing: 0.05em;
+	}
+
+	#lang_choice {
+		position: static;
+		height: auto;
+		margin: 1em 0.75em;
+		font-size: 1em;
+		text-align: center;
+	}
+
+	#lang_choice fieldset {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5em;
+	}
+
+	#lang_choice select {
+		font-size: 16px;
+		height: auto;
+		min-height: 44px;
+		max-width: 100%;
+	}
+
+	#lang_choice input#lang_change {
+		width: auto;
+		height: auto;
+		min-height: 44px;
+		font-size: 16px;
+		padding: 0 0.8em;
+	}
+
+	#tabset_tabs {
+		display: flex;
+		flex-wrap: wrap;
+		height: auto;
+		gap: 0.25em;
+	}
+
+	#tabset_tabs li,
+	body.rtl #tabset_tabs li {
+		float: none;
+		flex: 1 1 auto;
+		margin: 0;
+	}
+
+	#tabset_tabs li a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		margin-left: 0;
+		padding: 0.5em 0.8em;
+		text-align: center;
+		box-sizing: border-box;
+	}
+
+	#fields {
+		padding: 0.5em 0.75em 1em;
+	}
+
+	fieldset {
+		min-width: 0;
+	}
+
+	fieldset label span {
+		display: block;
+		min-width: 0;
+		padding-right: 0;
+		margin-bottom: 0.25em;
+	}
+
+	fieldset p.instructions {
+		font-size: 0.85em;
+		line-height: 1.4;
+	}
+
+	#validate-by-upload label {
+		display: block;
+	}
+
+	#validate-by-upload label + label {
+		margin-top: 0.5em;
+	}
+
+	.mimetype_label {
+		padding-left: 0;
+	}
+
+	#fields input#ucn_uri,
+	#fields input#ucn_file,
+	#fields select,
+	#fields textarea,
+	fieldset.about_you input,
+	fieldset.about_you textarea {
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+		font-size: 16px;
+		min-height: 44px;
+	}
+
+	fieldset div.submit {
+		padding-top: 0.75em;
+	}
+
+	fieldset div.submit input {
+		width: 100%;
+		max-width: 16em;
+		height: auto;
+		min-height: 44px;
+		padding: 0.5em 1.25em;
+		font-size: 1rem;
+		background: linear-gradient(to bottom, #FDFDFD 0%, #DADADC 100%);
+		border: 1px solid #9EA0A4;
+		border-radius: 18px;
+	}
+
+	#results .block strong {
+		font-size: 28px;
+		margin-right: 12px;
+	}
+
+	.section h1 {
+		padding: 0.75em 0.6em;
+		line-height: 1.3;
+	}
+
+	.section .block {
+		font-size: 0.95em;
+	}
+
+	#infos span.meta {
+		float: none;
+		display: block;
+		margin-top: 0.35em;
+		font-size: 0.85em;
+	}
+
+	#infos table {
+		font-size: 0.9em;
+	}
+
+	#infos th {
+		white-space: normal;
+	}
+
+	#infos td, #infos th {
+		padding: 0.35em;
+	}
+
+	#infos td {
+		overflow-wrap: anywhere;
+	}
+
+	#infos tr td:first-child {
+		text-align: left;
+	}
+
+	#infos tr td:nth-child(2) {
+		width: auto;
+	}
+
+	#infos.tests {
+		padding: 0;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	#report h2.title {
+		padding: 12px 6px;
+		line-height: 1.35;
+	}
+
+	#report li.section div.block {
+		padding: 0 8px 10px 8px;
+	}
+
+	#report .msg ol, #report .msg p {
+		line-height: 1.45;
+	}
+
+	.backtop {
+		font-size: 0.75em;
+	}
+
+	.backtop a {
+		display: inline-block;
+		padding: 0.5em 0.25em;
+	}
+
+	#source pre {
+		font-size: 0.85em;
+	}
+
+	#menu {
+		padding: 0.4em 0;
+		line-height: 1.4;
+	}
+
+	#menu li {
+		display: inline-block;
+		margin: 0.15em 0.25em;
+	}
+
+	#menu li a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 0.4em;
+	}
+
+	#footer #activity_logos {
+		float: none;
+		padding-right: 0;
+	}
+
+	.w3cLarge {
+		float: none;
+		width: 100%;
+		max-width: 324px;
+		background-position: left center;
+		background-size: contain;
+	}
+
+	#footer #support_logo {
+		float: none;
+		width: auto;
+		padding: 0.75em 0 0;
+	}
+
+	#footer p.copyright {
+		text-align: left;
+		font-size: 0.75em;
+		line-height: 1.5;
+	}
+
+	.about {
+		margin: 0.75em;
+		line-height: 1.6;
+	}
+
+	.about h2 {
+		font-size: 1.2em;
+		margin-bottom: 1em;
+	}
+
+	.about h3 {
+		margin-top: 1.25em;
+		margin-bottom: 0.75em;
+	}
+
+	.about .toc {
+		margin-left: 1.25em;
+		margin-bottom: 1em;
+	}
+
+	.about p, .about ul {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	.about ul {
+		padding-left: 1em;
+	}
+
+	.about dl {
+		margin-left: 0;
+	}
+
+	.about dd {
+		margin-left: 1.25em;
+	}
+
+	.about table {
+		margin-left: 0;
+		font-size: 0.85em;
+	}
+
+	.about td, .about th {
+		padding: 0.35em;
+	}
+}
+
+@media (pointer: coarse) {
+	#menu li a,
+	#tabset_tabs li a {
+		min-height: 44px;
+	}
+
+	fieldset div.submit input,
+	#lang_choice select {
+		min-height: 44px;
+	}
+}

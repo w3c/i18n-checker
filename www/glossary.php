@@ -20,6 +20,7 @@ if ($lang == 'zh-Hans') {
 <dd>
   <p>Characters used inline for controlling the direction in which text is displayed, in conjunction with the Unicode Bidirectional Algorithm. These characters are used to help establish the base direction for text in scripts such as Arabic, Hebrew, and Thaana.</p>
   <p>Most characters are used in pairs, as shown in this table.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Directional control characters">
   <table><tbody>
   <tr><th>Start character</th><th>End character</th><th>Explanation</th></tr>
   <tr><td>RLE/LRE</td><td>PDF</td>
@@ -39,12 +40,14 @@ if ($lang == 'zh-Hans') {
   </tr>
   </tbody>
   </table>
+  </div>
   <p>For more information about how these characters work see <a href="https://www.w3.org/International/articles/inline-bidi-markup/uba-basics">Unicode Bidirectional Algorithm basics</a> and <a href="https://www.w3.org/International/questions/qa-bidi-unicode-controls">How to use Unicode controls for bidi text</a>.</p>
 </dd>
 <dt id="characterEscape">Character escape</dt>
 <dd>
   <p>You can use a <dfn>character escape</dfn> to represent any Unicode character in markup using only ASCII characters. This is particularly useful for representing invisible or ambiguous characters, such as directional controls or no-break spaces.</p>
   <p>HTML has names for three different types of escape. Numbers represent Unicode code point values.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Character escape types">
   <table>
     <tbody>
    <tr><th>Name</th><th>Format</th><th>Example</th></tr>
@@ -65,12 +68,14 @@ if ($lang == 'zh-Hans') {
       </tr>
       </tbody>
   </table>
+  </div>
   <p>For more information about how these characters work see <a href="https://www.w3.org/International/questions/qa-escapes">Using character escapes in markup and CSS</a>.</p>
 </dd>
 <dt id="controlRanges">C0 and C1 ranges</dt>
 <dd>
   <p>These refer to two ranges of control characters originating in legacy code pages.</p>
   <p>The C1 range includes the following characters, at the start of the code page.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="C0 control characters">
   <table>
     <tbody>
    <tr>
@@ -132,7 +137,9 @@ if ($lang == 'zh-Hans') {
      </tr>
       </tbody>
   </table>
+  </div>
   <p>Then come the remaining ASCII characters, followed by the C1 range, shown below, and then additional characters beyond.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="C1 control characters">
   <table>
     <tbody>
    <tr>
@@ -192,6 +199,7 @@ if ($lang == 'zh-Hans') {
        <td>APC</tr>
       </tbody>
   </table>
+  </div>
   <p>HTML prohibits the use of any of these characters apart from the whitespace characters, LF, CR and HT.</p>
   <p>For more information about these characters see <a href="https://www.w3.org/International/questions/qa-controls">HTML, XHTML, XML and Control Codes</a>.</p>
 </dd>
