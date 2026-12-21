@@ -51,6 +51,50 @@ include(PATH_TEMPLATES.'/html/messages.php');
 </div>
 
 <?php if (Information::getCount() > 0) { ?>
+<?php
+$infoCategories = Information::getInfoPerCategory();
+$requestHeaders = isset($infoCategories['headers_category']) ? $infoCategories['headers_category'] : array();
+unset($infoCategories['headers_category']);
+$renderInfoCategory = function ($category, $infoArray) {
+	echo "<tr>\n";
+		echo "<th>".lang($category)."</th>\n";
+			echo "<th></th>\n";
+			echo "<th>".lang('code')."</th>\n";
+		echo "</tr>\n";
+		foreach ($infoArray as $info) {
+		echo "<tr>\n";
+			echo "<td>".lang($info->title)."</td>\n";
+			echo "<td>";
+			if ($info->display_value != null) {
+				_lang($info->display_value);
+			} else if ($info->values != null) {
+				for ($i = 0; $i < count($info->values); $i++) {
+					$valArray = $info->values[$i];
+					foreach ((array) $valArray['values'] as $value)
+						if ($value != null)
+							echo '<strong class="', $info->title, '_', $i, '">', $value, '</strong> ';
+				}
+			}
+			echo "</td>\n";
+			echo "<td>\n";
+				if ($info->values != null) {
+					$count = count($info->values);
+					echo $count > 1 ? '<ol class="code">' : '';
+					for ($i = 0; $i < $count; $i++) {
+						if (($code = $info->values[$i]['code']) != null) {
+							echo $count > 1 ? '<li>' : '';
+							echo '<code class="', $info->title, '_', $i, '">', htmlspecialchars($code), '</code>';
+							echo $count > 1 ? '</li>' : '';
+						}
+					}
+					echo $count > 1 ? '</ol>' : '';
+					//echo $count > 4 ? '<div class="more"><a href="#">4 more...</a></div>' : '';
+				}
+			echo '</td>';
+		echo '</tr>';
+		}
+};
+?>
 <div id="infos" class="section">
 	<h1 class="title">
 		<span class="meta"><?php echo Information::get('dtd')->display_value ?>&nbsp;&nbsp;-&nbsp;&nbsp;<?php echo Information::get('mimetype')->display_value ?></span>
@@ -59,47 +103,20 @@ include(PATH_TEMPLATES.'/html/messages.php');
 	<div class="block">
 		<table>
 		<?php 
-			foreach (Information::getInfoPerCategory() as $category => $infoArray) {
-			    echo "<tr>\n";
-			    	echo "<th>".lang($category)."</th>\n";
-					echo "<th></th>\n";
-					echo "<th>".lang('code')."</th>\n";
-			    echo "</tr>\n";
-			    foreach ($infoArray as $info) {
-			    echo "<tr>\n";
-			    	echo "<td>".lang($info->title)."</td>\n";
-					echo "<td>";
-					if ($info->display_value != null) {
-						_lang($info->display_value);
-					} else if ($info->values != null) { 
-						for ($i = 0; $i < count($info->values); $i++) {
-							$valArray = $info->values[$i];
-							foreach ((array) $valArray['values'] as $value)
-								if ($value != null)
-									echo '<strong class="', $info->title, '_', $i, '">', $value, '</strong> ';
-						}
-					}
-					echo "</td>\n";
-					echo "<td>\n";
-						if ($info->values != null) {
-							$count = count($info->values);
-							echo $count > 1 ? '<ol class="code">' : '';
-							for ($i = 0; $i < $count; $i++) {
-								if (($code = $info->values[$i]['code']) != null) {
-									echo $count > 1 ? '<li>' : '';
-									echo '<code class="', $info->title, '_', $i, '">', htmlspecialchars($code), '</code>';
-									echo $count > 1 ? '</li>' : '';
-								}
-							}
-							echo $count > 1 ? '</ol>' : '';
-							//echo $count > 4 ? '<div class="more"><a href="#">4 more...</a></div>' : '';
-						}
-					echo '</td>';
-			    echo '</tr>';
-			    }
+			foreach ($infoCategories as $category => $infoArray) {
+				$renderInfoCategory($category, $infoArray);
 			}
 		?>
 		</table>
+		<?php if (!empty($requestHeaders)) { ?>
+		<div id="request-headers">
+			<h2><?php _lang('headers_category') ?></h2>
+			<p><?php _lang('headers_note') ?></p>
+			<table>
+			<?php $renderInfoCategory('headers_category', $requestHeaders); ?>
+			</table>
+		</div>
+		<?php } ?>
 		<p class="backtop"><a href="#"><?php _lang('top') ?></a></p>
 	</div>
 </div>
