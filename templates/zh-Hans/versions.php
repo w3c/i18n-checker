@@ -17,6 +17,7 @@
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_translate_incorrect"><?php _lang('rep_markup_translate_incorrect') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_align"><?php _lang('rep_markup_align') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_surrogate_escapes"><?php _lang('rep_markup_surrogate_escapes') ?></a></li>
+		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_pua"><?php _lang('rep_markup_pua') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_dir_default"><?php _lang('rep_markup_dir_default') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_no_dir"><?php _lang('rep_markup_no_dir') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_css_direction"><?php _lang('rep_markup_css_direction') ?></a></li>
