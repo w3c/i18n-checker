@@ -1266,6 +1266,7 @@ body > .section {
 	font-weight: normal;
 	line-height:28px;
 	border-radius: 5px;
+	white-space: nowrap;
 	}
 #infos td strong { /* experimental extension */
 	text-shadow: 1px 1px 1px rgba(0,0,0,.3);
