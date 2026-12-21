@@ -4,56 +4,57 @@
 ## Contributing
 
 1. For a new locale, copy `langs/en.properties` to `langs/xx.properties`, replacing `xx` with the language tag. For an existing locale, fill in the missing keys listed below.
-2. Translate only the values. Preserve key names, numbered placeholders such as `%1` in each value, and the order of array entries.
-3. Run `php tests/localization.php xx` to check the entire locale.
-4. Before opening a PR, run the regression suite at `/www/test.php` in your browser.
+2. List translators on the `; Translators:` line at the top of the locale file.
+3. Translate only the values. Preserve key names, numbered placeholders such as `%1` in each value, and the order of array entries.
+4. Run `php tests/localization.php xx` to check the entire locale.
+5. Before opening a PR, run the regression suite at `/www/test.php` in your browser.
 
 ## Coverage
 
 Each English key counts once. Empty values, incomplete arrays and placeholder errors count as missing.
 Unchanged English text can pass these checks. Last updated is the latest Git commit date for the locale file.
 
-| Locale | Complete | Missing keys | Last updated |
-| --- | ---: | ---: | --- |
-| [ar](langs/ar.properties) | 9/319 (2.8%) | [310](#missing-keys-for-ar) | 2026-12-02 |
-| [bg](langs/bg.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [ca](langs/ca.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [cs](langs/cs.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [da](langs/da.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [de](langs/de.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [en](langs/en.properties) | 319/319 (100.0%) | 0 | 2026-12-18 |
-| [eo](langs/eo.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [es](langs/es.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [et](langs/et.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [fa](langs/fa.properties) | 13/319 (4.1%) | [306](#missing-keys-for-fa) | 2026-12-02 |
-| [fi](langs/fi.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [fr](langs/fr.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [gl](langs/gl.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [he](langs/he.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [hi](langs/hi.properties) | 2/319 (0.6%) | [317](#missing-keys-for-hi) | 2026-12-02 |
-| [hr](langs/hr.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [hu](langs/hu.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [id](langs/id.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [it](langs/it.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [ja](langs/ja.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [ko](langs/ko.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [lt](langs/lt.properties) | 19/319 (6.0%) | [300](#missing-keys-for-lt) | 2026-12-02 |
-| [lv](langs/lv.properties) | 6/319 (1.9%) | [313](#missing-keys-for-lv) | 2026-12-02 |
-| [nb](langs/nb.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [nl](langs/nl.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [pl](langs/pl.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [pt](langs/pt.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [ro](langs/ro.properties) | 10/319 (3.1%) | [309](#missing-keys-for-ro) | 2026-12-02 |
-| [ru](langs/ru.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [sk](langs/sk.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [sl](langs/sl.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [sv](langs/sv.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [te](langs/te.properties) | 19/319 (6.0%) | [300](#missing-keys-for-te) | 2026-12-02 |
-| [th](langs/th.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [tr](langs/tr.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [uk](langs/uk.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
-| [zh-Hans](langs/zh-Hans.properties) | 315/319 (98.7%) | [4](#missing-keys-for-zh-hans) | 2026-12-17 |
-| [zh-Hant](langs/zh-Hant.properties) | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| Locale | Translators | Complete | Missing keys | Last updated |
+| --- | --- | ---: | ---: | --- |
+| [ar](langs/ar.properties) | - | 9/319 (2.8%) | [310](#missing-keys-for-ar) | 2026-12-02 |
+| [bg](langs/bg.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [ca](langs/ca.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [cs](langs/cs.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [da](langs/da.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [de](langs/de.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [en](langs/en.properties) | - | 319/319 (100.0%) | 0 | 2026-12-18 |
+| [eo](langs/eo.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [es](langs/es.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [et](langs/et.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [fa](langs/fa.properties) | - | 13/319 (4.1%) | [306](#missing-keys-for-fa) | 2026-12-02 |
+| [fi](langs/fi.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [fr](langs/fr.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [gl](langs/gl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [he](langs/he.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [hi](langs/hi.properties) | - | 2/319 (0.6%) | [317](#missing-keys-for-hi) | 2026-12-02 |
+| [hr](langs/hr.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [hu](langs/hu.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [id](langs/id.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [it](langs/it.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [ja](langs/ja.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [ko](langs/ko.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [lt](langs/lt.properties) | - | 19/319 (6.0%) | [300](#missing-keys-for-lt) | 2026-12-02 |
+| [lv](langs/lv.properties) | - | 6/319 (1.9%) | [313](#missing-keys-for-lv) | 2026-12-02 |
+| [nb](langs/nb.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [nl](langs/nl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [pl](langs/pl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [pt](langs/pt.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [ro](langs/ro.properties) | - | 10/319 (3.1%) | [309](#missing-keys-for-ro) | 2026-12-02 |
+| [ru](langs/ru.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [sk](langs/sk.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [sl](langs/sl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [sv](langs/sv.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [te](langs/te.properties) | - | 19/319 (6.0%) | [300](#missing-keys-for-te) | 2026-12-02 |
+| [th](langs/th.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [tr](langs/tr.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [uk](langs/uk.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
+| [zh-Hans](langs/zh-Hans.properties) | Fuqiao Xue, W3C | 315/319 (98.7%) | [4](#missing-keys-for-zh-hans) | 2026-12-17 |
+| [zh-Hant](langs/zh-Hant.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-02 |
 
 ## Missing keys for ar
 

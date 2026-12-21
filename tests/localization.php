@@ -25,6 +25,15 @@ function readCatalogue($locale) {
 	return $entries;
 }
 
+function readTranslators($locale) {
+	$file = __DIR__.'/../langs/'.$locale.'.properties';
+	foreach (file($file) as $line) {
+		if (preg_match('/^(?:\xEF\xBB\xBF)?;\s*Translators:\s*(.*)$/i', rtrim($line), $match))
+			return trim($match[1]);
+	}
+	return '';
+}
+
 function invalidKeys($locale, $english, $complete) {
 	$translation = readCatalogue($locale);
 	$invalid = array();
@@ -69,17 +78,18 @@ function localizationReport($english) {
 ## Contributing
 
 1. For a new locale, copy `langs/en.properties` to `langs/xx.properties`, replacing `xx` with the language tag. For an existing locale, fill in the missing keys listed below.
-2. Translate only the values. Preserve key names, numbered placeholders such as `%1` in each value, and the order of array entries.
-3. Run `php tests/localization.php xx` to check the entire locale.
-4. Before opening a PR, run the regression suite at `/www/test.php` in your browser.
+2. List translators on the `; Translators:` line at the top of the locale file.
+3. Translate only the values. Preserve key names, numbered placeholders such as `%1` in each value, and the order of array entries.
+4. Run `php tests/localization.php xx` to check the entire locale.
+5. Before opening a PR, run the regression suite at `/www/test.php` in your browser.
 
 ## Coverage
 
 Each English key counts once. Empty values, incomplete arrays and placeholder errors count as missing.
 Unchanged English text can pass these checks. Last updated is the latest Git commit date for the locale file.
 
-| Locale | Complete | Missing keys | Last updated |
-| --- | ---: | ---: | --- |
+| Locale | Translators | Complete | Missing keys | Last updated |
+| --- | --- | ---: | ---: | --- |
 MD;
 	foreach (glob(__DIR__.'/../langs/*.properties') as $file) {
 		$locale = basename($file, '.properties');
@@ -97,7 +107,11 @@ MD;
 			exit(1);
 		$done = $total - $count;
 		$coverage = sprintf('%d/%d (%.1f%%)', $done, $total, 100 * $done / $total);
-		$report .= "\n| [$locale](langs/$locale.properties) | $coverage | $link | ".($date ?: 'Uncommitted')." |";
+		$translators = readTranslators($locale);
+		$translators = str_replace('|', '\\|', $translators);
+		if ($translators === '')
+			$translators = '-';
+		$report .= "\n| [$locale](langs/$locale.properties) | $translators | $coverage | $link | ".($date ?: 'Uncommitted')." |";
 	}
 	foreach ($groups as $keys => $locales) {
 		$report .= "\n\n## Missing keys for $locales[0]\n\n";

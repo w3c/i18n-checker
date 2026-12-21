@@ -52,7 +52,7 @@ port overrides and regression test details.
 
 Choose a language in the page footer or open `www/index.php?lang=zh-Hans` for Simplified Chinese. Without an explicit choice, the checker uses the browser's language preferences, then the configured default.
 
-See [localization status and contribution instructions](LOCALIZATIONS.md) for coverage, missing keys and last updates. Regenerate it with `php tests/localization.php --report > LOCALIZATIONS.md`.
+See [localization status and contribution instructions](LOCALIZATIONS.md) for coverage, translators, missing keys and last updates. Translator credits are stored in the `; Translators:` header comment of each `langs/*.properties` file. Regenerate it with `php tests/localization.php --report > LOCALIZATIONS.md`.
 
 - Run `php tests/localization.php` after local setup.
 - Run `php tests/localization.php zh-Hans` to check a single catalogue for completeness before adding it to `Language::PUBLISHED`.
