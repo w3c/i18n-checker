@@ -568,6 +568,13 @@ $test["contentlangmeta2"]=array(
 'test'=>"<div class='test'>The HTTP header contains Content-Language: ko.</div>",
 );
 
+$test["hreflangTags"]=array(
+'title'=>'hreflang language tags in info',
+'htmlattributes'=>'',
+'contentlanguagep'=>'<link rel="alternate" hreflang="en-us" href="/" /><link rel="alternate" hreflang="pt-br" href="/pt/" />',
+'test'=>"<div class='test'><p lang='fr'>Bonjour</p><p><a hreflang='de' href='/de/'>Deutsch</a></p></div>",
+);
+
 $test["charsetInfo"]=array(
 'title'=>'Testing info panel for charset',
 'httpheader'=>'charset=utf-8',

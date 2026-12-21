@@ -397,7 +397,7 @@ abstract class Parser {
 	
 	private function getLangTags() {
 		// returns a simple array of unique language tag values in the document
-		$langTags = array_merge((array) $this->getNodesWithAttr('lang'), (array) $this->getNodesWithAttr('lang', true));
+		$langTags = array_merge((array) $this->getNodesWithAttr('lang'), (array) $this->getNodesWithAttr('lang', true), (array) $this->getNodesWithAttr('hreflang'));
 		$tagList = array();
 		foreach ($langTags as $val) {
 			if (is_array($val['values'])) $val['values'] = implode($val['values']);
