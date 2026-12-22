@@ -55,10 +55,14 @@ include(PATH_TEMPLATES.'/html/messages.php');
 $infoCategories = Information::getInfoPerCategory();
 $requestHeaders = isset($infoCategories['headers_category']) ? $infoCategories['headers_category'] : array();
 unset($infoCategories['headers_category']);
-$renderInfoCategory = function ($category, $infoArray) {
+$renderInfoCategory = function ($category, $infoArray, $note = null) {
 	echo "<tr>\n";
-		echo "<th>".lang($category)."</th>\n";
+		if ($note === null) {
+			echo "<th>".lang($category)."</th>\n";
 			echo "<th></th>\n";
+		} else {
+			echo '<th colspan="2">', lang($category), ' <span class="note">', $note, "</span></th>\n";
+		}
 			echo "<th>".lang('code')."</th>\n";
 		echo "</tr>\n";
 		foreach ($infoArray as $info) {
@@ -110,10 +114,8 @@ $renderInfoCategory = function ($category, $infoArray) {
 		</table>
 		<?php if (!empty($requestHeaders)) { ?>
 		<div id="request-headers">
-			<h2><?php _lang('headers_category') ?></h2>
-			<p><?php _lang('headers_note') ?></p>
 			<table>
-			<?php $renderInfoCategory('headers_category', $requestHeaders); ?>
+			<?php $renderInfoCategory('headers_category', $requestHeaders, lang('headers_note')); ?>
 			</table>
 		</div>
 		<?php } ?>
