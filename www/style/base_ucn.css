@@ -1201,6 +1201,14 @@ body > .section {
 	width:20%;
 }
 
+#request-headers {
+	margin-top: 1.5em;
+}
+
+#request-headers th .note {
+	font-weight: normal;
+}
+
 #infos.tests {
 	font-size: small;
 	padding: 0.5em 2.5em;
