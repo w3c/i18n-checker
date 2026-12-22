@@ -82,6 +82,7 @@ function localizationReport($english) {
 3. Translate only the values. Preserve key names, numbered placeholders such as `%1` in each value, and the order of array entries.
 4. Run `php tests/localization.php xx` to check the entire locale.
 5. Before opening a PR, run the regression suite at `/www/test.php` in your browser.
+6. Coordinate in GitHub to avoid duplicate work: search open issues and pull requests for `langs/xx.properties` or the `translations` label. For a new locale or a large update, it would be best to open an issue stating the locale you plan to work on before editing.
 
 ## Coverage
 
