@@ -125,7 +125,7 @@ Unchanged English text can pass these checks. Last updated is the latest Git com
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
@@ -428,7 +428,7 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
@@ -737,7 +737,7 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
@@ -1057,7 +1057,7 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
@@ -1360,7 +1360,7 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
@@ -1676,7 +1676,7 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
@@ -1988,7 +1988,7 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
@@ -2291,7 +2291,7 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `lang_category`
 - `lang_attr_lang`
 - `lang_http`
-- `land_detected`
+- `lang_detected`
 - `lang_meta`
 - `lang_tags`
 - `dir_category`
