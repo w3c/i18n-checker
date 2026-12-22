@@ -1203,8 +1203,6 @@ body > .section {
 
 #request-headers {
 	margin-top: 1.5em;
-	padding-top: 1em;
-	border-top: 1px solid #CCC;
 }
 
 #request-headers th .note {
