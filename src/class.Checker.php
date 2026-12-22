@@ -82,6 +82,16 @@ class Checker {
 		return true;
 	}
 
+	// Compares language tags case-insensitively, allowing a tag to be a more
+	// specific form of the other (eg. "en" and "en-US").
+	private function languageTagsMatch($lang1, $lang2) {
+		$lang1 = strtolower(trim($lang1));
+		$lang2 = strtolower(trim($lang2));
+		if ($lang1 === '' || $lang2 === '') return false;
+		if ($lang1 === $lang2) return true;
+		return strpos($lang1, $lang2.'-') === 0 || strpos($lang2, $lang1.'-') === 0;
+	}
+
 	private function tagIsWellFormed($langAttr) {
 		if (preg_match("/[^a-zA-Z0-9\-]/", $langAttr)) return false;  // eliminate tags that have unexpected characters
 		
@@ -929,6 +939,33 @@ class Checker {
 				lang('rep_lang_content_lang_meta_link')
 				);
 			}
+
+		// WARNING: HTTP Content-Language header does not match the language of the html tag
+		if (isset($this->curl_info['content_language']) && trim($this->curl_info['content_language']) !== '') {
+			$httpContentLanguage = trim($this->curl_info['content_language']);
+			$htmlLang = $this->doc->isServedAsXML
+				? ($xmlLangAttr !== null ? $xmlLangAttr : $langAttr)
+				: ($langAttr !== null ? $langAttr : $xmlLangAttr);
+			if ($htmlLang !== null && trim($htmlLang) !== '') {
+				$matches = false;
+				foreach (Utils::getValuesFromCSString($httpContentLanguage) as $httpLang) {
+					if ($httpLang !== '' && $this->languageTagsMatch($httpLang, $htmlLang)) {
+						$matches = true;
+						break;
+					}
+				}
+				if (!$matches) {
+					Report::addReport(
+						'rep_lang_http_mismatch',
+						$category, REPORT_LEVEL_WARNING,
+						lang('rep_lang_http_mismatch'),
+						lang('rep_lang_http_mismatch_expl', htmlspecialchars($httpContentLanguage), htmlspecialchars($htmlLang)),
+						lang('rep_lang_http_mismatch_todo'),
+						lang('rep_lang_http_mismatch_link')
+					);
+				}
+			}
+		}
 
 		// WARNING: The html tag has no language attribute
 		if ($langAttr == null && $xmlLangAttr == null) {

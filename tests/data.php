@@ -568,6 +568,33 @@ $test["contentlangmeta2"]=array(
 'test'=>"<div class='test'>The HTTP header contains Content-Language: ko.</div>",
 );
 
+$test["httpLangMismatch"]=array(
+'title'=>'rep_lang_http_mismatch',
+'header'=>'Content-Language: fr',
+'test'=>"<div class='test'>The HTTP header contains Content-Language: fr, but the html tag declares lang='en'.</div>",
+);
+
+$test["httpLangMatch"]=array(
+'title'=>'httpLangMatch',
+'htmlattributes'=>'lang="en-US"',
+'header'=>'Content-Language: en-us',
+'test'=>"<div class='test'>The HTTP header contains Content-Language: en-us, matching the html lang attribute.</div>",
+);
+
+$test["httpLangMultiple"]=array(
+'title'=>'httpLangMultiple',
+'htmlattributes'=>'lang="en"',
+'header'=>'Content-Language: fr, en',
+'test'=>"<div class='test'>The HTTP header contains Content-Language: fr, en, which includes the html lang value en.</div>",
+);
+
+$test["httpLangSubtag"]=array(
+'title'=>'httpLangSubtag',
+'htmlattributes'=>'lang="en-US"',
+'header'=>'Content-Language: en',
+'test'=>"<div class='test'>The HTTP header contains Content-Language: en, and the html lang attribute is en-US.</div>",
+);
+
 $test["hreflangTags"]=array(
 'title'=>'hreflang language tags in info',
 'htmlattributes'=>'',
