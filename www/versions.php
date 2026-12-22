@@ -27,6 +27,7 @@ if ($lang == 'zh-Hans') {
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_subtag_invalid">A language subtag is invalid</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_grandfathered">A language attribute uses a grandfathered value</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_zhCNTW">A language attribute uses zh-CN or zh-TW</a></li>
+	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_http_mismatch">The HTTP Content-Language header does not match the language of the html tag</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_control_escapes">Escaped characters addressing control code range</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_translate_incorrect">Incorrect values used for translate attribute</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_align">The align attribute is used</a></li>

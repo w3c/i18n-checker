@@ -13,6 +13,7 @@
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_subtag_invalid"><?php _lang('rep_lang_subtag_invalid') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_grandfathered"><?php _lang('rep_lang_grandfathered') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_zhCNTW"><?php _lang('rep_lang_zhCNTW') ?></a></li>
+		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_lang_http_mismatch"><?php _lang('rep_lang_http_mismatch') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_control_escapes"><?php _lang('rep_markup_control_escapes') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_translate_incorrect"><?php _lang('rep_markup_translate_incorrect') ?></a></li>
 		<li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_align"><?php _lang('rep_markup_align') ?></a></li>
