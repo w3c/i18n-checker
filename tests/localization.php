@@ -156,6 +156,8 @@ foreach (array(
 	array(null, 'zh-SG', 'zh-Hans'),
 	array(null, 'zh-Hans-CN', 'zh-Hans'),
 	array(null, 'zh-TW', $default),
+	array(null, 'de', 'de'),
+	array(null, 'de-AT, en;q=0.5', 'de'),
 	array(null, 'en;q=0.5, zh-CN;q=0.9', 'zh-Hans'),
 	array(null, 'zh-CN;q=0, *;q=1', 'en'),
 	array(null, 'en;q=0, *;q=1', 'zh-Hans'),
