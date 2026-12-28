@@ -55,6 +55,9 @@ class Conf {
 			exit(1);
 		}
 		$debug = filter_var(self::$configuration['debug'], FILTER_VALIDATE_BOOLEAN);
+		self::$configuration['debug'] = $debug;
+		if ($debug && ($_GET['debug_lang'] ?? '') === 'true')
+			self::$configuration['debug_lang'] = true;
 		error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 		ini_set('display_errors', $debug ? '1' : '0');
 		foreach (self::$configuration as $key => $value) {

@@ -2,9 +2,6 @@
 header('Content-Type: application/xml; charset=UTF-8');
 $xml = '<?xml version="1.0" encoding="UTF-8"?>';
 echo $xml;
-if (isset($_GET['debug_lang']) && $_GET['debug_lang'] == 'true')
-	Conf::set('debug_lang', 'true');
-
 $reps = array (
 	array(
 		'key'		=> 'charset',

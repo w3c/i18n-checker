@@ -2,9 +2,6 @@
 require_once(realpath(dirname(__FILE__).'/../src/class.Conf.php'));
 require_once(PATH_SRC.'/class.Language.php');
 require_once(PATH_SRC.'/class.Message.php');
-// Check debug_lang parameter
-if (isset($_GET['debug_lang']) && $_GET['debug_lang'] == 'true')
-	Conf::set('debug_lang', 'true');
 // Check mimetype parameter
 $forcedMimeType = null;
 if (isset($_REQUEST['mimetype']) && $_REQUEST['mimetype'] != '') {
@@ -53,7 +50,7 @@ require_once(PATH_SRC.'/class.Checker.php');
 $uri = $document[0];
 $curl_info = $document[1];
 $content = $document[2];
-if (isset($_GET['debug_upload']) && $_GET['debug_upload'] == 'true'){
+if (Conf::get('debug') && ($_GET['debug_upload'] ?? '') === 'true') {
 	$uri = null;
 	$curl_info = null;
 }

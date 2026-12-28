@@ -8,9 +8,6 @@ $js[] = "w3c_unicorn_results.js";
 $lang_action = empty($uri) ? "index" : "check";
 $lang_action .= Conf::get('show_extension') ? '.php' : '';
 
-if (isset($_GET['debug_lang']) && $_GET['debug_lang'] == 'true')
-	Conf::set('debug_lang', 'true');
-
 define('IS_AJAX', isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest');
 
 if (!IS_AJAX) {

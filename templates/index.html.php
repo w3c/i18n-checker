@@ -5,9 +5,6 @@ $css[] = "base_ucn.css";
 $js[] = "mootools-1.6.0.js";
 $js[] = "w3c_unicorn_index.js";
 
-if (isset($_GET['debug_lang']) && $_GET['debug_lang'] == 'true')
-	Conf::set('debug_lang', 'true');
-
 include(PATH_TEMPLATES.'/html/head.php');
 include(PATH_TEMPLATES.'/html/messages.php');
 include(PATH_TEMPLATES.'/html/form.php');

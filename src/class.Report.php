@@ -51,7 +51,7 @@ class Report {
 	
 	private static function filterReports($severity) {
 		if (self::$reports == null)
-			return null;
+			return array();
 		return array_filter(self::$reports, function($report) use ($severity) {
 					if ($report->severity == $severity)
 						return true;
