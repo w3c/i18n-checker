@@ -6,8 +6,8 @@ header('Content-Type: text/html; charset=UTF-8');
 $title = lang('title');
 $css[] = "base_ucn.css";
 include(PATH_TEMPLATES.'/html/head.php');
-if ($lang == 'zh-Hans') {
-	include(PATH_TEMPLATES.'/zh-Hans/versions.php');
+if ($template = Language::localizedTemplate('versions')) {
+	include($template);
 } else {
 ?>
 <div lang="en" class="about">

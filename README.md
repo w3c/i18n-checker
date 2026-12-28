@@ -56,6 +56,7 @@ See [localization status and contribution instructions](LOCALIZATIONS.md) for co
 
 - Run `php tests/localization.php` after local setup.
 - Run `php tests/localization.php zh-Hans` to check a single catalogue for completeness before adding it to `Language::PUBLISHED`.
+- To localize the About, Glossary or Versions page or the copyright notice, add `about.php`, `glossary.php`, `versions.php` or `copyright.php` to `templates/<language>/`. Missing files fall back to English. Keep the glossary entry IDs (report messages link to them).
 
 ## Repository layout
 
