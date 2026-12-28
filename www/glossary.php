@@ -23,7 +23,7 @@ if ($lang == 'zh-Hans') {
   <table><tbody>
   <tr><th>Start character</th><th>End character</th><th>Explanation</th></tr>
   <tr><td>RLE/LRE</td><td>PDF</td>
-  <td>Set the base direction of the characters between start and end to right-to-left (RLI) or left-to-right (LRI). </tr>
+  <td>Set the base direction of the characters between start and end to right-to-left (RLE) or left-to-right (LRE). </tr>
   <tr><td>RLI/LRI</td><td>PDI</td>
   <td>Same as above, but isolates the sequence of characters from surrounding text in order to prevent spillover effects.</tr>
   <tr><td>FSI</td><td>PDI</td>
@@ -31,7 +31,7 @@ if ($lang == 'zh-Hans') {
   <tr>
     <td>RLO/LRO</td>
     <td>PDF</td>
-  <td>Causes the characters to be displayed in the same sequence as in memory (ie. no bidirectional algorithm effects), either from left to right or vice versa.</tr>
+  <td>Causes the characters to be displayed in the same sequence as in memory (i.e., no bidirectional algorithm effects), either from left to right or vice versa.</tr>
   <tr>
     <td>RLM/LRM</td>
     <td>-</td>
