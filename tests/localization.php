@@ -21,6 +21,11 @@ function readCatalogue($locale) {
 			exit(1);
 		}
 		$seen[$key] = $array;
+		// parse_ini_file silently strips unescaped quotes inside quoted values.
+		if (preg_match('/=\s*"(.*)"\s*$/', $text, $value) && preg_match('/(?<!\\\\)"/', $value[1])) {
+			fwrite(STDERR, "$locale: unescaped double quote in $key on line ".($line + 1)."\n");
+			exit(1);
+		}
 	}
 	return $entries;
 }
