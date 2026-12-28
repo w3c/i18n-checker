@@ -26,7 +26,7 @@ define("LANG_FORMAT_OL_CODE", 1);
  */
 class Language {
 	// Offer completed catalogues in the selector and HTTP language negotiation.
-	const PUBLISHED = array('en', 'zh-Hans');
+	const PUBLISHED = array('en', 'zh-Hans', 'de');
 
 	/**
 	 * Logger for this class

@@ -22,7 +22,7 @@ Unchanged English text can pass these checks. Last updated is the latest Git com
 | [ca](langs/ca.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
 | [cs](langs/cs.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
 | [da](langs/da.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [de](langs/de.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
+| [de](langs/de.properties) | Jens Oliver Meiert | 319/319 (100.0%) | 0 | 2026-12-22 |
 | [en](langs/en.properties) | - | 319/319 (100.0%) | 0 | 2026-12-21 |
 | [eo](langs/eo.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
 | [es](langs/es.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
@@ -372,7 +372,7 @@ Unchanged English text can pass these checks. Last updated is the latest Git com
 
 ## Missing keys for bg
 
-Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, ko, nb, nl, pl, pt, ru, sk, sl, sv, th, tr, uk, zh-Hant.
+Also applies to ca, cs, da, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, ko, nb, nl, pl, pt, ru, sk, sl, sv, th, tr, uk, zh-Hant.
 
 - `title`
 - `subtitle`
