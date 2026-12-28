@@ -2,6 +2,7 @@ services:
   checker:
     build:
       context: .
+      target: development
     ports:
-      - "${I18N_CHECKER_PORT:-8000}:80"
+      - "127.0.0.1:${I18N_CHECKER_PORT:-8000}:80"
     init: true
