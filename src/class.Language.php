@@ -145,6 +145,15 @@ class Language {
 		return $language;
 	}
 	/**
+	 * Finds the version of a page or page fragment in the current language.
+	 * @param string $name the template name without extension
+	 * @return string|null the template path, or null to use the English default
+	 */
+	public static function localizedTemplate($name) {
+		$file = PATH_TEMPLATES.'/'.self::$lang.'/'.$name.'.php';
+		return is_file($file) ? $file : null;
+	}
+	/**
 	 * Returns the language string associated with $key. If other parameters are passed to this function
 	 * they will be used in place of the '%<<i>>' values inside the string.
 	 * For instance if the language file contains: mykey="This string contained a dynamic parameter: %1"<br>
