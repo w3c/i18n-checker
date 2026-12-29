@@ -31,6 +31,7 @@ if ($lang == 'zh-Hans') {
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_translate_incorrect">Incorrect values used for translate attribute</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_align">The align attribute is used</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_surrogate_escapes">Incorrect character escapes for supplementary characters</a></li>
+	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_pua">Private-use characters found</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_dir_default">Consider using dir='rtl' on the html tag</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_no_dir">No rtl markup found</a></li>
 	  <li><a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_css_direction">CSS is being used to set direction</a></li>
