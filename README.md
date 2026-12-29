@@ -25,6 +25,17 @@ bin/i18n-checker --mimetype=xml - < page.xhtml
 
 Use `-` for stdin and `--` before a path that starts with a dash. Pass the original bytes so the checker can inspect the byte order mark and encoding declarations. Local checks have no HTTP response headers and never fetch URLs.
 
+### Build the CLI as a PHAR
+
+With PHP's Phar extension enabled, build and test the archive from the repository root.
+
+```sh
+php -d phar.readonly=0 tools/build-phar.php
+php tests/cli.php dist/i18n-checker.phar
+```
+
+Copy `dist/i18n-checker.phar` anywhere and run `php i18n-checker.phar --advice index.html` from its new directory. The archive uses the bundled `conf/i18n.conf.dist` and English messages. It excludes your local `conf/i18n.conf`. Only the build needs `phar.readonly=0`.
+
 ## Local development
 
 ### Docker

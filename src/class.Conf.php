@@ -19,9 +19,9 @@
 class Conf {
 	
 	/**
-	 * Relative path to the configuration folder
+	 * Configuration folder relative to the project root
 	 */
-	const CONF_FOLDER = '../conf';
+	const CONF_FOLDER = 'conf';
 	/**
 	 * I18n checker configuration file name
 	 */
@@ -42,9 +42,11 @@ class Conf {
 	 * Load configuration and initialize log4php. CLI callers handle startup failures.
 	 */
 	static function _init() {
-		define("PATH_SRC", realpath(dirname(__FILE__)));
-		define("PATH_CONF", realpath(dirname(__FILE__).DIRECTORY_SEPARATOR.self::CONF_FOLDER));
-		$confFile = PATH_CONF.DIRECTORY_SEPARATOR.self::CONF_I18N_NAME;
+		// Keep phar:// paths intact when running the packaged CLI.
+		$root = dirname(__DIR__);
+		define("PATH_SRC", __DIR__);
+		define("PATH_CONF", $root.'/'.self::CONF_FOLDER);
+		$confFile = PATH_CONF.'/'.self::CONF_I18N_NAME;
 		$cli = PHP_SAPI === 'cli';
 		if ($cli && !file_exists($confFile))
 			$confFile .= '.dist';
@@ -66,7 +68,7 @@ class Conf {
 			ini_set('display_errors', $debug ? '1' : '0');
 		foreach (self::$configuration as $key => $value) {
 			if (strpos($key, "path_") === 0 && strpos($value, "/") !== 0) {
-				self::$configuration[$key] = realpath(dirname(__FILE__).DIRECTORY_SEPARATOR.'..'.DIRECTORY_SEPARATOR.$value);
+				self::$configuration[$key] = $root.'/'.$value;
 				define(strtoupper($key), self::get($key));
 			}
 		}

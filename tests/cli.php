@@ -1,5 +1,5 @@
 <?php
-// Run with php tests/cli.php.
+// Run with php tests/cli.php or php tests/cli.php dist/i18n-checker.phar.
 if (PHP_SAPI !== 'cli')
 	exit(1);
 
@@ -10,8 +10,12 @@ function expectCli($condition, $message) {
 	}
 }
 
+$cli = $argv[1] ?? __DIR__.'/../bin/i18n-checker';
+expectCli(is_file($cli), "CLI not found: $cli");
+define('CHECKER_CLI', realpath($cli));
+
 function runCli(array $args, string $input = ''): array {
-	$command = array_merge(array(PHP_BINARY, __DIR__.'/../bin/i18n-checker'), $args);
+	$command = array_merge(array(PHP_BINARY, CHECKER_CLI), $args);
 	$process = proc_open($command, array(
 		array('pipe', 'r'), array('pipe', 'w'), array('pipe', 'w')
 	), $pipes, __DIR__);
@@ -25,7 +29,8 @@ function runCli(array $args, string $input = ''): array {
 	return array(proc_close($process), $stdout, $stderr);
 }
 
-$html = '<!doctype html><html lang="en"><meta charset="utf-8"><title>Test</title>';
+// A named reference exercises the HTML parser's bundled character table.
+$html = '<!doctype html><html lang="en"><meta charset="utf-8"><title>A &amp; B</title>';
 list($status, $stdout, $stderr) = runCli(array('--format=json', '-'), $html);
 expectCli($status === 0 && $stderr === '', 'Reading stdin should succeed. '.$stderr);
 $result = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
