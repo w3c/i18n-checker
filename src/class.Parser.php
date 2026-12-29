@@ -6,8 +6,8 @@
 /**
  * 
  */
-require_once('class.Parser.HTML5Lib.php');
-require_once('class.Utils.php');
+require_once(__DIR__.'/class.Parser.HTML5Lib.php');
+require_once(__DIR__.'/class.Utils.php');
 /**
  * Parser class
  * 

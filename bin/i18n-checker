@@ -1,0 +1,132 @@
+#!/usr/bin/env php
+<?php
+if (PHP_SAPI !== 'cli')
+	exit(1);
+
+ini_set('display_errors', 'stderr');
+require_once(__DIR__.'/../src/class.Message.php');
+require_once(__DIR__.'/../src/class.JsonFormatter.php');
+
+const HELP = <<<'HELP'
+Usage: i18n-checker [options] [--] FILE
+
+Check one local HTML or XHTML document. Use - for stdin. URLs are not fetched.
+
+  --format=text          Print findings and rule IDs (default).
+  --format=json, --json  Write one version 1 JSON result to stdout.
+  --brief                Leave the JSON information object empty.
+  --advice               Include suggested fixes for each finding.
+  --fail-on=LEVEL        Set the threshold to error (default), warning or info.
+  --mimetype=TYPE        Select auto (default), html or xml (XHTML).
+  -h, --help             Show this help.
+
+Example for scripts and coding agents
+  i18n-checker --json --brief --advice --fail-on=warning -- index.html
+
+Exit 0 or 1 means the check completed. Read reports in both cases.
+  0  No report reached the threshold.
+  1  At least one report reached the threshold.
+  2  Invalid arguments (see stderr), input failure or incomplete check.
+HELP;
+
+const SEVERITIES = array('info' => 0, 'warning' => 1, 'error' => 2);
+const MIME_TYPES = array('auto' => null, 'html' => 'text/html', 'xml' => 'application/xhtml+xml');
+
+function usageError(string $message): void {
+	fwrite(STDERR, "i18n-checker: $message Try --help.\n");
+	exit(2);
+}
+
+function readDocument(string $input): string {
+	if ($input === '-') {
+		$content = stream_get_contents(STDIN);
+	} else {
+		// Resolve a local path before opening it to exclude PHP stream wrappers.
+		$path = realpath($input);
+		if ($path === false || !is_file($path) || !is_readable($path))
+			throw new RuntimeException("Expected a readable local file: $input");
+		$content = file_get_contents($path);
+	}
+	if ($content === false)
+		throw new RuntimeException("Could not read $input.");
+	if ($content === '')
+		throw new RuntimeException('The input document is empty.');
+	return $content;
+}
+
+function printText(CheckResult $result, bool $advice): void {
+	foreach ($result->messages as $message)
+		fwrite(STDERR, $message->type.': '.PlainText::message($message)."\n");
+	if ($result->completed && !$result->reports)
+		echo "No issues found.\n";
+	foreach ($result->reports as $report) {
+		echo $report->severity.' ['.$report->id.'] '.PlainText::fromHtml($report->title)."\n";
+		if ($advice) {
+			foreach (PlainText::advice($report) as $paragraph)
+				echo "  ".$paragraph."\n";
+		}
+	}
+}
+
+$json = false;
+$brief = false;
+$advice = false;
+$failOn = 'error';
+$mimeType = 'auto';
+$input = null;
+$options = true;
+foreach (array_slice($argv, 1) as $arg) {
+	if (!$options || $arg === '-' || !str_starts_with($arg, '-')) {
+		if ($input !== null)
+			usageError('Expected only one input.');
+		$input = $arg;
+	} elseif ($arg === '--') {
+		$options = false;
+	} elseif ($arg === '--help' || $arg === '-h') {
+		echo HELP."\n";
+		exit(0);
+	} elseif ($arg === '--json' || $arg === '--format=json') {
+		$json = true;
+	} elseif ($arg === '--format=text') {
+		$json = false;
+	} elseif ($arg === '--brief') {
+		$brief = true;
+	} elseif ($arg === '--advice') {
+		$advice = true;
+	} elseif (str_starts_with($arg, '--fail-on=')) {
+		$failOn = substr($arg, strlen('--fail-on='));
+		if (!isset(SEVERITIES[$failOn]))
+			usageError('Expected --fail-on=error, warning or info.');
+	} elseif (str_starts_with($arg, '--mimetype=')) {
+		$mimeType = substr($arg, strlen('--mimetype='));
+		if (!array_key_exists($mimeType, MIME_TYPES))
+			usageError('Expected --mimetype=auto, html or xml.');
+	} else {
+		usageError("Unknown option '$arg'.");
+	}
+}
+if ($input === null || $input === '')
+	usageError('Specify a local file or - for stdin.');
+
+try {
+	$content = readDocument($input);
+	// Select English before the language catalogue is loaded, regardless of the environment.
+	$_REQUEST['lang'] = 'en';
+	require_once(__DIR__.'/../src/class.CheckRunner.php');
+	$result = CheckRunner::run($content, null, MIME_TYPES[$mimeType]);
+} catch (Throwable $e) {
+	// Message expects translated HTML. Keep file names and other literal text intact.
+	$message = htmlspecialchars($e->getMessage(), ENT_QUOTES | ENT_HTML5 | ENT_SUBSTITUTE, 'UTF-8');
+	Message::addMessage(MSG_LEVEL_ERROR, $message);
+	$result = new CheckResult(false, array(), array(), Message::$messages);
+}
+if ($json)
+	echo JsonFormatter::format($result, includeAdvice: $advice, includeInformation: !$brief)."\n";
+else
+	printText($result, $advice);
+if (!$result->completed)
+	exit(2);
+foreach ($result->reports as $report) {
+	if (SEVERITIES[$report->severity] >= SEVERITIES[$failOn])
+		exit(1);
+}

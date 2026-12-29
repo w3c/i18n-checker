@@ -39,19 +39,22 @@ class Conf {
 	 */
 	static private $configuration;
 	/**
-	 * Loads the configuration file in $configuration and initializes log4php. Exits the script on failure.
+	 * Load configuration and initialize log4php. CLI callers handle startup failures.
 	 */
 	static function _init() {
 		define("PATH_SRC", realpath(dirname(__FILE__)));
 		define("PATH_CONF", realpath(dirname(__FILE__).DIRECTORY_SEPARATOR.self::CONF_FOLDER));
 		$confFile = PATH_CONF.DIRECTORY_SEPARATOR.self::CONF_I18N_NAME;
-		if (!file_exists($confFile)) {
-			echo 'Configuration file not found. '.$confFile;
-			exit(1);
-		}
-		self::$configuration = parse_ini_file($confFile);
+		$cli = PHP_SAPI === 'cli';
+		if ($cli && !file_exists($confFile))
+			$confFile .= '.dist';
+		self::$configuration = file_exists($confFile) ? parse_ini_file($confFile) : null;
 		if (!self::$configuration) {
-			echo 'Error parsing configuration file.';
+			$message = self::$configuration === null
+				? 'Configuration file not found. '.$confFile : 'Error parsing configuration file.';
+			if ($cli)
+				throw new RuntimeException($message);
+			echo $message;
 			exit(1);
 		}
 		$debug = filter_var(self::$configuration['debug'], FILTER_VALIDATE_BOOLEAN);
@@ -59,7 +62,8 @@ class Conf {
 		if ($debug && ($_GET['debug_lang'] ?? '') === 'true')
 			self::$configuration['debug_lang'] = true;
 		error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
-		ini_set('display_errors', $debug ? '1' : '0');
+		if (!$cli)
+			ini_set('display_errors', $debug ? '1' : '0');
 		foreach (self::$configuration as $key => $value) {
 			if (strpos($key, "path_") === 0 && strpos($value, "/") !== 0) {
 				self::$configuration[$key] = realpath(dirname(__FILE__).DIRECTORY_SEPARATOR.'..'.DIRECTORY_SEPARATOR.$value);
@@ -67,7 +71,18 @@ class Conf {
 			}
 		}
 		require_once(PATH_LIB.'/log4php/Logger.php');
-		Logger::configure(PATH_CONF.DIRECTORY_SEPARATOR.self::CONF_LOG4_NAME);
+		// The web app's relative log path would write outside the caller's working directory.
+		if ($cli) {
+			Logger::configure(array(
+				'rootLogger' => array('level' => 'WARN', 'appenders' => array('console')),
+				'appenders' => array('console' => array(
+					'class' => 'LoggerAppenderConsole',
+					'params' => array('target' => 'stderr')
+				))
+			));
+		} else {
+			Logger::configure(PATH_CONF.DIRECTORY_SEPARATOR.self::CONF_LOG4_NAME);
+		}
 		self::$logger = Logger::getLogger('Configuration');
 		if (self::$logger->isDebugEnabled())
 			self::$logger->debug("Loaded configuration file: ".$confFile."\n".print_r(self::$configuration, true));

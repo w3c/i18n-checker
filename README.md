@@ -13,6 +13,18 @@ There is a set of [installation notes](https://github.com/w3c/i18n-checker/wiki/
 
 Proposals for changes to the checker must be submitted via pull requests, and will need to be reviewed by someone other than the proposer before merging with the main branch. The file `www/test.php` should be run before submitting a pull request, to ensure that the changes don't break existing tests.
 
+## Command line
+
+Run the checker with PHP 8 and the DOM, iconv, intl and mbstring extensions. The CLI uses `conf/i18n.conf` if present and falls back to `conf/i18n.conf.dist`. It checks one local HTML or XHTML document per invocation without a web server.
+
+```sh
+bin/i18n-checker --help
+bin/i18n-checker --advice index.html
+bin/i18n-checker --mimetype=xml - < page.xhtml
+```
+
+Use `-` for stdin and `--` before a path that starts with a dash. Pass the original bytes so the checker can inspect the byte order mark and encoding declarations. Local checks have no HTTP response headers and never fetch URLs.
+
 ## Local development
 
 ### Docker

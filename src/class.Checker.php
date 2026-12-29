@@ -6,10 +6,10 @@
 /**
  * 
  */
-require_once('class.N11n.php');
-require_once('class.Parser.php');
-require_once('class.Information.php');
-require_once('class.Report.php');
+require_once(__DIR__.'/class.N11n.php');
+require_once(__DIR__.'/class.Parser.php');
+require_once(__DIR__.'/class.Information.php');
+require_once(__DIR__.'/class.Report.php');
 /**
  * The I18n Checker
  * 
@@ -110,18 +110,15 @@ class Checker {
 
 	private function convertEncoding() {
 		# this should be adapted to take into account HTTP headers set to UTF16/-LE/-BE
-		$filestart = substr($this->markup,0,3);
-		if (ord($filestart[0])== 239 && ord($filestart[1])== 187 && ord($filestart[2])== 191)
+		if (substr($this->markup, 0, 3) === "\xEF\xBB\xBF")
 			return 'UTF-8';
-		else { 
-			$filestart = substr($this->markup,0,2);
-			if (ord($filestart[0])== 254 && ord($filestart[1])== 255) {
-				$this->markup = mb_convert_encoding($this->markup, 'UTF-8', 'UTF-16BE');
-				return 'UTF-16BE';
-			} else if (ord($filestart[0])== 255 && ord($filestart[1])== 254) {
-				$this->markup = mb_convert_encoding($this->markup, 'UTF-8', 'UTF-16LE');
-				return 'UTF-16LE';
-			}
+		$filestart = substr($this->markup, 0, 2);
+		if ($filestart === "\xFE\xFF") {
+			$this->markup = mb_convert_encoding($this->markup, 'UTF-8', 'UTF-16BE');
+			return 'UTF-16BE';
+		} else if ($filestart === "\xFF\xFE") {
+			$this->markup = mb_convert_encoding($this->markup, 'UTF-8', 'UTF-16LE');
+			return 'UTF-16LE';
 		}
 	}
 	

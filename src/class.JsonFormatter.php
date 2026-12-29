@@ -1,29 +1,33 @@
 <?php
 require_once(__DIR__.'/class.CheckResult.php');
+require_once(__DIR__.'/class.PlainText.php');
 
 final class JsonFormatter {
-	public static function format(CheckResult $result): string {
+	public static function format(CheckResult $result, bool $includeAdvice = false, bool $includeInformation = true): string {
 		$reports = array();
 		foreach ($result->reports as $report) {
-			$reports[] = array(
+			$item = array(
 				'id' => $report->id,
 				'severity' => $report->severity,
-				'message' => self::plainText($report->title),
+				'message' => PlainText::fromHtml($report->title),
 				'locations' => array()
 			);
+			if ($includeAdvice)
+				$item['advice'] = PlainText::advice($report);
+			$reports[] = $item;
 		}
 
 		$information = array();
-		foreach ($result->information as $id => $info)
-			$information[$id] = self::informationValue($info);
+		if ($includeInformation) {
+			foreach ($result->information as $id => $info)
+				$information[$id] = self::informationValue($info);
+		}
 
 		$messages = array();
 		foreach ($result->messages as $message) {
-			// Message escapes its entire contents, including any translated markup.
-			$text = htmlspecialchars_decode($message->message, ENT_QUOTES | ENT_HTML5);
 			$messages[] = array(
 				'severity' => $message->type,
-				'message' => self::plainText($text)
+				'message' => PlainText::message($message)
 			);
 		}
 
@@ -58,9 +62,5 @@ final class JsonFormatter {
 				$values[] = $value;
 		}
 		return $values;
-	}
-
-	private static function plainText(string $html): string {
-		return trim(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 	}
 }

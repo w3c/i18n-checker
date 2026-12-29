@@ -69,7 +69,7 @@ class Language {
 		self::$logger->debug("Scanning language directory: ".$dir);
 		$langFiles = scandir($dir);
 		foreach ($langFiles as $fileName) {
-			if (is_dir($fileName))
+			if (is_dir($dir.'/'.$fileName))
 				continue;
 			if (!preg_match("/[^\.]+\.properties/", $fileName)) {
 				self::$logger->warn("Invalid language filename syntax: ".$fileName);
