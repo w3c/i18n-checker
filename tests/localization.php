@@ -185,4 +185,38 @@ foreach ($english as $key => $source) {
 		$failed = true;
 	}
 }
+
+// Localized pages are used where available and fall back to English elsewhere.
+foreach (array(
+	// Locale, page, whether a localized version exists.
+	array('zh-Hans', 'about', true),
+	array('zh-Hans', 'versions', true),
+	array('de', 'about', true),
+	array('de', 'glossary', true),
+	array('de', 'copyright', true),
+	array('de', 'versions', false),
+	array('fr', 'about', false),
+	array('en', 'about', false),
+) as list($locale, $page, $localized)) {
+	$_REQUEST = array('lang' => $locale);
+	Language::_init();
+	$expected = $localized ? PATH_TEMPLATES."/$locale/$page.php" : null;
+	if (Language::localizedTemplate($page) !== $expected) {
+		fwrite(STDERR, "$locale: unexpected template for $page\n");
+		$failed = true;
+	}
+}
+
+// Report messages link to glossary entries by ID.
+function glossaryIds($file) {
+	preg_match_all('/<dt id="([^"]+)"/', file_get_contents($file), $matches);
+	return $matches[1];
+}
+$glossaryIds = glossaryIds(__DIR__.'/../www/glossary.php');
+foreach (glob(PATH_TEMPLATES.'/*/glossary.php') as $file) {
+	if (!$glossaryIds || glossaryIds($file) !== $glossaryIds) {
+		fwrite(STDERR, "$file: entry IDs differ from the English glossary\n");
+		$failed = true;
+	}
+}
 exit($failed ? 1 : 0);
