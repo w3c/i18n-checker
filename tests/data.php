@@ -635,6 +635,58 @@ $test["bitagsnoclass2"]=array(
 'test'=>'<div class="test"><p><i>This is italic text</i> but this is not. This is <i>italicised with no class attribute</i>, whereas <i class="control">this has a class attribute</i>.</p></div>',
 );
 
+$test["ambiguousDateSlash"]=array(
+'title'=>'Ambiguous date with slashes',
+'defaultlang'=>'en-GB',
+'test'=>'<time datetime="2026-04-03">03/04/2026</time>',
+);
+
+$test["ambiguousDateDot"]=array(
+'title'=>'Ambiguous date with dots',
+'test'=>'<time datetime="2026-03-04">3.4.2026</time>',
+);
+
+$test["ambiguousDateDash"]=array(
+'title'=>'Ambiguous date with inline markup',
+'test'=>'<time datetime="2026-12-01"> <span>1</span>-12-2026&nbsp;</time>',
+);
+
+$test["unambiguousDates"]=array(
+'title'=>'Dates with only one interpretation',
+'test'=>'<time datetime="2026-12-31">12/31/2026</time>
+	<time datetime="2026-12-31">31/12/2026</time>
+	<time datetime="2026-03-03">03/03/2026</time>
+	<time datetime="2026-03-03">3.03.2026</time>
+	<time datetime="2026-04-03">2026-04-03</time>
+	<time datetime="2026-04-03">3 April 2026</time>',
+);
+
+$test["numericDateScope"]=array(
+'title'=>'Numeric dates outside the displayed date',
+'test'=>'<p>03/04/2026</p>
+	<time>03/04/2026</time>
+	<ins datetime="2026-04-03">03/04/2026</ins>
+	<time datetime="03/04/2026">3 April 2026</time>
+	<time datetime="2026-04-03">Updated 03/04/2026</time>',
+);
+
+$test["hiddenDates"]=array(
+'title'=>'Dates outside the visible text',
+'test'=>'<div hidden><time datetime="2026-04-03">03/04/2026</time></div>
+	<time datetime="2026-04-03"><span hidden>03/04/2026</span></time>
+	<time datetime="2026-04-03"><script type="text/plain">03/04/2026</script></time>
+	<template><time datetime="2026-04-03">03/04/2026</time></template>',
+);
+
+$test["numericDateFormat"]=array(
+'title'=>'Other numeric formats',
+'test'=>'<time datetime="2026-04-03">00/04/2026</time>
+	<time datetime="2026-04-03">03/00/2026</time>
+	<time datetime="2026-04-03">03/04.2026</time>
+	<time datetime="2026-04-03">03/04/26</time>
+	<time datetime="15:04">15:04</time>',
+);
+
 $test["nestedbuttonanchor"]=array(
 'title'=>'nested button in anchor inside a table cell',
 'test'=>'<table><tbody><tr><td><a href="#"><button type="button">More information</button></a></td></tr></tbody></table>',

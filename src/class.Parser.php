@@ -268,6 +268,21 @@ abstract class Parser {
 	public function getElementsByTagName($tagName) {
 		return $this->document->getElementsByTagName($tagName);
 	}
+
+	public function getTimeTextsWithDatetime() {
+		if (!isset($this->i18nElements['time']))
+			return;
+
+		$xpath = new DOMXPath($this->document);
+		// Include inline markup, but skip text in hidden or non-displayed elements.
+		$textNodes = './/text()[not(ancestor::*[@hidden] or ancestor::script or ancestor::style or ancestor::template)]';
+		foreach ($xpath->query('//time[@datetime]') as $time) {
+			$text = '';
+			foreach ($xpath->query($textNodes, $time) as $node)
+				$text .= $node->nodeValue;
+			yield $text;
+		}
+	}
 	
 	public function dump($node){
 	    return $this->document->saveXML($node);

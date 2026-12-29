@@ -1894,6 +1894,32 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   </section>
   
   
+  <section class="message" id="rep_markup_ambiguous_date">
+    <?php $checkId='rep_markup_ambiguous_date'; ?>
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_markup_ambiguous_date-conditions-and-severity">
+      <h4>Conditions and severity</h4>
+      <div class="insidenote">[<?php echo $checkId; ?>]</div>
+      <ul class="conditions">
+        <li><img src="media/images/comment.png" alt="Info:" /> Swapping the day and month in the displayed date of a <code class="kw" translate="no">time</code> element with a <code class="kw" translate="no">datetime</code> attribute gives a different valid date.</li>
+      </ul>
+      <p>The text must consist of two numbers of one or two digits each followed by a four-digit year. The checker accepts two slashes, two dots or two hyphens as separators. It does not infer date order from the page language.</p>
+      <p>For example, <code>03/04/2026</code> and <code>3.4.2026</code> could mean either 3 April or 4 March. The checker skips <code>12/31/2026</code>, <code>03/03/2026</code>, <code>2026-04-03</code> and <code>3 April 2026</code>.</p>
+    </section>
+    <section id="rep_markup_ambiguous_date-explanation">
+      <h4>Explanation</h4>
+      <?php echo pr($language[$checkId.'_expl']); ?>
+    </section>
+    <section id="rep_markup_ambiguous_date-what-to-do">
+      <h4>What to do</h4>
+      <?php echo pr($language[$checkId.'_todo']); ?>
+    </section>
+    <section id="rep_markup_ambiguous_date-further-reading">
+      <h4>Further reading</h4>
+      <?php echo pr($language[$checkId.'_link']); ?>
+    </section>
+  </section>
+
   <section class="message" id="rep_markup_control_escapes">
     <?php $checkId='rep_markup_control_escapes'; ?>
     <!-- Escaped characters addressing control code range -->

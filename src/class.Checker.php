@@ -1319,6 +1319,25 @@ class Checker {
 				);
 		}
 
+		// INFO: The displayed date could mean two different dates.
+		$ambiguousDates = array();
+		foreach ($this->doc->getTimeTextsWithDatetime() as $text) {
+			if (!preg_match('~^\s*(([0-9]{1,2})([./-])([0-9]{1,2})\3([0-9]{4}))\s*$~u', $text, $parts))
+				continue;
+			list(, $date, $first, , $second, $year) = $parts;
+			if ($first != $second && checkdate($first, $second, $year) && checkdate($second, $first, $year))
+				$ambiguousDates[] = $date;
+		}
+		if ($ambiguousDates)
+			Report::addReport(
+				'rep_markup_ambiguous_date',
+				'markup_category', REPORT_LEVEL_INFO,
+				lang('rep_markup_ambiguous_date'),
+				lang('rep_markup_ambiguous_date_expl', Language::format(array_unique($ambiguousDates), LANG_FORMAT_OL_CODE)),
+				lang('rep_markup_ambiguous_date_todo'),
+				lang('rep_markup_ambiguous_date_link')
+			);
+
 		// ERROR: <bdo> tag without dir
 		$foundTags = $this->doc->getElementsByTagName('bdo');
 		$count = 0;

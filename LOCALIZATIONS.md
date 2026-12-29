@@ -17,45 +17,45 @@ Unchanged English text can pass these checks. Last updated is the latest Git com
 
 | Locale | Translators | Complete | Missing keys | Last updated |
 | --- | --- | ---: | ---: | --- |
-| [ar](langs/ar.properties) | - | 9/319 (2.8%) | [310](#missing-keys-for-ar) | 2026-12-20 |
-| [bg](langs/bg.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [ca](langs/ca.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [cs](langs/cs.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [da](langs/da.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [de](langs/de.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [en](langs/en.properties) | - | 319/319 (100.0%) | 0 | 2026-12-21 |
-| [eo](langs/eo.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [es](langs/es.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [et](langs/et.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [fa](langs/fa.properties) | - | 13/319 (4.1%) | [306](#missing-keys-for-fa) | 2026-12-20 |
-| [fi](langs/fi.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [fr](langs/fr.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [gl](langs/gl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [he](langs/he.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [hi](langs/hi.properties) | - | 2/319 (0.6%) | [317](#missing-keys-for-hi) | 2026-12-20 |
-| [hr](langs/hr.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [hu](langs/hu.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [id](langs/id.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [it](langs/it.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [ja](langs/ja.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [ko](langs/ko.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [lt](langs/lt.properties) | - | 19/319 (6.0%) | [300](#missing-keys-for-lt) | 2026-12-20 |
-| [lv](langs/lv.properties) | - | 6/319 (1.9%) | [313](#missing-keys-for-lv) | 2026-12-20 |
-| [nb](langs/nb.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [nl](langs/nl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [pl](langs/pl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [pt](langs/pt.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [ro](langs/ro.properties) | - | 10/319 (3.1%) | [309](#missing-keys-for-ro) | 2026-12-20 |
-| [ru](langs/ru.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [sk](langs/sk.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [sl](langs/sl.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [sv](langs/sv.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [te](langs/te.properties) | - | 19/319 (6.0%) | [300](#missing-keys-for-te) | 2026-12-20 |
-| [th](langs/th.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [tr](langs/tr.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [uk](langs/uk.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
-| [zh-Hans](langs/zh-Hans.properties) | Fuqiao Xue, W3C | 315/319 (98.7%) | [4](#missing-keys-for-zh-hans) | 2026-12-21 |
-| [zh-Hant](langs/zh-Hant.properties) | - | 21/319 (6.6%) | [298](#missing-keys-for-bg) | 2026-12-20 |
+| [ar](langs/ar.properties) | - | 9/323 (2.8%) | [314](#missing-keys-for-ar) | 2026-12-20 |
+| [bg](langs/bg.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [ca](langs/ca.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [cs](langs/cs.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [da](langs/da.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [de](langs/de.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [en](langs/en.properties) | - | 323/323 (100.0%) | 0 | 2026-12-28 |
+| [eo](langs/eo.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [es](langs/es.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [et](langs/et.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [fa](langs/fa.properties) | - | 13/323 (4.0%) | [310](#missing-keys-for-fa) | 2026-12-20 |
+| [fi](langs/fi.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [fr](langs/fr.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [gl](langs/gl.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [he](langs/he.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [hi](langs/hi.properties) | - | 2/323 (0.6%) | [321](#missing-keys-for-hi) | 2026-12-20 |
+| [hr](langs/hr.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [hu](langs/hu.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [id](langs/id.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [it](langs/it.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [ja](langs/ja.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [ko](langs/ko.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [lt](langs/lt.properties) | - | 19/323 (5.9%) | [304](#missing-keys-for-lt) | 2026-12-20 |
+| [lv](langs/lv.properties) | - | 6/323 (1.9%) | [317](#missing-keys-for-lv) | 2026-12-20 |
+| [nb](langs/nb.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [nl](langs/nl.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [pl](langs/pl.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [pt](langs/pt.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [ro](langs/ro.properties) | - | 10/323 (3.1%) | [313](#missing-keys-for-ro) | 2026-12-20 |
+| [ru](langs/ru.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [sk](langs/sk.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [sl](langs/sl.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [sv](langs/sv.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [te](langs/te.properties) | - | 19/323 (5.9%) | [304](#missing-keys-for-te) | 2026-12-20 |
+| [th](langs/th.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [tr](langs/tr.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [uk](langs/uk.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
+| [zh-Hans](langs/zh-Hans.properties) | Fuqiao Xue, W3C | 319/323 (98.8%) | [4](#missing-keys-for-zh-hans) | 2026-12-28 |
+| [zh-Hant](langs/zh-Hant.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
 
 ## Missing keys for ar
 
@@ -333,6 +333,10 @@ Unchanged English text can pass these checks. Last updated is the latest Git com
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
@@ -636,6 +640,10 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
@@ -945,6 +953,10 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
@@ -1265,6 +1277,10 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
@@ -1568,6 +1584,10 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
@@ -1884,6 +1904,10 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
@@ -2196,6 +2220,10 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
@@ -2499,6 +2527,10 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_markup_tags_no_class_b_expl`
 - `rep_markup_tags_no_class_b_todo`
 - `rep_markup_tags_no_class_b_link`
+- `rep_markup_ambiguous_date`
+- `rep_markup_ambiguous_date_expl`
+- `rep_markup_ambiguous_date_todo`
+- `rep_markup_ambiguous_date_link`
 - `rep_markup_bogus_dir_entities`
 - `rep_markup_bogus_dir_entities_expl`
 - `rep_markup_bogus_dir_entities_todo`
