@@ -97,11 +97,11 @@ abstract class Parser {
 		self::$logger = Logger::getLogger('Parser');
 	}
 	
-	public static function getParser($markup, $contentType) {
+	public static function getParser($markup, $contentType, $uri = null) {
 		//if (true) { //self::is_HTML5($markup)) {
 			self::$logger->debug(sprintf("Creating HTML5 parser. Content-type is: %s", $contentType == null ? 'null' : $contentType));
 			//return new ParserDOM($markup, $contentType);
-			return new ParserHTML5Lib($markup, $contentType);
+			return new ParserHTML5Lib($markup, $contentType, $uri);
 		//}
 			//self::$logger->debug(sprintf("Creating (X)HTML parser. Content-type is: %s", $contentType == null ? 'null' : $contentType));
 			//return new ParserPHPQuery($markup, $contentType);

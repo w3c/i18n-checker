@@ -8,7 +8,7 @@ require_once(realpath(dirname(__FILE__).'/../src/class.Conf.php'));
 require_once(PATH_SRC.'/class.Message.php');
 require_once(PATH_SRC.'/class.Language.php');
 require_once(PATH_SRC.'/class.Net.php');
-require_once(PATH_SRC.'/class.Checker.php');
+require_once(PATH_SRC.'/class.CheckRunner.php');
 require_once(PATH_SRC.'/class.Test.php');
 
 set_time_limit(Conf::get('test_execution_time_limit'));
@@ -140,8 +140,6 @@ foreach ($tests as $category => $catTests) {
 				$failedCount++;
 				echo '<td class="fail" title="', $result['reason'], '"><a target="_blank" href="', $testUri,'">✘</a></td>';
 			}
-			Information::clear();
-			Report::clear();
 			_flush();
 			usleep(Conf::get('test_sleep_between'));
 		}

@@ -208,13 +208,10 @@ class Test {
 	
 	static function startCheck($url, $testFakeUpload, $forcedMimeType = null) {
 		$document = Net::getDocumentByUri($url);
-		$curl_info = $document[1];
-		if ($testFakeUpload)
-			$curl_info = null;
-		$content = $document[2];
-		$checker = new Checker($curl_info, $content);
-		$b = $checker->checkDocument($forcedMimeType);
-		return $b;
+		if ($document === false)
+			return false;
+		$httpInfo = $testFakeUpload ? null : $document[1];
+		return CheckRunner::runForWeb($document[2], $httpInfo, $forcedMimeType)->completed;
 	}
 	
 	static function constructUri($id, $format, $serveas) {

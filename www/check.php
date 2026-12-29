@@ -46,7 +46,7 @@ if ($document == false) {
 	include(PATH_TEMPLATES."/index.$format.php");
 	exit;
 }
-require_once(PATH_SRC.'/class.Checker.php');
+require_once(PATH_SRC.'/class.CheckRunner.php');
 $uri = $document[0];
 $curl_info = $document[1];
 $content = $document[2];
@@ -54,8 +54,8 @@ if (Conf::get('debug') && ($_GET['debug_upload'] ?? '') === 'true') {
 	$uri = null;
 	$curl_info = null;
 }
-$checker = new Checker($curl_info, $content);
-if (!$checker->checkDocument($forcedMimeType)) {
+$result = CheckRunner::runForWeb($content, $curl_info, $forcedMimeType);
+if (!$result->completed) {
 	include(PATH_TEMPLATES."/index.$format.php");
 	exit;
 }

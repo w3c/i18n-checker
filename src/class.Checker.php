@@ -37,7 +37,7 @@ class Checker {
 		$this->curl_info = $curl_info;
 	}
 	
-	public function checkDocument($forcedMimeType = null) {
+	public function checkDocument($forcedMimeType = null, $requestHeaders = null) {
 		// Convert encoding from UTF-16 to UTF-8. XXX What about other encodings ?
 		$bom = $this->convertEncoding();
 		
@@ -46,7 +46,7 @@ class Checker {
 			$contentType = isset($this->curl_info['content_type']) ? $this->curl_info['content_type'] : null;
 			if ($forcedMimeType != null)
 				$contentType = $contentType == null ? $forcedMimeType.'; charset=utf-8' : preg_replace('/^.+;/', $forcedMimeType.';', $contentType);
-			$this->doc = Parser::getParser($this->markup, $contentType);
+			$this->doc = Parser::getParser($this->markup, $contentType, $this->curl_info['url'] ?? null);
 		} catch (Throwable $e) {
 			//Message::addMessage(MSG_LEVEL_ERROR, 'Exception: '.$e->getMessage());
 			Message::addMessage(MSG_LEVEL_ERROR, lang('message_parse_error_failed',isset($this->curl_info['url']) ? 'check?uri='.urlencode($this->curl_info['url']) : ''));
@@ -71,7 +71,7 @@ class Checker {
 		$this->addInfoClassId();
 		$this->addInfoI18nAttributes();
 		$this->addInfoI18nElements();
-		$this->addInfoRequestHeaders();
+		$this->addInfoRequestHeaders($requestHeaders ?? $_SERVER);
 		$this->isUTF16 = ($bom == 'UTF-16LE' || $bom == 'UTF-16BE') ? true : false;
 		
 		// Generate report
@@ -388,11 +388,11 @@ class Checker {
 	}
 	
 	// INFO: REQUEST HEADERS
-	private function addInfoRequestHeaders() {
+	private function addInfoRequestHeaders($headers) {
 		$category = 'headers_category';
 		$title = 'headers_accept_language';
-		$_val = isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? Utils::parseHeader($_SERVER['HTTP_ACCEPT_LANGUAGE']) : null;
-		$_code = isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? 'Accept-Language: '.$_SERVER['HTTP_ACCEPT_LANGUAGE'] : null;
+		$_val = isset($headers['HTTP_ACCEPT_LANGUAGE']) ? Utils::parseHeader($headers['HTTP_ACCEPT_LANGUAGE']) : null;
+		$_code = isset($headers['HTTP_ACCEPT_LANGUAGE']) ? 'Accept-Language: '.$headers['HTTP_ACCEPT_LANGUAGE'] : null;
 		$value = array('code' => $_code, 'values' => $_val);
 		$display_value = null;
 		if ($_val == null)
@@ -400,8 +400,8 @@ class Checker {
 		Information::addInfo($category, $title, $value, $display_value);
 		
 		$title = 'headers_accept_charset';
-		$_val = isset($_SERVER['HTTP_ACCEPT_CHARSET']) ? Utils::parseHeader($_SERVER['HTTP_ACCEPT_CHARSET']) : null;
-		$_code = isset($_SERVER['HTTP_ACCEPT_CHARSET']) ? 'Accept-Charset: '.$_SERVER['HTTP_ACCEPT_CHARSET'] : null;
+		$_val = isset($headers['HTTP_ACCEPT_CHARSET']) ? Utils::parseHeader($headers['HTTP_ACCEPT_CHARSET']) : null;
+		$_code = isset($headers['HTTP_ACCEPT_CHARSET']) ? 'Accept-Charset: '.$headers['HTTP_ACCEPT_CHARSET'] : null;
 		$value = array('code' => $_code, 'values' => $_val);
 		$display_value = null;
 		if ($_val == null)

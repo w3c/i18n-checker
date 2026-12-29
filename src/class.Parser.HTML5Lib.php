@@ -23,8 +23,7 @@ final class ParserHTML5Lib extends Parser {
 		self::$logger = Logger::getLogger('Parser.HTML5Lib');
 	}
 	
-	protected function __construct($markup, $contentType) {
-		global $uri; // FIXME: will that be set every time ? Another way to pass it here ?
+	protected function __construct($markup, $contentType, $uri = null) {
 		try {
 			// XXX Hack: Only way i found to force html is to remove the doctype declaration first
 			$this->document = HTML5_Parser::parse(preg_replace('/<!DOCTYPE[^>]+(\n[^>]+)?>/', '', $markup, Conf::get('perf_head_length')));
