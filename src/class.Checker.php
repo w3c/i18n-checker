@@ -140,7 +140,7 @@ class Checker {
 		$contentType = $this->curl_info['content_type'] ?? null;
 		$_code = $contentType ? 'Content-Type: '.$contentType : null;
 		$_val = Utils::charsetFromContentType($contentType);
-		$value = array('code' => $_code, 'values' => $_val);
+		$value = array('code' => $_code, 'values' => $_val, 'available' => $this->curl_info !== null);
 		$display_value = null;
 		if ($_code != null && $_val == null)
 			$display_value = 'charset_none_found';
@@ -227,7 +227,8 @@ class Checker {
 		$_val = isset($this->curl_info['content_language']) ? Utils::getValuesFromCSString($this->curl_info['content_language']) : null;
 		$value = array(
 			'code' => $_code,
-			'values' => $_val
+			'values' => $_val,
+			'available' => $this->curl_info !== null
 		);		
 		$display_value = null;
 		if ($_val == null)
@@ -260,7 +261,8 @@ class Checker {
 				}
 		}
 		$code = count($results) == 0 ? null : 'Click each tag to check it.';
-		$value = array('code' => $code, 'values' => $results);
+		// Keep the source data alongside the links and counts used by the web UI.
+		$value = array('code' => $code, 'values' => $results, 'tags' => $this->doc->langTags);
 		$display_value = null;
 		if (count($results) == 0) 
 			$display_value = 'val_none_found';
@@ -294,7 +296,7 @@ class Checker {
 				}
 		}
 		$code = count($results) == 0 ? null : 'Total: '.$totalCtrls;
-		$value = array('code' => $code, 'values' => $results);
+		$value = array('code' => $code, 'values' => $results, 'counts' => $this->doc->dirControls);
 		$display_value = null;
 		if (count($results) == 0) 
 			$display_value = 'val_none_found';
@@ -356,7 +358,7 @@ class Checker {
 		}
 		//$code = count($results) == 0 ? null : 'Total: '.$totalCtrls;
 		$code = null;
-		$value = array('code' => $code, 'values' => $results);
+		$value = array('code' => $code, 'values' => $results, 'counts' => $this->doc->i18nAttributes);
 		$display_value = null;
 		if (count($results) == 0) 
 			$display_value = 'val_none_found';
@@ -378,7 +380,7 @@ class Checker {
 		}
 		//$code = count($results) == 0 ? null : 'Total: '.$totalCtrls;
 		$code = null;
-		$value = array('code' => $code, 'values' => $results);
+		$value = array('code' => $code, 'values' => $results, 'counts' => $this->doc->i18nElements);
 		$display_value = null;
 		if (count($results) == 0) 
 			$display_value = 'val_none_found';
