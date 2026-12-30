@@ -16,11 +16,11 @@ $cli = $argv[1] ?? __DIR__.'/../bin/i18n-checker';
 expectCli(is_file($cli), "CLI not found: $cli");
 define('CHECKER_CLI', realpath($cli));
 
-function runCli(array $args, string $input = ''): array {
+function runCli(array $args, string $input = '', array $env = array()): array {
 	$command = array_merge(array(PHP_BINARY, CHECKER_CLI), $args);
 	$process = proc_open($command, array(
 		array('pipe', 'r'), array('pipe', 'w'), array('pipe', 'w')
-	), $pipes, __DIR__);
+	), $pipes, __DIR__, $env + getenv());
 	expectCli(is_resource($process), 'Could not start the checker.');
 	fwrite($pipes[0], $input);
 	fclose($pipes[0]);
@@ -145,3 +145,82 @@ foreach (array('UTF-16BE' => "\xFE\xFF", 'UTF-16LE' => "\xFF\xFE") as $encoding 
 	expectCli($result->completed && $result->information->charset_bom === array($encoding)
 		&& $result->information->lang_attr_lang === array('en'), "Preserve and decode $encoding input.");
 }
+
+// Deliberately create files out of order, including a nested page and ignored trees.
+$root = sys_get_temp_dir().'/i18n-checker-'.bin2hex(random_bytes(8));
+$dirs = array('pages', 'node_modules', '.git');
+$pages = array(
+	'pages/lang 雪.html' => $warning, 'index.html' => $html, 'bad.HTM' => $error, 'bom.xhtml' => $bom,
+	'custom.page' => $html, 'ignore.page' => $error, 'node_modules/index.html' => $error, '.git/index.html' => $error,
+	'summary.md' => ''
+);
+expectCli(mkdir($root, 0700), 'Could not create the batch test directory.');
+register_shutdown_function(function () use ($root, $dirs, $pages) {
+	foreach ($pages as $name => $content)
+		if (is_file("$root/$name"))
+			unlink("$root/$name");
+	foreach ($dirs as $name)
+		if (is_dir("$root/$name"))
+			rmdir("$root/$name");
+	rmdir($root);
+});
+foreach ($dirs as $name)
+	expectCli(mkdir("$root/$name"), "Could not create $name.");
+foreach ($pages as $name => $content)
+	expectCli(file_put_contents("$root/$name", $content) === strlen($content), "Could not write $name.");
+
+list($status, $stdout, $stderr) = runCli(array('--batch', '--json', '--brief', '--advice', $root, "$root/index.html"));
+expectCli($status === 1 && $stderr === '', 'Report batch errors after completing all checks. '.$stderr);
+$batch = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
+expectCli($batch->version === 1 && $batch->completed
+	&& array_map('basename', array_column($batch->results, 'path')) === array('bad.HTM', 'bom.xhtml', 'index.html', 'lang 雪.html')
+	&& $batch->summary == (object) array('checked' => 4, 'failed' => 0, 'errors' => 1, 'warnings' => 1, 'info' => 1),
+	'Scan HTML and XHTML recursively in sorted order, skipping dependencies, Git metadata and duplicates.');
+$page = $batch->results[3];
+expectCli($page->version === 1 && $page->completed && $page->messages === array()
+	&& $page->information instanceof stdClass && !(array) $page->information
+	&& $page->reports[0]->id === 'rep_lang_no_lang_attr' && !empty($page->reports[0]->advice)
+	&& !$batch->results[2]->reports, 'Keep isolated v1 results with brief information and advice.');
+
+list($status, $stdout, $stderr) = runCli(array('--batch', '--json', '--include=**/*.html', '--include=**/*.page',
+	'--exclude=**/ignore.page', '--exclude=**/lang*', $root));
+$batch = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
+expectCli($status === 0 && $batch->completed
+	&& array_map('basename', array_column($batch->results, 'path')) === array('custom.page', 'index.html'),
+	'Repeated includes should replace the defaults and exclusions should apply at any depth.');
+list($status, $stdout, $stderr) = runCli(array('--batch', '--json', '--include=**/*.html', '--fail-on=warning', $root));
+$batch = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
+expectCli($status === 1 && $batch->completed && $batch->summary->checked === 2 && $batch->summary->warnings === 1,
+	'Match root and nested HTML pages and apply the warning threshold.');
+
+list($status, $stdout, $stderr) = runCli(array('--batch', '--json', "$root/absent.html", "$root/bad.HTM", "$root/index.html"));
+$batch = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
+expectCli($status === 2 && !$batch->completed && $batch->summary->checked === 2 && $batch->summary->failed === 1
+	&& $batch->summary->errors === 1 && !$batch->results[0]->completed && $batch->results[0]->messages[0]->severity === 'error'
+	&& $batch->results[2]->information->lang_attr_lang === array('en'),
+	'Continue after missing input and give incomplete checks precedence over findings.');
+list($status, $stdout, $stderr) = runCli(array('--batch', '--json', '--include=**/*.missing', $root));
+$batch = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
+expectCli($status === 2 && !$batch->completed && $batch->summary->checked === 0, 'An empty match should fail the batch.');
+expectCli(runCli(array('--batch', '-'), $html)[0] === 2, 'Batch mode should reject stdin.');
+list($status, $stdout, $stderr) = runCli(array('--batch', "$root/pages", "$root/index.html"));
+expectCli($status === 0 && $stderr === '' && str_contains($stdout, 'lang 雪.html')
+	&& str_contains($stdout, 'rep_lang_no_lang_attr') && stripos($stdout, 'checked') !== false,
+	'Batch text should identify the file, report warnings without failing by default and summarize the checks.');
+
+$env = array('GITHUB_WORKSPACE' => $root, 'GITHUB_STEP_SUMMARY' => "$root/summary.md");
+list($status, $stdout, $stderr) = runCli(array('--batch', '--format=github', '--advice',
+	'--include=pages/lang ?.html', '--include=*.htm', '--include=*.xhtml', './pages/..'), '', $env);
+$summary = file_get_contents("$root/summary.md");
+expectCli($status === 1 && $stderr === '' && str_contains($stdout, '::error file=bad.HTM,title=rep_charset_none::')
+	&& str_contains($stdout, '::notice file=bom.xhtml,') && str_contains($stdout, '::warning file=pages/lang 雪.html,')
+	&& str_contains($summary, '3 checked') && str_contains($summary, 'rep_lang_no_lang_attr')
+	&& str_contains($summary, '&lt;html lang=') && !str_contains($summary, '<html lang='),
+	'GitHub annotations and the summary should use workspace paths and escape example markup.');
+
+$unsafe = "draft,%:<b>\n::warning::oops.html";
+list($status, $stdout, $stderr) = runCli(array('--batch', '--format=github', $unsafe, __FILE__, 'index.html'), '', $env);
+expectCli($status === 2 && str_contains($stdout, 'file=draft%2C%25%3A<b>%0A%3A%3Awarning')
+	&& !str_contains($stdout, "\n::warning::") && str_contains($stdout, 'outside the GitHub workspace')
+	&& str_contains($stdout, '1 checked, 2 incomplete') && str_contains(file_get_contents("$root/summary.md"), '&lt;b&gt;'),
+	'Reject workspace escapes and prevent file names from creating GitHub commands or markup.');

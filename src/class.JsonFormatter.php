@@ -3,7 +3,7 @@ require_once(__DIR__.'/class.CheckResult.php');
 require_once(__DIR__.'/class.PlainText.php');
 
 final class JsonFormatter {
-	public static function format(CheckResult $result, bool $includeAdvice = false, bool $includeInformation = true): string {
+	public static function format(CheckResult $result, bool $includeAdvice = false, bool $includeInformation = true, ?string $path = null): string {
 		$reports = array();
 		foreach ($result->reports as $report) {
 			$item = array(
@@ -31,13 +31,16 @@ final class JsonFormatter {
 			);
 		}
 
-		return json_encode(array(
+		$data = array(
 			'version' => 1,
 			'completed' => $result->completed,
 			'reports' => $reports,
 			'information' => (object) $information,
 			'messages' => $messages
-		), JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+		);
+		if ($path !== null)
+			$data['path'] = $path;
+		return json_encode($data, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 	}
 
 	private static function informationValue(Information $info) {

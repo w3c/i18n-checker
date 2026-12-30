@@ -7,15 +7,22 @@ ini_set('display_errors', 'stderr');
 require_once(__DIR__.'/../src/version.php');
 require_once(__DIR__.'/../src/class.Message.php');
 require_once(__DIR__.'/../src/class.JsonFormatter.php');
+require_once(__DIR__.'/../src/class.BatchFiles.php');
 
 const HELP = <<<'HELP'
 Usage: i18n-checker [options] [--] FILE
+       i18n-checker --batch [options] [--] PATH...
        i18n-checker --version
 
-Check one local HTML or XHTML document. Use - for stdin. URLs are not fetched.
+Check local HTML or XHTML. Use - for a single document on stdin. URLs are not fetched.
 
+  --batch                Check files and directories recursively, then summarize.
+  --include=GLOB         Select directory entries (default: *.html, *.htm, *.xhtml).
+  --exclude=GLOB         Skip files or directories (also skips .git and node_modules).
+                         Repeat either filter in batch mode. Use **/ for any depth.
   --format=text          Print findings and rule IDs (default).
-  --format=json, --json  Write one version 1 JSON result to stdout.
+  --format=json, --json  Write one v1 result or a batch of v1 results to stdout.
+  --format=github        Emit GitHub annotations and a step summary.
   --brief                Leave the JSON information object empty.
   --advice               Include suggested fixes for each finding.
   --fail-on=LEVEL        Set the threshold to error (default), warning or info.
@@ -25,6 +32,7 @@ Check one local HTML or XHTML document. Use - for stdin. URLs are not fetched.
 
 Example for scripts and coding agents
   i18n-checker --json --brief --advice --fail-on=warning -- index.html
+  i18n-checker --batch --exclude='drafts/**' -- dist
 
 Exit 0 or 1 means the check completed. Read reports in both cases.
   0  No report reached the threshold.
@@ -40,8 +48,8 @@ function usageError(string $message): void {
 	exit(2);
 }
 
-function readDocument(string $input): string {
-	if ($input === '-') {
+function readDocument(string $input, bool $batch): string {
+	if (!$batch && $input === '-') {
 		$content = stream_get_contents(STDIN);
 	} else {
 		// Resolve a local path before opening it to exclude PHP stream wrappers.
@@ -57,9 +65,19 @@ function readDocument(string $input): string {
 	return $content;
 }
 
-function printText(CheckResult $result, bool $advice): void {
+function failedCheck(string $reason): CheckResult {
+	// Message expects translated HTML. Keep file names and other literal text intact.
+	$message = htmlspecialchars($reason, ENT_QUOTES | ENT_HTML5 | ENT_SUBSTITUTE, 'UTF-8');
+	Message::clearMessages();
+	Message::addMessage(MSG_LEVEL_ERROR, $message);
+	return new CheckResult(false, array(), array(), Message::$messages);
+}
+
+function printText(CheckResult $result, bool $advice, ?string $path): void {
+	if ($path !== null)
+		echo $path."\n";
 	foreach ($result->messages as $message)
-		fwrite(STDERR, $message->type.': '.PlainText::message($message)."\n");
+		fwrite(STDERR, ($path === null ? '' : "$path: ").$message->type.': '.PlainText::message($message)."\n");
 	if ($result->completed && !$result->reports)
 		echo "No issues found.\n";
 	foreach ($result->reports as $report) {
@@ -71,18 +89,19 @@ function printText(CheckResult $result, bool $advice): void {
 	}
 }
 
-$json = false;
+$format = 'text';
 $brief = false;
 $advice = false;
 $failOn = 'error';
 $mimeType = 'auto';
-$input = null;
+$batch = false;
+$inputs = array();
+$include = array();
+$exclude = array();
 $options = true;
 foreach (array_slice($argv, 1) as $arg) {
 	if (!$options || $arg === '-' || !str_starts_with($arg, '-')) {
-		if ($input !== null)
-			usageError('Expected only one input.');
-		$input = $arg;
+		$inputs[] = $arg;
 	} elseif ($arg === '--') {
 		$options = false;
 	} elseif ($arg === '--help' || $arg === '-h') {
@@ -91,14 +110,22 @@ foreach (array_slice($argv, 1) as $arg) {
 	} elseif ($arg === '--version') {
 		echo 'i18n-checker '.I18N_CHECKER_VERSION."\n";
 		exit(0);
-	} elseif ($arg === '--json' || $arg === '--format=json') {
-		$json = true;
-	} elseif ($arg === '--format=text') {
-		$json = false;
+	} elseif ($arg === '--json') {
+		$format = 'json';
+	} elseif (str_starts_with($arg, '--format=')) {
+		$format = substr($arg, strlen('--format='));
+		if (!in_array($format, array('text', 'json', 'github'), true))
+			usageError('Expected --format=text, json or github.');
 	} elseif ($arg === '--brief') {
 		$brief = true;
 	} elseif ($arg === '--advice') {
 		$advice = true;
+	} elseif ($arg === '--batch') {
+		$batch = true;
+	} elseif (str_starts_with($arg, '--include=')) {
+		$include[] = substr($arg, strlen('--include='));
+	} elseif (str_starts_with($arg, '--exclude=')) {
+		$exclude[] = substr($arg, strlen('--exclude='));
 	} elseif (str_starts_with($arg, '--fail-on=')) {
 		$failOn = substr($arg, strlen('--fail-on='));
 		if (!isset(SEVERITIES[$failOn]))
@@ -111,28 +138,86 @@ foreach (array_slice($argv, 1) as $arg) {
 		usageError("Unknown option '$arg'.");
 	}
 }
-if ($input === null || $input === '')
-	usageError('Specify a local file or - for stdin.');
+if (!$inputs || in_array('', $inputs, true))
+	usageError('Specify a local input.');
+if (!$batch && (count($inputs) !== 1 || $include || $exclude))
+	usageError('Use --batch for multiple inputs or directory filters.');
+if ($batch && in_array('-', $inputs, true))
+	usageError('Standard input requires single-document mode.');
+if (in_array('', $include, true) || in_array('', $exclude, true))
+	usageError('Specify a non-empty filter.');
 
+// Select English before the language catalogue is loaded, regardless of the environment.
+$_REQUEST['lang'] = 'en';
 try {
-	$content = readDocument($input);
-	// Select English before the language catalogue is loaded, regardless of the environment.
-	$_REQUEST['lang'] = 'en';
 	require_once(__DIR__.'/../src/class.CheckRunner.php');
-	$result = CheckRunner::run($content, null, MIME_TYPES[$mimeType]);
 } catch (Throwable $e) {
-	// Message expects translated HTML. Keep file names and other literal text intact.
-	$message = htmlspecialchars($e->getMessage(), ENT_QUOTES | ENT_HTML5 | ENT_SUBSTITUTE, 'UTF-8');
-	Message::addMessage(MSG_LEVEL_ERROR, $message);
-	$result = new CheckResult(false, array(), array(), Message::$messages);
+	$startupError = $e->getMessage();
 }
-if ($json)
-	echo JsonFormatter::format($result, includeAdvice: $advice, includeInformation: !$brief)."\n";
-else
-	printText($result, $advice);
-if (!$result->completed)
-	exit(2);
-foreach ($result->reports as $report) {
-	if (SEVERITIES[$report->severity] >= SEVERITIES[$failOn])
-		exit(1);
+
+$workspace = null;
+if ($format === 'github') {
+	require_once(__DIR__.'/../src/class.GitHubFormatter.php');
+	$github = new GitHubFormatter();
+	if ($batch && getenv('GITHUB_WORKSPACE')) {
+		$workspace = realpath(getenv('GITHUB_WORKSPACE'));
+		if ($workspace === false || !chdir($workspace))
+			usageError('Could not open the GitHub workspace.');
+	}
 }
+$files = $batch ? (new BatchFiles($include, $exclude))->inputs($inputs, $workspace) : array(array($inputs[0], null));
+$summary = array('checked' => 0, 'failed' => 0, 'errors' => 0, 'warnings' => 0, 'info' => 0);
+$counts = array('error' => 'errors', 'warning' => 'warnings', 'info' => 'info');
+$status = 0;
+// Stream each result before checking the next document, including for large JSON batches.
+if ($batch && $format === 'json')
+	echo '{"version":1,"results":[';
+foreach ($files as $index => [$input, $error]) {
+	try {
+		$error = $startupError ?? $error;
+		$result = $error !== null
+			? failedCheck($error)
+			: CheckRunner::run(readDocument($input, $batch), null, MIME_TYPES[$mimeType]);
+	} catch (Throwable $e) {
+		$result = failedCheck($e->getMessage());
+	}
+	$path = $batch ? $input : null;
+	if ($format === 'json') {
+		if ($index > 0)
+			echo ',';
+		echo JsonFormatter::format($result, $advice, !$brief, $path);
+	} elseif ($format === 'github') {
+		$github->report($input, $result, $advice);
+	} else {
+		printText($result, $advice, $path);
+	}
+	$summary[$result->completed ? 'checked' : 'failed']++;
+	foreach ($result->reports as $report) {
+		$summary[$counts[$report->severity]]++;
+		if (SEVERITIES[$report->severity] >= SEVERITIES[$failOn])
+			$status = 1;
+	}
+}
+if ($summary['failed'])
+	$status = 2;
+if ($format === 'json') {
+	if ($batch)
+		echo '],"completed":'.json_encode(!$summary['failed']).',"summary":'.json_encode($summary).'}';
+	echo "\n";
+} elseif ($batch || $format === 'github') {
+	$reports = array();
+	foreach ($counts as $severity => $key)
+		$reports[] = $summary[$key].' '.($summary[$key] === 1 ? $severity : $key);
+	$totals = $summary['checked'].' checked, '.$summary['failed'].' incomplete. '.implode(', ', $reports).'. ';
+	$totals .= ($status === 0 ? 'Passed' : 'Failed')." with --fail-on=$failOn.";
+	echo $totals."\n";
+	if ($format === 'github') {
+		try {
+			$github->finish($totals);
+		} catch (RuntimeException $e) {
+			fwrite(STDERR, $e->getMessage()."\n");
+			exit(2);
+		}
+	}
+}
+exit($status);

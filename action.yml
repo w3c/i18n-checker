@@ -1,0 +1,62 @@
+name: W3C Internationalization Checker
+description: Check local HTML and XHTML files and report internationalization issues.
+inputs:
+  path:
+    description: File or directory in the checked-out workspace
+    default: '.'
+  include:
+    description: Directory filters, one glob per line. Defaults to HTML, HTM and XHTML.
+    default: ''
+  exclude:
+    description: Additional files or directories to skip, one glob per line
+    default: ''
+  fail-on:
+    description: Minimum report severity that fails the step (error, warning or info)
+    default: error
+  advice:
+    description: Include suggested fixes in annotations and the summary
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: Look for PHP 8 and the required extensions
+      id: runtime
+      shell: bash
+      run: |
+        if command -v php >/dev/null && php -r 'exit(PHP_VERSION_ID >= 80000 && !array_diff(["dom", "iconv", "intl", "mbstring"], get_loaded_extensions()) ? 0 : 1);'; then
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Set up PHP
+      if: steps.runtime.outputs.ready != 'true'
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+      with:
+        php-version: '8.3'
+        extensions: dom, iconv, intl, mbstring
+        tools: none
+        coverage: none
+      env:
+        fail-fast: 'true'
+
+    - name: Check internationalization
+      shell: bash
+      env:
+        CHECK_PATH: ${{ inputs.path }}
+        INCLUDE: ${{ inputs.include }}
+        EXCLUDE: ${{ inputs.exclude }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        ADVICE: ${{ inputs.advice }}
+      run: |
+        args=(--batch --format=github "--fail-on=$FAIL_ON")
+        case "$ADVICE" in
+          true) args+=(--advice) ;;
+          false) ;;
+          *) echo "::error::Expected advice to be true or false." ; exit 2 ;;
+        esac
+        while IFS= read -r pattern; do
+          if [[ -n "$pattern" ]]; then args+=("--include=$pattern"); fi
+        done <<< "$INCLUDE"
+        while IFS= read -r pattern; do
+          if [[ -n "$pattern" ]]; then args+=("--exclude=$pattern"); fi
+        done <<< "$EXCLUDE"
+        php "$GITHUB_ACTION_PATH/bin/i18n-checker" "${args[@]}" -- "$CHECK_PATH"

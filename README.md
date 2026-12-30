@@ -2,7 +2,11 @@
 
 This checker performs various tests on a Web Page to determine its level of internationalisation-friendliness. It also summarises key internationalization information about a page, such as character encoding and language declarations, etc.
 
-The [web checker](https://validator.w3.org/i18n-checker/) accepts URLs and file uploads. The [command line](#command-line) checks local files and standard input. The [Internationalization Checker reports](https://www.w3.org/International/quicktips/doc/checker) explain each check.
+The [web checker](https://validator.w3.org/i18n-checker/) accepts URLs and file uploads.
+
+The [command line](#command-line) checks local files, directories and standard input. The [GitHub Action](#github-actions) checks the HTML built by a workflow.
+
+The [Internationalization Checker reports](https://www.w3.org/International/quicktips/doc/checker) explain each check.
 
 This software is free/open source, licensed under the terms of the [W3C software licence](https://github.com/w3c/i18n-checker/blob/main/LICENSE.html).
 
@@ -12,7 +16,7 @@ Proposals for changes to the checker must be submitted via pull requests, and wi
 
 ## Command line
 
-The CLI checks one local HTML or XHTML document at a time. It requires PHP 8 with the DOM, iconv, intl and mbstring extensions. Local checks run without a web server, have no HTTP response headers and never fetch URLs.
+The CLI checks a single HTML or XHTML document by default. Use [batch mode](#check-multiple-files) to scan a site. It requires PHP 8 with the DOM, iconv, intl and mbstring extensions. Local checks run without a web server, have no HTTP response headers and never fetch URLs.
 
 ### Download the CLI
 
@@ -42,6 +46,24 @@ bin/i18n-checker --mimetype=xml - < page.xhtml
 
 Use `-` for stdin and `--` before a path that starts with a dash. Pass the original bytes so the checker can inspect the byte order mark and encoding declarations.
 
+### Check multiple files
+
+Use a source checkout or a PHAR built from a revision that includes `--batch`. Quote globs so the checker receives the patterns unchanged.
+
+```sh
+bin/i18n-checker --batch index.html about.xhtml
+bin/i18n-checker --batch --advice --fail-on=warning -- dist
+bin/i18n-checker --batch --json --brief --include='**/*.html' --exclude='drafts/**' -- public
+```
+
+- Supply one or more files or directories. The checker reads explicit files regardless of extension and scans directories recursively in name order. Overlapping inputs are checked once. Use single-document mode for stdin.
+- Directory scans select `.html`, `.htm` and `.xhtml` by default. They skip symbolic links, `.git` and `node_modules`. Repeat `--include` to replace the default selection and `--exclude` to skip additional files or directories.
+- Patterns are case-insensitive. A name like `drafts` matches at any depth. A path like `en/*.html` is relative to each input directory. Use `/` as the separator, `?` for one character, `*` within a path segment and `**/` for zero or more directories.
+
+The checker finishes the batch before exiting. Exit `0` means no report reached the threshold. Exit `1` means at least one did. Exit `2` takes precedence if an input failed, a directory matched no files, or the arguments were invalid.
+
+With `--batch --json`, stdout contains one object with `version` (1), `completed`, `results` and `summary`. Each result adds `path` to the single-document JSON. The summary counts completed checks (`checked`), incomplete inputs (`failed`) and reports by severity (`errors`, `warnings`, `info`). A completed check can have errors. Inspect `messages` on incomplete results.
+
 ### Build the CLI as a PHAR
 
 With PHP's Phar extension enabled, build and test the archive from the repository root.
@@ -53,6 +75,35 @@ php tests/cli.php dist/i18n-checker.phar
 ```
 
 Copy `dist/i18n-checker.phar` anywhere and run `php i18n-checker.phar --advice index.html` from its new directory. The archive uses the bundled `conf/i18n.conf.dist` and English messages. It excludes your local `conf/i18n.conf`. Only the build needs `phar.readonly=0`.
+
+## GitHub Actions
+
+Add the following step to the same job that checks out and builds your site, before deployment. Replace `<commit-sha>` with the full SHA of a revision containing [action.yml](action.yml). To test a local checkout of the checker at the workspace root, use `uses: ./` instead.
+
+```yaml
+- name: Check internationalization
+  uses: w3c/i18n-checker@<commit-sha>
+  with:
+    path: dist
+    exclude: |
+      drafts/**
+      **/vendor/**
+    fail-on: warning
+```
+
+Only `path` usually needs adjusting. For a static site, point it at the directory containing your HTML. Common output directories are `dist` for Vite, `public` for Hugo, `_site` for Jekyll and `out` for a Next.js static export. For server-rendered or client-rendered routes, save the pages as HTML first. The checker currently does not run JavaScript or inspect HTTP headers.
+
+| Input | Default | Meaning |
+| --- | --- | --- |
+| `path` | `.` | One file or directory in the GitHub workspace |
+| `include` | `*.html`, `*.htm`, `*.xhtml` | Directory selection patterns, one per line |
+| `exclude` | Empty | Additional patterns to skip, one per line |
+| `fail-on` | `error` | Minimum report severity to fail the step, either `error`, `warning` or `info` |
+| `advice` | `true` | Include suggested fixes. Set to `false` for shorter reports. |
+
+The action uses the runner's PHP 8 when it has the required extensions. Otherwise it uses [setup-php](https://github.com/shivammathur/setup-php) to prepare PHP 8.3. The checker runs locally and needs no write access to your repository.
+
+The action runs the CLI with `--batch --format=github` and the same [filter and exit rules](#check-multiple-files). It emits file-level annotations and a job summary. Generated files may have no matching source file in a pull request. Use the summary to see their paths and rule IDs. Large summaries omit details that still appear in the step log.
 
 ## Local development
 
