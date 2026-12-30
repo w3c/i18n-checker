@@ -2,6 +2,15 @@
 <h2>W3C 国际化检查器更新记录</h2>
 <p>《<a href="https://www.w3.org/International/quicktips/doc/checker">国际化检查器报告</a>》列出了所有检查项目、报告消息和测试链接。点击下方新增或更新的检查项目，即可查看详情。</p>
 <p>如果发现错误或需要新功能，请在 <a href="https://github.com/w3c/i18n-checker/issues">GitHub 上反馈</a>。详细的改动见 <a href="https://github.com/w3c/i18n-checker/commits/main">GitHub 提交记录</a>。</p>
+<h3 id="v2-2-0">版本 2.2.0</h3>
+<div class="bd compact">
+	<p>命令行工具新增 <code translate="no">--batch</code> 选项，可<a href="https://github.com/w3c/i18n-checker#check-multiple-files" hreflang="en">一次检查多个文件和目录</a>。扫描目录时，可用 <code translate="no">--include</code> 和 <code translate="no">--exclude</code> 筛选文件。加上 <code translate="no">--json</code> 即可获取每个文件的检查结果和整批文件的统计信息。</p>
+	<ul style="margin-left:3em;">
+		<li>新增的 <a href="https://github.com/w3c/i18n-checker#github-actions" hreflang="en">GitHub Action</a> 可检查工作流生成的 HTML，在相应文件中标注问题，并在作业摘要中汇总检查结果。</li>
+		<li>网页版检查器调整了简体中文和繁体中文段落中的字体和文字间距。</li>
+	</ul>
+</div>
+
 <h3 id="v2-1-0">版本 2.1.0</h3>
 <div class="bd compact">
 	<p>新增的<a href="https://github.com/w3c/i18n-checker#command-line" hreflang="en">命令行工具</a>可从本地文件或标准输入读取 HTML 或 XHTML 文档。该工具可打包成单个 PHAR 文件，用 PHP 8 运行。使用 <code translate="no">--json</code> 可输出机器可读的检查结果，<code translate="no">--advice</code> 可显示修改建议，<code translate="no">--version</code> 可查看检查器版本。</p>

@@ -20,10 +20,12 @@ The CLI checks a single HTML or XHTML document by default. Use [batch mode](#che
 
 ### Download the CLI
 
-With PHP's Phar extension enabled, you can run the checker from a single file. Download `i18n-checker.phar` from [GitHub Releases](https://github.com/w3c/i18n-checker/releases). The following example uses the v2.1.0 release asset.
+With PHP's Phar extension enabled, you can run the checker from a single file. Download `i18n-checker.phar` and its SHA-256 checksum from [the v2.2.0 release](https://github.com/w3c/i18n-checker/releases/tag/v2.2.0). The example below uses `shasum` to verify the download.
 
 ```sh
-curl -fLO https://github.com/w3c/i18n-checker/releases/download/v2.1.0/i18n-checker.phar
+curl -fLO https://github.com/w3c/i18n-checker/releases/download/v2.2.0/i18n-checker.phar
+curl -fLO https://github.com/w3c/i18n-checker/releases/download/v2.2.0/i18n-checker.phar.sha256
+shasum -a 256 -c i18n-checker.phar.sha256
 php i18n-checker.phar --version
 php i18n-checker.phar --advice index.html
 php i18n-checker.phar --json --fail-on=warning index.html
@@ -48,12 +50,12 @@ Use `-` for stdin and `--` before a path that starts with a dash. Pass the origi
 
 ### Check multiple files
 
-Use a source checkout or a PHAR built from a revision that includes `--batch`. Quote globs so the checker receives the patterns unchanged.
+Starting with v2.2.0, use `--batch` to check several files or scan a directory. Quote globs so the checker receives the patterns unchanged.
 
 ```sh
-bin/i18n-checker --batch index.html about.xhtml
-bin/i18n-checker --batch --advice --fail-on=warning -- dist
-bin/i18n-checker --batch --json --brief --include='**/*.html' --exclude='drafts/**' -- public
+php i18n-checker.phar --batch index.html about.xhtml
+php i18n-checker.phar --batch --advice --fail-on=warning -- dist
+php i18n-checker.phar --batch --json --brief --include='**/*.html' --exclude='drafts/**' -- public
 ```
 
 - Supply one or more files or directories. The checker reads explicit files regardless of extension and scans directories recursively in name order. Overlapping inputs are checked once. Use single-document mode for stdin.
@@ -78,11 +80,11 @@ Copy `dist/i18n-checker.phar` anywhere and run `php i18n-checker.phar --advice i
 
 ## GitHub Actions
 
-Add the following step to the same job that checks out and builds your site, before deployment. Replace `<commit-sha>` with the full SHA of a revision containing [action.yml](action.yml). To test a local checkout of the checker at the workspace root, use `uses: ./` instead.
+Add the following step to the same job that checks out and builds your site, before deployment. To pin the [action](action.yml) to an exact revision, replace `v2.2.0` with the full commit SHA of the release. To test a local checkout of the checker at the workspace root, use `uses: ./` instead.
 
 ```yaml
 - name: Check internationalization
-  uses: w3c/i18n-checker@<commit-sha>
+  uses: w3c/i18n-checker@v2.2.0
   with:
     path: dist
     exclude: |

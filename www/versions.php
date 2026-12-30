@@ -15,6 +15,15 @@ if ($template = Language::localizedTemplate('versions')) {
 <h2>Change log for the W3C Internationalization (i18n) Checker</h2>
 <p>This page documents changes to the checker. The page <a href="https://www.w3.org/International/quicktips/doc/checker">Internationalization Checker reports</a> lists all checks made, with the report messages and links to tests. New and updated checks listed below link to that page for details.</p>
 <p>Please let us know about bugs and missing features using the <a href="https://github.com/w3c/i18n-checker/issues">feedback form</a>. Detailed change logs can be found in the <a href="https://github.com/w3c/i18n-checker/commits/main">GitHub commit list</a>.</p>
+<h3 id="v2-2-0">Version 2.2.0</h3>
+<div class="bd compact">
+	<p>The command-line checker can now <a href="https://github.com/w3c/i18n-checker#check-multiple-files">check multiple files and directories</a> in one run with <code translate="no">--batch</code>. Use <code translate="no">--include</code> and <code translate="no">--exclude</code> to filter directory scans. Add <code translate="no">--json</code> to get results for each file and a summary of the batch.</p>
+	<ul style="margin-left:3em;">
+		<li>The new <a href="https://github.com/w3c/i18n-checker#github-actions">GitHub Action</a> checks the HTML your workflow builds, flags issues in individual files and adds the results to the job summary.</li>
+		<li>The web checker now adjusts fonts and spacing in Simplified and Traditional Chinese paragraphs.</li>
+	</ul>
+</div>
+
 <h3 id="v2-1-0">Version 2.1.0</h3>
 <div class="bd compact">
 	<p>The new <a href="https://github.com/w3c/i18n-checker#command-line">command-line checker</a> reads HTML or XHTML from a local file or standard input. You can run it as a single PHAR file with PHP 8. Use <code translate="no">--json</code> for machine-readable results, <code translate="no">--advice</code> for suggested fixes and <code translate="no">--version</code> to see the checker version.</p>
