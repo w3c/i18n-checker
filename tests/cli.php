@@ -40,6 +40,22 @@ expectCli($result->version === 1 && $result->completed && !$result->reports && !
 	&& $result->information->lang_attr_lang === array('en') && $result->information->charset_http === null,
 	'Expected one clean v1 result without HTTP metadata.');
 
+$mixed = $html."<p class='phrase café\tcafe\u{0301}' id='nin\u{0303}o'>Test</p>";
+list($status, $stdout, $stderr) = runCli(array('--json', '--fail-on=warning', '-'), $mixed);
+$result = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
+expectCli($status === 1 && $stderr === '' && $result->completed
+	&& $result->information->classId_non_ascii === array('café', "cafe\u{0301}", "nin\u{0303}o")
+	&& $result->information->classId_non_nfc === array("cafe\u{0301}", "nin\u{0303}o")
+	&& $result->reports[0]->id === 'rep_latin_non_nfc' && $result->reports[0]->severity === 'warning',
+	'Check each class name and ID separately and preserve the original Unicode sequences.');
+$normalized = $html.'<p class="phrase café" id="niño">Test</p>';
+list($status, $stdout, $stderr) = runCli(array('--json', '--fail-on=warning', '-'), $normalized);
+$result = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);
+expectCli($status === 0 && $stderr === '' && $result->completed && !$result->reports
+	&& $result->information->classId_non_ascii === array('café', 'niño')
+	&& $result->information->classId_non_nfc === array(),
+	'Normalized non-ASCII names should not trigger the non-NFC warning.');
+
 $warning = str_replace(' lang="en"', '', $html);
 list($status, $stdout, $stderr) = runCli(array('--json', '-'), $warning);
 $result = json_decode($stdout, false, 512, JSON_THROW_ON_ERROR);

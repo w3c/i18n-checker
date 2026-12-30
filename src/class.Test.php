@@ -165,30 +165,15 @@ class Test {
 		foreach ($test['reports'] as $testReport) {
 			if (!empty($testReport['checks'])) {
 				self::$logger->info("Checking additional conditions for report: ".$testReport['name']);
+				$report = Report::$reports[$testReport['name']];
 				foreach ($testReport['checks'] as $condition) {
-					switch ($condition['type']) {
-						case "severity":
-							if (Report::$reports[$testReport['name']]->severity == $condition['value'])
-								self::$logger->info("- Severity must be ".$condition['value'].": PASSED");
-							else {
-								self::$logger->info("- Severity must be ".$condition['value'].": FAILED");
-								return array(
-									'success' => false,
-									'reason'  => 'An additional condition on report '.$testReport['name'].' has not been met. Severity was expected to be '.$condition['value'].' but is '.Report::$reports[$testReport['name']]->severity.'.'
-								);
-							}
-							break;
-						case "codes":
-							//self::$logger->info("- Number of reported code elements must be ".$condition['value'].": ");
-							//self::$logger->info(Report::$reports[$testReport['name']]->explanation[2]);
-							break;
-						case "tags":
-							//self::$logger->info("- Number of reported tags must be ".$condition['value'].": ");
-							//self::$logger->info(Report::$reports[$testReport['name']]->explanation[2]);
-							break;
-						default:
-							self::$logger->warn("- Unknown condition: ".$condition['type']);
-					}
+					$type = $condition['type'];
+					$actual = $type === 'severity' ? $report->severity : ($report->counts[$type] ?? null);
+					if ($actual === null || (string) $actual !== $condition['value'])
+						return array(
+							'success' => false,
+							'reason' => $report->id.' expected '.$type.' to be '.$condition['value'].', got '.($actual ?? 'no value').'.'
+						);
 				}
 			}
 		}

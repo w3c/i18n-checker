@@ -4,6 +4,7 @@ if (PHP_SAPI !== 'cli')
 	exit(1);
 
 require_once(__DIR__.'/../src/class.CheckRunner.php');
+require_once(PATH_SRC.'/class.Test.php');
 
 function expectResult($condition, $message) {
 	if (!$condition) {
@@ -41,3 +42,11 @@ expectResult($local->completed && !$local->reports && !$local->messages
 expectResult(Report::$reports === $web->reports && Information::$infos === $web->information
 	&& count(Message::$messages) === 2 && isset($web->reports['rep_charset_conflict']),
 	'Running another check should leave the first result and the web page intact.');
+
+// Two affected tags, but this report displays no source examples.
+CheckRunner::runForWeb(str_replace('Test</body>', '<b>One</b><b>Two</b></body>', $html), null);
+$test = array_fill_keys(Conf::get('test_info_categories'), null);
+foreach (array('tags:2,codes:0' => true, 'tags:1' => false, 'codes:1' => false) as $condition => $expected) {
+	$test['reports'] = Test::getReportChecks('rep_markup_tags_no_class_b{'.$condition.'}');
+	expectResult(Test::checkResult($test)['success'] === $expected, "Incorrect result for $condition.");
+}

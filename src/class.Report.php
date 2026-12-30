@@ -34,8 +34,10 @@ class Report {
 	public $explanation;
 	public $whattodo;
 	public $further;
+	// Counts of affected elements (tags) and displayed source examples (codes), where available.
+	public $counts;
 	
-	private function __construct($id, $category, $severity, $title, $explanation, $whattodo, $further) {
+	private function __construct($id, $category, $severity, $title, $explanation, $whattodo, $further, $counts) {
 		$this->id = $id;
 		$this->category = $category;
 		$this->severity = $severity;
@@ -43,10 +45,11 @@ class Report {
 		$this->explanation = $explanation;
 		$this->whattodo = $whattodo;
 		$this->further = $further;
+		$this->counts = $counts;
 	}
 	
-	public static function addReport($id, $category, $severity, $title, $explanation, $whattodo, $further) {
-		self::$reports[$id] = new Report($id, $category, $severity, $title, $explanation, $whattodo, $further);
+	public static function addReport($id, $category, $severity, $title, $explanation, $whattodo, $further, array $counts = array()) {
+		self::$reports[$id] = new Report($id, $category, $severity, $title, $explanation, $whattodo, $further, $counts);
 	}
 	
 	private static function filterReports($severity) {

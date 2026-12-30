@@ -6,7 +6,6 @@
 /**
  * 
  */
-require_once(__DIR__.'/class.N11n.php');
 require_once(__DIR__.'/class.Parser.php');
 require_once(__DIR__.'/class.Information.php');
 require_once(__DIR__.'/class.Report.php');
@@ -302,44 +301,30 @@ class Checker {
 		Information::addInfo($category, $title, $value, $display_value);	
 	}
 	
-	// INFO: NON ASCII AND NFC CLASSES AND IDS
+	// INFO: Non-ASCII and non-NFC class names and IDs
 	private function addInfoClassId() {
-		$classes = $this->doc->getNodesWithAttr('class');
-		$ids = $this->doc->getNodesWithAttr('id');
-		$nodes = array_merge((array) $classes,(array) $ids);
-		
-		// Remove nodes for which all class names are ASCII
-		if ($nodes && count($nodes) > 0)
-			$nodes = array_filter($nodes, function ($valArray) {
-				$valArray['values'] = preg_filter('/[^\x20-\x7E]/', '$0', $valArray['values']);
-				if (empty($valArray['values']))
-					return false;
-				return true;
-			});	
-		
-		$category = 'classId_category';
-		$title = 'classId_non_ascii';
-		$value = array_values($nodes); // we use array_values() to reindex the array
-		$display_value = count($value) == 0 ? 'val_none' : null;
-		Information::addInfo($category, $title, $value, $display_value);
-		
-		// Remove nodes for which all class names are NFC
-		if ($nodes && count($nodes) > 0)
-			// FIXME? case class="nonASCII nonNFC" may report two nonNFC names if $valArray[values] is not edited. the check should be value by value.
-			$nodes = array_filter($nodes, function ($valArray) {
-				if (is_array($valArray['values'])) 
-					$classStr = implode(' ', $valArray['values']);
-				else
-					$classStr = $valArray['values']; 
-				if (N11n::nfc($classStr) == $classStr)
-					return false;
-				return true;
-			});		
-		
-		$title = 'classId_non_nfc';
-		$value = array_values($nodes);
-		$display_value = count($value) == 0 ? 'val_none' : null;
-		Information::addInfo($category, $title, $value, $display_value);
+		$nonAscii = $nonNfc = array();
+		foreach ($this->doc->getElementsByTagName('*') as $node) {
+			if (!$node->hasAttribute('class') && !$node->hasAttribute('id'))
+				continue;
+
+			// Only class is a list of names, separated by HTML ASCII whitespace.
+			$names = preg_split('/[ \t\n\f\r]+/', $node->getAttribute('class'), -1, PREG_SPLIT_NO_EMPTY);
+			$names[] = $node->getAttribute('id');
+			$names = array_values(preg_grep('/[^\x00-\x7F]/', $names));
+			if (!$names)
+				continue;
+
+			$code = $this->doc->dumpTag($node);
+			$nonAscii[] = array('code' => $code, 'values' => $names);
+			$unnormalized = array_filter($names, static function ($name) {
+				return !Normalizer::isNormalized($name, Normalizer::FORM_C);
+			});
+			if ($unnormalized)
+				$nonNfc[] = array('code' => $code, 'values' => array_values($unnormalized));
+		}
+		Information::addInfo('classId_category', 'classId_non_ascii', $nonAscii, $nonAscii ? null : 'val_none');
+		Information::addInfo('classId_category', 'classId_non_nfc', $nonNfc, $nonNfc ? null : 'val_none');
 	}
 	
 	
@@ -1202,15 +1187,18 @@ class Checker {
 				if ($array['values']=='rtl' || $array['values']=='ltr' || $array['values']=='auto') { return false; }
 				return true;
 				});
-			if (count($invalidDirNodes) > 0)
+			if (count($invalidDirNodes) > 0) {
+				$codes = Utils::codesFromValArray($invalidDirNodes);
 				Report::addReport(
 					'rep_markup_dir_incorrect',
 					'dir_category', REPORT_LEVEL_ERROR, 
 					lang('rep_markup_dir_incorrect'),
-					lang('rep_markup_dir_incorrect_expl_html', Language::format(Utils::codesFromValArray($invalidDirNodes), LANG_FORMAT_OL_CODE)),
+					lang('rep_markup_dir_incorrect_expl_html', Language::format($codes, LANG_FORMAT_OL_CODE)),
 					lang('rep_markup_dir_incorrect_todo'),
-					lang('rep_markup_dir_incorrect_link')
+					lang('rep_markup_dir_incorrect_link'),
+					array('tags' => count($invalidDirNodes), 'codes' => count($codes))
 				);
+			}
 		}
 		
 		// INFO: Consider adding dir="rtl" to the html tag + WARNING: No rtl markup found
@@ -1268,13 +1256,16 @@ class Checker {
 		// WARNING: are there non-NFC class or id names?
 		$nonNFCs = Information::getValues('classId_non_nfc');
 		if ($nonNFCs && count($nonNFCs) > 0) {
+			$codes = Utils::codesFromValArray($nonNFCs);
+			$nameCount = count(Utils::valuesFromValArray($nonNFCs));
 			Report::addReport(
 				'rep_latin_non_nfc',
 				'nonLatin_category', REPORT_LEVEL_WARNING, 
 				lang('rep_latin_non_nfc'),
-				lang('rep_latin_non_nfc_expl', count($nonNFCs), Language::format(Utils::codesFromValArray($nonNFCs), LANG_FORMAT_OL_CODE)),
+				lang('rep_latin_non_nfc_expl', $nameCount, Language::format($codes, LANG_FORMAT_OL_CODE)),
 				lang('rep_latin_non_nfc_todo'),
-				lang('rep_latin_non_nfc_link')
+				lang('rep_latin_non_nfc_link'),
+				array('tags' => count($nonNFCs), 'codes' => count($codes))
 			);
 		}
 		
@@ -1294,7 +1285,8 @@ class Checker {
 					lang('rep_markup_tags_no_class_b', 'b'),
 					lang('rep_markup_tags_no_class_b_expl', 'b', $bTags->length, $count),
 					lang('rep_markup_tags_no_class_b_todo', 'b'),
-					lang('rep_markup_tags_no_class_b_link')
+					lang('rep_markup_tags_no_class_b_link'),
+					array('tags' => $count, 'codes' => 0)
 				);
 		}
 		
@@ -1314,7 +1306,8 @@ class Checker {
 					lang('rep_markup_tags_no_class_i', 'i'),
 					lang('rep_markup_tags_no_class_i_expl', 'i', $iTags->length, $count),
 					lang('rep_markup_tags_no_class_i_todo', 'i'),
-					lang('rep_markup_tags_no_class_i_link')
+					lang('rep_markup_tags_no_class_i_link'),
+					array('tags' => $count, 'codes' => 0)
 				);
 		}
 

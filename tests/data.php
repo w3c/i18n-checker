@@ -383,6 +383,17 @@ $test["langconflict2"]=array(
 'test'=>'<div class="test"><p xml:lang="en-GB" lang="en">In any tag the lang and xml:lang attributes <span lang="fr-CA" xml:lang="fr">don\'t match</span>.</p></div>',
 );
 
+// A conflict on a second element would hide a missed conflict on the first.
+$test["conflictLangFirst"]=array(
+'title'=>'Conflicting language attributes, lang first',
+'test'=>'<p lang="fr" xml:lang="en">Test</p>',
+);
+
+$test["conflictXmlLangFirst"]=array(
+'title'=>'Conflicting language attributes, xml:lang first',
+'test'=>'<p xml:lang="en" lang="fr">Test</p>',
+);
+
 $test["nolangattr"]=array(
 'title'=>'rep_lang_no_lang_attr',
 'htmlattributes'=>"",
@@ -590,6 +601,11 @@ $test["charsetInfo"]=array(
 
 # test nonnfc is in non-nfc.php
 # open that with a non-normalizing editor!
+
+$test["mixedNames"]=array(
+'title'=>'ASCII, NFC and decomposed names on one element',
+'test'=>'<p class="phrase café&#x9;cafe&#x301;" id="nin&#x303;o">Test</p>',
+);
 
 $test["hangulDecomposed"]=array(
 'title'=>'Decomposed Hangul in an id and a class',
