@@ -4,11 +4,13 @@ if (PHP_SAPI !== 'cli')
 	exit(1);
 
 ini_set('display_errors', 'stderr');
+require_once(__DIR__.'/../src/version.php');
 require_once(__DIR__.'/../src/class.Message.php');
 require_once(__DIR__.'/../src/class.JsonFormatter.php');
 
 const HELP = <<<'HELP'
 Usage: i18n-checker [options] [--] FILE
+       i18n-checker --version
 
 Check one local HTML or XHTML document. Use - for stdin. URLs are not fetched.
 
@@ -18,6 +20,7 @@ Check one local HTML or XHTML document. Use - for stdin. URLs are not fetched.
   --advice               Include suggested fixes for each finding.
   --fail-on=LEVEL        Set the threshold to error (default), warning or info.
   --mimetype=TYPE        Select auto (default), html or xml (XHTML).
+  --version              Show the checker version and exit.
   -h, --help             Show this help.
 
 Example for scripts and coding agents
@@ -84,6 +87,9 @@ foreach (array_slice($argv, 1) as $arg) {
 		$options = false;
 	} elseif ($arg === '--help' || $arg === '-h') {
 		echo HELP."\n";
+		exit(0);
+	} elseif ($arg === '--version') {
+		echo 'i18n-checker '.I18N_CHECKER_VERSION."\n";
 		exit(0);
 	} elseif ($arg === '--json' || $arg === '--format=json') {
 		$json = true;

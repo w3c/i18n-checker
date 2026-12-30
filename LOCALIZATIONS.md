@@ -54,7 +54,7 @@ Unchanged English text can pass these checks. Last updated is the latest Git com
 | [th](langs/th.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
 | [tr](langs/tr.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
 | [uk](langs/uk.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
-| [zh-Hans](langs/zh-Hans.properties) | Fuqiao Xue, W3C | 319/323 (98.8%) | [4](#missing-keys-for-zh-hans) | 2026-12-28 |
+| [zh-Hans](langs/zh-Hans.properties) | Fuqiao Xue, W3C | 323/323 (100.0%) | 0 | 2026-12-28 |
 | [zh-Hant](langs/zh-Hant.properties) | - | 21/323 (6.5%) | [302](#missing-keys-for-bg) | 2026-12-20 |
 
 ## Missing keys for ar
@@ -2567,10 +2567,3 @@ Also applies to ca, cs, da, de, eo, es, et, fi, fr, gl, he, hr, hu, id, it, ja, 
 - `rep_latin_non_nfc_expl`
 - `rep_latin_non_nfc_todo`
 - `rep_latin_non_nfc_link`
-
-## Missing keys for zh-Hans
-
-- `rep_markup_rtl_layout`
-- `rep_markup_rtl_layout_expl`
-- `rep_markup_rtl_layout_todo`
-- `rep_markup_rtl_layout_link`

@@ -1,10 +1,11 @@
+<?php require_once(PATH_SRC.'/version.php'); ?>
 	<ul id="menu">
 			<li><a href="<?php echo Conf::get('base_uri') ?>?lang=<?php echo $lang ?>" title="<?php _lang('footer_home_title') ?>"><?php _lang('footer_home') ?></a></li>
 			<li><a href="<?php echo Conf::get('base_uri'), 'about', Conf::get('show_extension') ? '.php' : '' ?>?lang=<?php echo $lang ?>" title="<?php _lang('footer_about_title') ?>"><?php _lang('footer_about') ?></a></li>
 			<li><a href="https://github.com/w3c/i18n-checker" title="<?php _lang('footer_download_title') ?>"><?php _lang('footer_download') ?></a></li>
 			<li><a href="https://github.com/w3c/i18n-checker/issues/3" hreflang="en" title="<?php _lang('footer_translation_title') ?>"><?php _lang('footer_translation') ?></a></li>
 			<li><a href="https://github.com/w3c/i18n-checker/issues<?php //echo Conf::get('base_uri'), 'feedback', Conf::get('show_extension') ? '.php' : '' ?>" hreflang="en" title="<?php _lang('footer_feedback_title') ?>"><?php _lang('footer_feedback') ?></a></li>
-			<li><a href="<?php echo Conf::get('base_uri'), 'versions', Conf::get('show_extension') ? '.php' : '' ?>?lang=<?php echo $lang ?>" title="<?php _lang('footer_version_title') ?>"><?php _lang('footer_version') ?></a></li>
+			<li><a href="<?php echo Conf::get('base_uri'), 'versions', Conf::get('show_extension') ? '.php' : '' ?>?lang=<?php echo $lang ?>" title="<?php _lang('footer_version_title') ?>"><?php _lang('footer_version', I18N_CHECKER_VERSION) ?></a></li>
 	</ul>
 	
 	<?php if (!isset($hideLangSelection) || $hideLangSelection != true) { ?>

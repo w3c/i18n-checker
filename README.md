@@ -2,10 +2,7 @@
 
 This checker performs various tests on a Web Page to determine its level of internationalisation-friendliness. It also summarises key internationalization information about a page, such as character encoding and language declarations, etc.
 
-See the latest released version of the checker at
-https://validator.w3.org/i18n-checker/
-
-The checks run by the currently released version of the checker are documented at https://www.w3.org/International/quicktips/doc/checker.
+The [web checker](https://validator.w3.org/i18n-checker/) accepts URLs and file uploads. The [command line](#command-line) checks local files and standard input. The [Internationalization Checker reports](https://www.w3.org/International/quicktips/doc/checker) explain each check.
 
 This software is free/open source, licensed under the terms of the [W3C software licence](https://github.com/w3c/i18n-checker/blob/main/LICENSE.html).
 
@@ -15,21 +12,42 @@ Proposals for changes to the checker must be submitted via pull requests, and wi
 
 ## Command line
 
-Run the checker with PHP 8 and the DOM, iconv, intl and mbstring extensions. The CLI uses `conf/i18n.conf` if present and falls back to `conf/i18n.conf.dist`. It checks one local HTML or XHTML document per invocation without a web server.
+The CLI checks one local HTML or XHTML document at a time. It requires PHP 8 with the DOM, iconv, intl and mbstring extensions. Local checks run without a web server, have no HTTP response headers and never fetch URLs.
+
+### Download the CLI
+
+With PHP's Phar extension enabled, you can run the checker from a single file. Download `i18n-checker.phar` from [GitHub Releases](https://github.com/w3c/i18n-checker/releases). The following example uses the v2.1.0 release asset.
 
 ```sh
+curl -fLO https://github.com/w3c/i18n-checker/releases/download/v2.1.0/i18n-checker.phar
+php i18n-checker.phar --version
+php i18n-checker.phar --advice index.html
+php i18n-checker.phar --json --fail-on=warning index.html
+```
+
+The `version` field in `--json` output identifies the JSON format, currently `1`.
+
+For scripts, `--fail-on` sets the minimum severity that triggers exit code `1`. Choose `error` (the default), `warning` or `info`.
+
+### Run from source
+
+From the repository root, use `bin/i18n-checker` with the same options. It reads `conf/i18n.conf` if present and falls back to `conf/i18n.conf.dist`.
+
+```sh
+bin/i18n-checker --version
 bin/i18n-checker --help
 bin/i18n-checker --advice index.html
 bin/i18n-checker --mimetype=xml - < page.xhtml
 ```
 
-Use `-` for stdin and `--` before a path that starts with a dash. Pass the original bytes so the checker can inspect the byte order mark and encoding declarations. Local checks have no HTTP response headers and never fetch URLs.
+Use `-` for stdin and `--` before a path that starts with a dash. Pass the original bytes so the checker can inspect the byte order mark and encoding declarations.
 
 ### Build the CLI as a PHAR
 
 With PHP's Phar extension enabled, build and test the archive from the repository root.
 
 ```sh
+php tests/cli.php
 php -d phar.readonly=0 tools/build-phar.php
 php tests/cli.php dist/i18n-checker.phar
 ```
@@ -60,7 +78,7 @@ port overrides and regression test details.
 2. If you use PHP's built-in server, update `test_url` in `conf/i18n.conf` to:
 
    ```ini
-   test_url="http://localhost:8000/tests/generate.php"
+   test_url="http://localhost:8001/tests/generate.php"
    ```
 
 3. Start a local server from the repository root:
@@ -70,6 +88,14 @@ port overrides and regression test details.
    ```
 
 4. Open the application at `http://localhost:8000/www/index.php`.
+
+5. To run the regression suite, start a second server from the repository root in another terminal. This lets PHP serve the fixtures while the first server runs the tests.
+
+   ```sh
+   php -S localhost:8001 -t .
+   ```
+
+   Open `http://localhost:8000/www/test.php`.
 
 ## Localization
 

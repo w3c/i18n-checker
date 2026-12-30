@@ -3,6 +3,8 @@
 if (PHP_SAPI !== 'cli')
 	exit(1);
 
+require_once(__DIR__.'/../src/version.php');
+
 function expectCli($condition, $message) {
 	if (!$condition) {
 		fwrite(STDERR, $message."\n");
@@ -68,9 +70,12 @@ list($status, $stdout, $stderr) = runCli(array('--json', $missing));
 expectCli($status === 2 && strpos(json_decode($stdout)->messages[0]->message, $missing) !== false,
 	'Error messages should preserve filenames literally.');
 
+expectCli(runCli(array('--version')) === array(0, 'i18n-checker '.I18N_CHECKER_VERSION."\n", ''),
+	'The checker version should be printed to stdout without a document.');
 list($status, $stdout, $stderr) = runCli(array('--help'));
 expectCli($status === 0 && $stderr === '' && strpos($stdout, '--format=json') !== false
-	&& strpos($stdout, 'stdin') !== false, 'Help should describe JSON and stdin.');
+	&& strpos($stdout, 'stdin') !== false && strpos($stdout, '--version') !== false,
+	'Help should describe JSON, stdin and --version.');
 foreach (array(array(), array('-', '-'), array('--unknown', '-'), array('--format=xml', '-'),
 	array('--fail-on=none', '-'), array('--mimetype=text', '-')) as $args) {
 	list($status, $stdout, $stderr) = runCli($args, $html);

@@ -2,6 +2,20 @@
 <h2>W3C 国际化检查器更新记录</h2>
 <p>《<a href="https://www.w3.org/International/quicktips/doc/checker">国际化检查器报告</a>》列出了所有检查项目、报告消息和测试链接。点击下方新增或更新的检查项目，即可查看详情。</p>
 <p>如果发现错误或需要新功能，请在 <a href="https://github.com/w3c/i18n-checker/issues">GitHub 上反馈</a>。详细的改动见 <a href="https://github.com/w3c/i18n-checker/commits/main">GitHub 提交记录</a>。</p>
+<h3 id="v2-1-0">版本 2.1.0</h3>
+<div class="bd compact">
+	<p>新增的<a href="https://github.com/w3c/i18n-checker#command-line" hreflang="en">命令行工具</a>可从本地文件或标准输入读取 HTML 或 XHTML 文档。该工具可打包成单个 PHAR 文件，用 PHP 8 运行。使用 <code translate="no">--json</code> 可输出机器可读的检查结果，<code translate="no">--advice</code> 可显示修改建议，<code translate="no">--version</code> 可查看检查器版本。</p>
+	<ul style="margin-left:3em;">
+		<li>如果带有 <code translate="no">datetime</code> 属性的 <code translate="no">time</code> 元素显示的<a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_ambiguous_date">纯数字日期可能有歧义</a>，检查器会给出提示。例如，读者可能把 <code>03/04/2026</code> 理解为 2026 年 4 月 3 日，也可能理解为 3 月 4 日。</li>
+		<li>对于<a href="https://www.w3.org/International/quicktips/doc/checker#rep_markup_rtl_layout">从右到左的布局</a>，检查器会指出哪些CSS声明（如 <code translate="no">margin-left: 1em</code>）可能需要随文本方向调整。</li>
+		<li>语言标签列表现已包含 <code translate="no">hreflang</code> 属性的值。</li>
+		<li>网页版检查器支持简体中文。若未在页脚选择语言，检查器会根据浏览器的语言偏好选择界面语言。</li>
+		<li>网页版检查器现在可以接受域名、路径或查询字符串中含有非 ASCII 字符的网址。</li>
+		<li>修复了类名和 ID 中以分解形式编码的韩文音节可能导致检查器崩溃的问题。</li>
+		<li>网页版检查器现已支持PHP 8。开发者可分别为开发环境和生产环境构建Docker镜像。</li>
+	</ul>
+</div>
+
 <h3 id="about">版本 2.0.3</h3>
 <div class="bd compact">
 	<p>从 2.0.3 版起，检查器着重检查网页在浏览器中的实际表现，不再逐项对照特定规范。通常，检查器假定浏览器使用符合 HTML5 规范的解析器处理网页。如果检测到网页以 XML 格式（如 <code>application/xhtml+xml</code>）发送，检查器会考虑 XML 在字符编码和语言声明方面的不同处理方式。</p>
