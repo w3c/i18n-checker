@@ -1711,7 +1711,7 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
   
 </section>
 <section id="contentlang">
-  <h2>Language: Content-Language meta</h2>
+  <h2>Language: Content-Language</h2>
   
   
   <section class="message" id="rep_lang_content_lang_meta">
@@ -1755,6 +1755,50 @@ g.survey = g.survey.replace('https://github.com/w3c/i18n-drafts/issues/new', 'ht
       <h4>Tests</h4>
       <p>
         <?php $testnum="contentlangmeta"; ?>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
+    </section>
+  </section>
+  <section class="message" id="rep_lang_http_mismatch">
+    <?php $checkId='rep_lang_http_mismatch'; ?>
+    <!-- HTTP Content-Language header does not match the language of the html tag -->
+    <h3><?php echo $language[$checkId]; ?></h3>
+    <section id="rep_lang_http_mismatch-conditions-and-severity">
+      <h4>Conditions and severity</h4>
+      <div class="insidenote">[<?php echo $checkId; ?>]</div>
+      <ul class="conditions">
+        <li><img src="media/images/warning.png" alt="Warning:" /> The HTTP <code class="kw" translate="no">Content-Language</code> header does not match the language declared in the <code class="kw" translate="no">html</code> tag.</li>
+      </ul>
+    </section>
+    <section id="rep_lang_http_mismatch-explanation">
+      <h4>Explanation</h4>
+      <?php echo pr($language[$checkId.'_expl']); ?>
+    </section>
+    <section id="rep_lang_http_mismatch-what-to-do">
+      <h4>What to do</h4>
+      <?php echo pr($language[$checkId.'_todo']); ?>
+    </section>
+    <section id="rep_lang_http_mismatch-further-reading">
+      <h4>Further reading</h4>
+      <?php echo pr($language[$checkId.'_link']); ?>
+    </section>
+    <section id="rep_lang_http_mismatch-sources">
+      <h4>Sources</h4>
+      <ol>
+        <li class="w3">
+          <p class="link"><a href="https://html.spec.whatwg.org/multipage/dom.html#the-lang-and-xml:lang-attributes">HTML Standard: The lang and xml:lang attributes</a> <span class="type">specification</span></p>
+        </li>
+        <li class="w3">
+          <p class="link"><a href="https://www.w3.org/International/tutorials/language-decl/">Declaring Language in XHTML and HTML</a><span class="type">tutorial</span></p>
+        </li>
+      </ol>
+    </section>
+    <section class="tests" id="rep_lang_http_mismatch-tests">
+      <h4>Tests</h4>
+      <p>
+        <?php $testnum="httpLangMismatch"; ?>
+        <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
+      <p>
+        <?php $testnum="httpLangMatch"; ?>
         <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html%26serveas=html">HTML4</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=html5%26serveas=html">HTML5</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=html">XHTML1.0</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml%26serveas=xml">XHTML1.0x</a> &bull; &nbsp; <a target="_blank" <?php echo $testpath.$testnum; ?>%26format=xhtml11%26serveas=xml">XHTML1.1x</a></p>
     </section>
   </section>
