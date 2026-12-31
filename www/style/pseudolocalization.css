@@ -1,0 +1,97 @@
+#pseudolocalization {
+	margin: 1em 2em;
+	line-height: 1.5;
+	color: #283749;
+}
+
+#pseudolocalization summary {
+	color: #365d95;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+#pseudolocalization summary:hover {
+	text-decoration: underline;
+}
+
+#pseudolocalization > p {
+	margin: .5em 0 1em;
+}
+
+.pseudo-controls, .pseudo-bookmark {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .75em 1.5em;
+}
+
+.pseudo-controls input, .pseudo-controls select {
+	font: inherit;
+	accent-color: #365d95;
+}
+
+.pseudo-controls input[type=text], .pseudo-controls select {
+	margin-inline-start: .3em;
+	padding: .3em .5em;
+	border: 1px solid #8596ac;
+	border-radius: .25em;
+	background: white;
+	color: inherit;
+}
+
+.pseudo-examples {
+	display: grid;
+	grid-template-columns: 11em 11em minmax(0, 1fr);
+	gap: 1em;
+	margin: 1em 0;
+	padding: 1em 1.25em;
+	background: #f1f5fa;
+	border-block: 1px solid #d7e0ec;
+}
+
+.pseudo-examples span {
+	display: block;
+	box-sizing: border-box;
+	width: fit-content;
+	min-width: 10em;
+	min-height: 2.5em;
+	max-width: 100%;
+	margin-top: .5em;
+	padding: .5em .8em;
+	border-radius: .25em;
+	background: #365d95;
+	color: white;
+	font-weight: bold;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+/* Deliberately clip one copy so authors can see the difference. */
+#pseudo-fixed {
+	width: 10em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+@media (max-width: 46em) {
+	.pseudo-examples {
+		grid-template-columns: 11em 1fr;
+	}
+
+	.pseudo-examples > :last-child {
+		grid-column: 1 / -1;
+	}
+}
+
+.pseudo-bookmark p {
+	flex: 1 1 24em;
+}
+
+#pseudo-link {
+	padding: .45em .9em;
+	border: 1px dashed currentColor;
+	border-radius: .25em;
+	font-weight: bold;
+	cursor: grab;
+}

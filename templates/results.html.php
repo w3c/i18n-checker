@@ -45,6 +45,7 @@ include(PATH_TEMPLATES.'/html/messages.php');
 				echo lang('no_issues');
 		} ?>
 	</div>
+	<p><a href="<?php echo Conf::get('base_uri') ?>?lang=<?php echo $lang ?>#pseudolocalization"><?php _lang('pseudo_try') ?></a></p>
 </div>
 
 <?php if (Information::getCount() > 0) { ?>

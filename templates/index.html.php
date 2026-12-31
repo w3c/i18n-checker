@@ -2,12 +2,14 @@
 header('Content-Type: text/html; charset=UTF-8');
 $title = lang('title');
 $css[] = "base_ucn.css";
+$css[] = "pseudolocalization.css";
 $js[] = "mootools-1.6.0.js";
 $js[] = "w3c_unicorn_index.js";
 
 include(PATH_TEMPLATES.'/html/head.php');
 include(PATH_TEMPLATES.'/html/messages.php');
 include(PATH_TEMPLATES.'/html/form.php');
+include(PATH_TEMPLATES.'/html/pseudolocalization.php');
 ?>
 
 	<div class="intro">
