@@ -54,6 +54,7 @@ include(PATH_TEMPLATES.'/html/messages.php');
 		<a href="#infos"><?php _lang('information') ?></a>
 	</h1>
 	<div class="block">
+		<div class="table-scroll" tabindex="0" role="region" aria-label="<?php _lang('information') ?>">
 		<table>
 		<?php 
 			foreach (Information::getInfoPerCategory() as $category => $infoArray) {
@@ -97,6 +98,7 @@ include(PATH_TEMPLATES.'/html/messages.php');
 			}
 		?>
 		</table>
+		</div>
 		<p class="backtop"><a href="#"><?php _lang('top') ?></a></p>
 	</div>
 </div>
@@ -151,7 +153,7 @@ include(PATH_TEMPLATES.'/html/messages.php');
 <?php if (isset($_GET['source']) && $_GET['source'] == 'true') { ?>
 <div id="source" class="section">
 	<h1 class="title"><a href="#source"><?php _lang('source_code') ?></a></h1>
-	<div class="block">
+	<div class="block" tabindex="0" role="region" aria-label="<?php _lang('source_code') ?>">
 		<pre><?php echo htmlentities($content, ENT_QUOTES, "UTF-8"); ?></pre>
 	</div>
 </div>

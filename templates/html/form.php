@@ -12,7 +12,7 @@
 						<p class="instructions"><?php _lang('instruction-by-uri') ?></p>
 						<p>
 							<label title="<?php _lang('uri_title') ?>" for="ucn_uri"><span><?php _lang('uri_label') ?></span>
-								<input type="text" name="uri" id="ucn_uri" size="45" value="<?php if (isset($uri)) echo htmlentities($uri,ENT_COMPAT,'UTF-8'); ?>">
+								<input type="text" name="uri" id="ucn_uri" size="45" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" value="<?php if (isset($uri)) echo htmlentities($uri,ENT_COMPAT,'UTF-8'); ?>">
 							</label>
 						</p>
 					</div>
@@ -42,7 +42,7 @@
 							<label title="<?php _lang('instruction-by-upload') ?>" for="ucn_file"><span><?php _lang('local_file_label') ?></span>
 								<input type="file" id="ucn_file" name="file" size="30">
 							</label>
-							<label><span style="padding-left:5px"><?php _lang('label_mimetype')?></span><select name="mimetype" class="option_input">
+							<label><span class="mimetype_label"><?php _lang('label_mimetype')?></span><select name="mimetype" class="option_input">
 									<option value="auto" selected><?php _lang('auto_detect') ?></option>
 									<option value="html">text/html</option>
 									<option value="xml">application/xhtml+xml</option>
